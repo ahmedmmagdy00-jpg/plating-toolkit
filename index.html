@@ -527,6 +527,21 @@ body.ltr nav.tabs button{font-size:12px}
 .prow b{display:block;font-size:13px;font-weight:600;color:var(--accent);margin-bottom:2px}
 .prow span{display:block;font-size:14px;line-height:1.65;color:var(--ink)}
 
+/* ---------- date fields: segments must not mirror in RTL ---------- */
+input[type="date"]{direction:ltr;text-align:left}
+.dnote{
+  display:block;margin-top:6px;font-size:12px;line-height:1.4;
+  color:var(--muted);direction:inherit;text-align:start;
+}
+
+/* ---------- narrow screens: date fields and long option text ---------- */
+@media (max-width:400px){
+  input[type="date"]{font-size:15px;padding-inline-end:6px}
+  input[type="date"]::-webkit-calendar-picker-indicator{margin-inline-start:2px}
+}
+select{text-overflow:ellipsis}
+@media (max-width:400px){select{padding-left:30px;background-position:left 10px center;font-size:15px}}
+
 </style>
 </head>
 <body>
@@ -816,7 +831,7 @@ body.ltr nav.tabs button{font-size:12px}
     <div class="card">
       <h2>سجل العيوب</h2>
       <div class="grid2">
-        <div class="field"><label for="df-date">التاريخ</label><input id="df-date" type="date"></div>
+        <div class="field"><label for="df-date">التاريخ</label><input id="df-date" type="date"><span class="dnote" id="df-date-echo"></span></div>
         <div class="field"><label for="df-prod">المنتج</label><input id="df-prod" type="text" placeholder="بسبار · تشغيلة 12"></div>
       </div>
       <div class="field" style="margin-top:16px"><label for="df-type">النوع</label><input id="df-type" type="text" list="defect-types" placeholder="اختر أو اكتب">
@@ -834,7 +849,7 @@ body.ltr nav.tabs button{font-size:12px}
     <div class="card">
       <h2>سجل عدم المطابقة (NCR)</h2>
       <div class="grid2">
-        <div class="field"><label for="nc-date">التاريخ</label><input id="nc-date" type="date"></div>
+        <div class="field"><label for="nc-date">التاريخ</label><input id="nc-date" type="date"><span class="dnote" id="nc-date-echo"></span></div>
         <div class="field"><label for="nc-prod">المنتج</label><input id="nc-prod" type="text" placeholder="fishplate · تشغيلة 8"></div>
       </div>
       <div class="field" style="margin-top:16px"><label for="nc-desc">عدم المطابقة</label><input id="nc-desc" type="text" placeholder="سماكة أقل من الحد"></div>
@@ -890,7 +905,7 @@ body.ltr nav.tabs button{font-size:12px}
       <h2>سجل الوردية</h2>
       <p class="lead">تحليل الحمام، محفوظ على الجهاز.</p>
       <div class="grid2">
-        <div class="field"><label for="l-date">التاريخ</label><input id="l-date" type="date"></div>
+        <div class="field"><label for="l-date">التاريخ</label><input id="l-date" type="date"><span class="dnote" id="l-date-echo"></span></div>
         <div class="field"><label for="l-bath">الحوض</label><select id="l-bath">
           <option>فضة سيانيدي</option><option>فضة غير سيانيدي</option><option>ضربة فضة</option>
           <option>قصدير MSA</option><option>قصدير كبريتات</option><option>تحضير</option>
@@ -1398,7 +1413,7 @@ const nf = (v, d) => {
 const U = s => '\u2066' + s + '\u2069';
 const UNIT_MAP = [
   [/جم\/م²/g, 'g/m²'], [/جم\/لتر/g, 'g/L'], [/كجم/g, 'kg'], [/جنيه/g, 'EGP'],
-  [/دقيقة\/وحدة/g, 'min/unit'], [/دقيقة/g, 'min'], [/مللي/g, 'mm'], [/وحدة/g, 'units'], [/جم/g, 'g']
+  [/دقيقة\/وحدة/g, 'min/unit'], [/دقيقة/g, 'min'], [/مللي/g, 'mm'], [/مجم/g, 'mg'], [/وحدة/g, 'units'], [/جم/g, 'g']
 ];
 function loc(v) {
   if (typeof v !== 'string') return v;
@@ -2058,6 +2073,115 @@ const STR = {
   'الحفظ مش شغال على المتصفح ده': 'Saving is blocked in this browser'
 };
 
+/* وحدات وأسماء ثابتة وملاحظات كانت بتفضل عربي في الوضع الإنجليزي */
+Object.assign(STR, {
+  'جم/لتر': 'g/L', 'مول/لتر': 'mol/L', 'جم/مول': 'g/mol', 'جم/م²': 'g/m²',
+  'جم': 'g', 'مجم': 'mg', 'مل': 'mL', 'لتر': 'L', 'كجم': 'kg',
+  'ميكرون': 'µm', 'مللي': 'mil', 'جنيه': 'EGP', 'م²': 'm²', 'متر': 'm',
+
+  'فضة سيانيدي': 'Cyanide silver', 'فضة غير سيانيدي': 'Non-cyanide silver',
+  'ضربة فضة': 'Silver strike', 'قصدير MSA': 'Tin MSA', 'قصدير كبريتات': 'Tin sulphate',
+  'تحضير': 'Pretreatment', 'دهان': 'Paint', 'آخر': 'Other',
+
+  'تقشير / التصاق ضعيف': 'Peeling / poor adhesion', 'مسامية / تنقير': 'Porosity / pitting',
+  'حرق عند الحواف': 'Burning at edges', 'عقد / شجر': 'Nodules / trees',
+  'سماكة أقل من الحد': 'Thickness below limit', 'تغير لون / اصفرار': 'Discolouration / yellowing',
+  'عيب دهان': 'Paint defect', 'خطوط / حبيبات': 'Lines / particles',
+  'اسمرار الفضة': 'Silver tarnish', 'أخرى': 'Other',
+
+  'مفتوح': 'Open', 'قيد التنفيذ': 'In progress', 'مقفول': 'Closed',
+
+  'استورد': 'Import', 'إغلاق': 'Close', 'كلوريد صوديوم': 'Sodium chloride',
+  'فضة': 'Silver', 'تخفيف': 'Dilution', 'سيانيد حر': 'Free cyanide',
+  'المستوى': 'Level', 'الصح': 'Correct', 'المعدن': 'Metal', 'الـTakt': 'Takt',
+
+  'ثوابت المعدن: فضة 38.4 · قصدير 30.4 · نيكل 12.3 · نحاس 13.2 ميكرون·dm² لكل ساعة أمبير.':
+    'Metal constants: silver 38.4 · tin 30.4 · nickel 12.3 · copper 13.2 µm·dm² per ampere-hour.',
+  'الفرق بين النظري والفعلي هو الفاقد. مثال القصدير في الكتاب مكتوب عند كفاءة 100%؛ وعند 95% يطلع أعلى.':
+    'The gap between theory and practice is the loss. The book example for tin is written at 100% efficiency; at 95% the figure comes out higher.',
+  'سعر الجرام سعرك انت، مش رقم من الكتاب.': 'The price per gram is your own, not a number from the book.',
+  'نسبة المعدن في الملح من شهادة المورد.': 'The metal share in the salt comes from the supplier certificate.',
+  'مثال الكتاب: 1 لتر من NaCl عند 0.1 مول/لتر، وزن جزيئي 58.44، نقاوة 99.5% = 5.873 جم.':
+    'Book example: 1 L of NaCl at 0.1 mol/L, molecular weight 58.44, purity 99.5% = 5.873 g.',
+  'الحجم الثاني هو الحجم النهائي بعد إضافة الماء، مش حجم الماء.':
+    'The second volume is the final volume after adding water, not the volume of water.',
+  'العامل الستوكيومتري = مولات المادة المقاسة لكل مول معاير. للسيانيد مع نترات الفضة = 2.':
+    'The stoichiometric factor is moles of analyte per mole of titrant. For cyanide with silver nitrate it is 2.',
+  'النسبة هنا وزن/حجم (جم لكل 100 مل). لو المادة سائلة، الوزن النوعي بيتحسب من شهادة المورد.':
+    'The ratio here is weight/volume (g per 100 mL). If the material is liquid, the specific gravity comes from the supplier certificate.',
+  'ملف واحد فيه كل حاجة. الاستيراد بيستبدل اللي على الجهاز.':
+    'One file with everything. Importing replaces what is on the device.',
+  'الشريط الرمادي هو مدى الضبط من المرجع. النقط هي قراءات السجل.':
+    'The grey band is the control range from the reference. The dots are the logged readings.',
+  'الجدول: اللي تعرفه بيرجع بعد 1 ثم 3 ثم 7 ثم 16 يوم، واللي مش متأكد بيرجع في نفس الجلسة.':
+    'The schedule: a card you know returns after 1, then 3, then 7, then 16 days; one you are unsure of returns in the same session.',
+  'Cpk أقل من 1.33 = العملية مش قادرة.': 'Cpk below 1.33 means the process is not capable.'
+});
+
+/* نصوص الحقول التوضيحية */
+const PH = {
+  'من نشرة المنتج': 'From the product sheet',
+  'بسبار · تشغيلة 12': 'Busbar · run 12',
+  'اختر أو اكتب': 'Choose or type',
+  'شطف ناقص': 'Short rinse',
+  'تجديد ماء الشطف': 'Renew the rinse water',
+  'fishplate · تشغيلة 8': 'Fishplate · run 8',
+  'سماكة أقل من الحد': 'Thickness below limit',
+  '8 ميكرون حد أدنى': '8 µm minimum',
+  '5.2 ميكرون على 3 من 20': '5.2 µm on 3 of 20',
+  'زمن قصير': 'Short time',
+  'ضبط الزمن': 'Set the time',
+  '1.5 كجم': '1.5 kg',
+  'لوحة Hull، حرارة، عكارة': 'Hull panel, temperature, turbidity'
+};
+
+const STR_EN2AR = (function () {
+  const m = {};
+  Object.keys(STR).forEach(function (k) { if (!(STR[k] in m)) m[STR[k]] = k; });
+  return m;
+})();
+
+function swapStaticCopy(en) {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (n) {
+      const p = n.parentElement;
+      if (!p) return NodeFilter.FILTER_REJECT;
+      const tag = p.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
+      if (p.closest('.en, .fce')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  let node;
+  while ((node = walker.nextNode())) {
+    const raw = node.nodeValue;
+    if (!raw) continue;
+    const t = raw.trim();
+    if (!t) continue;
+    const at = raw.indexOf(t);
+    const lead = raw.slice(0, at), tail = raw.slice(at + t.length);
+    if (en) {
+      if (STR[t]) { node.nodeValue = lead + STR[t] + tail; continue; }
+      // mixed values like "297,000 جنيه" or "5.87 جم": swap the unit only
+      if (/[0-9]/.test(t) && /[\u0600-\u06FF]/.test(t)) {
+        let u = t;
+        UNIT_MAP.forEach(function (p) { u = u.replace(p[0], p[1]); });
+        if (u !== t) node.nodeValue = lead + u + tail;
+      }
+    }
+    else { if (STR_EN2AR[t]) node.nodeValue = lead + STR_EN2AR[t] + tail; }
+  }
+  document.querySelectorAll('[placeholder]').forEach(function (el) {
+    if (el.dataset.arPh === undefined) el.dataset.arPh = el.getAttribute('placeholder') || '';
+    const ar = el.dataset.arPh;
+    el.setAttribute('placeholder', en ? (PH[ar] || ar) : ar);
+  });
+  const nv = document.querySelector('nav.tabs');
+  if (nv) nv.setAttribute('aria-label', en ? 'Sections' : 'الأقسام');
+  const tt = document.getElementById('theme-toggle');
+  if (tt) tt.setAttribute('aria-label', en ? 'Dark mode' : 'الوضع الليلي');
+}
+
 function t(s) { return LANG === 'en' ? (STR[s] || s) : s; }
 
 function isEn() { return LANG === 'en'; }
@@ -2131,8 +2255,10 @@ function applyStatic() {
     sm.textContent = en ? (STR[ar] || ar) : ar;
   });
 
+  swapStaticCopy(en);
+
   const lb = document.getElementById('lang-toggle');
-  if (lb) { lb.textContent = en ? 'ع' : 'EN'; lb.setAttribute('aria-label', en ? 'التبديل للعربية' : 'Switch to English'); }
+  if (lb) { lb.textContent = en ? 'ع' : 'EN'; lb.setAttribute('aria-label', en ? 'Switch to Arabic' : 'Switch to English'); }
 }
 
 function applyLang(lang, rerender) {
@@ -2162,6 +2288,7 @@ function applyLang(lang, rerender) {
       if (typeof calcTank === 'function') calcTank();
       if (typeof renderGuide === 'function') renderGuide();
       if (typeof renderProc === 'function') renderProc();
+      if (typeof syncDateEchoes === 'function') syncDateEchoes();
       if (typeof renderChart === 'function') renderChart();
       if (typeof renderCards === 'function') renderCards();
     } catch (e) { }
@@ -2508,7 +2635,7 @@ function calcTitration() {
   const vt = n('lb-vt'), mt = n('lb-mt'), f = n('lb-st'), mw = n('lb-mw2'), vs = n('lb-vs');
   const C = (vs > 0) ? (vt * mt * f * mw) / vs : NaN;
   setT('lb-tconc', isFinite(C) ? nf(C, C < 10 ? 2 : 1) : '—');
-  setT('lb-tmg', isFinite(C) ? nf(C * vs, 1) + ' مجم' : '—');
+  setT('lb-tmg', isFinite(C) ? nf(C * vs, 1) + (isEn() ? ' mg' : ' مجم') : '—');
 }
 
 function calcMolar() {
@@ -3340,7 +3467,7 @@ function renderShifts() {
     [[ 'ph', 'pH' ], [ 'conc', en ? 'Metal g/L' : 'تركيز المعدن جم/لتر' ], [ 'add', en ? 'Addition' : 'الإضافة' ], [ 'free', en ? 'Cyanide or acid g/L' : 'سيانيد أو حمض جم/لتر' ]].forEach(function (p) {
       if (s[p[0]] !== undefined && s[p[0]] !== '') dl += '<dt>' + p[1] + '</dt><dd>' + esc(s[p[0]]) + '</dd>';
     });
-    return '<div class="logitem"><div class="lh"><span class="lb">' + esc(s.bath || '—') + '</span><span class="ld">' + esc(fmtDate(s.date)) + '</span></div>' +
+    return '<div class="logitem"><div class="lh"><span class="lb">' + esc(bathLabel(s.bath)) + '</span><span class="ld">' + esc(fmtDate(s.date)) + '</span></div>' +
       '<dl>' + dl + '</dl>' +
       (s.notes ? '<div class="ln">' + esc(s.notes) + '</div>' : '') +
       '<div class="row"><button class="small" data-del-shift="' + s.id + '">' + (en ? 'Delete' : 'حذف') + '</button></div></div>';
@@ -3381,6 +3508,27 @@ function saveShift() {
 function clearShiftForm() {
   $('l-ph').value = ''; $('l-conc').value = ''; $('l-add').value = ''; $('l-free').value = ''; $('l-notes').value = '';
   $('l-date').value = todayISO();
+  syncDateEchoes();
+}
+
+
+/* ---------- date echo under each date field ---------- */
+const DATE_ECHO = [['l-date', 'l-date-echo'], ['df-date', 'df-date-echo'], ['nc-date', 'nc-date-echo']];
+function syncDateEchoes() {
+  DATE_ECHO.forEach(function (p) {
+    const i = $(p[0]), o = $(p[1]);
+    if (i && o) o.textContent = fmtDate(i.value);
+  });
+}
+function wireDateEchoes() {
+  DATE_ECHO.forEach(function (p) {
+    const i = $(p[0]);
+    if (!i || i.dataset.echoWired) return;
+    i.dataset.echoWired = '1';
+    i.addEventListener('input', syncDateEchoes);
+    i.addEventListener('change', syncDateEchoes);
+  });
+  syncDateEchoes();
 }
 
 function flash(id, msg, bad) {
@@ -3404,7 +3552,7 @@ function renderDefects() {
   const box = $('df-list');
   if (!list.length) { box.innerHTML = '<p class="empty">' + (en ? 'No defects yet. Add the first one.' : 'مفيش عيوب. أضف أول واحد.') + '</p>'; renderPareto(); return; }
   box.innerHTML = list.map(function (d) {
-    return '<div class="logitem"><div class="lh"><span class="lb">' + esc(d.type || '—') + '</span><span class="ld">' + esc(fmtDate(d.date)) + '</span></div>' +
+    return '<div class="logitem"><div class="lh"><span class="lb">' + esc(typeName(d.type)) + '</span><span class="ld">' + esc(fmtDate(d.date)) + '</span></div>' +
       '<dl>' +
       (d.prod ? '<dt>' + (en ? 'Product' : 'المنتج') + '</dt><dd>' + esc(d.prod) + '</dd>' : '') +
       (d.cause ? '<dt>' + (en ? 'Cause' : 'السبب') + '</dt><dd>' + esc(d.cause) + '</dd>' : '') +
@@ -3427,6 +3575,7 @@ function renderDefects() {
       if (!d) return;
       editingDefect = d.id;
       $('df-date').value = d.date || ''; $('df-prod').value = d.prod || ''; $('df-type').value = d.type || '';
+      syncDateEchoes();
       $('df-cause').value = d.cause || ''; $('df-act').value = d.act || ''; $('df-status').value = d.status || 'مفتوح';
       $('df-save').textContent = isEn() ? 'Save changes' : 'حفظ التعديل';
       $('df-cancel').hidden = false;
@@ -3435,6 +3584,24 @@ function renderDefects() {
     });
   });
   renderPareto();
+}
+
+
+/* أسماء ثابتة تتترجم في الوضع الإنجليزي */
+const TYPE_EN = {
+  'تقشير / التصاق ضعيف': 'Peeling / poor adhesion', 'مسامية / تنقير': 'Porosity / pitting',
+  'حرق عند الحواف': 'Burning at edges', 'عقد / شجر': 'Nodules / trees',
+  'سماكة أقل من الحد': 'Thickness below limit', 'تغير لون / اصفرار': 'Discolouration / yellowing',
+  'عيب دهان': 'Paint defect', 'خطوط / حبيبات': 'Lines / particles',
+  'اسمرار الفضة': 'Silver tarnish', 'أخرى': 'Other'
+};
+function typeName(t) {
+  if (!t) return '—';
+  return isEn() ? (TYPE_EN[t] || t) : t;
+}
+function bathLabel(b) {
+  if (!b) return '—';
+  return isEn() ? (BATH_EN[b] || b) : b;
 }
 
 function statusText(s) {
@@ -3448,6 +3615,7 @@ function statusText(s) {
 function cancelDefectEdit() {
   editingDefect = null;
   $('df-date').value = todayISO(); $('df-prod').value = ''; $('df-type').value = '';
+  syncDateEchoes();
   $('df-cause').value = ''; $('df-act').value = ''; $('df-status').value = 'مفتوح';
   $('df-save').textContent = isEn() ? 'Add' : 'أضف';
   $('df-cancel').hidden = true;
@@ -3511,6 +3679,7 @@ function renderNcrs() {
       if (!d) return;
       editingNcr = d.id;
       $('nc-date').value = d.date || ''; $('nc-prod').value = d.prod || ''; $('nc-desc').value = d.desc || '';
+      syncDateEchoes();
       $('nc-req').value = d.req || ''; $('nc-evid').value = d.evid || ''; $('nc-cause').value = d.cause || '';
       $('nc-act').value = d.act || ''; $('nc-status').value = d.status || 'مفتوح';
       $('nc-save').textContent = isEn() ? 'Save changes' : 'حفظ التعديل';
@@ -3524,6 +3693,7 @@ function renderNcrs() {
 function cancelNcrEdit() {
   editingNcr = null;
   $('nc-date').value = todayISO(); $('nc-prod').value = ''; $('nc-desc').value = ''; $('nc-req').value = '';
+  syncDateEchoes();
   $('nc-evid').value = ''; $('nc-cause').value = ''; $('nc-act').value = ''; $('nc-status').value = 'مفتوح';
   $('nc-save').textContent = isEn() ? 'Add' : 'أضف';
   $('nc-cancel').hidden = true;
@@ -3614,7 +3784,7 @@ function renderPareto() {
     const ly = T + ph - (cumArr[i] / 100) * ph;
     g += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2" fill="#14707F"/>';
     g += '<text x="' + cx.toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0F2A3D">' + r.v + '</text>';
-    const ll = twoLines(r.k);
+    const ll = twoLines(typeName(r.k));
     g += '<text x="' + cx.toFixed(1) + '" y="' + (T + ph + 14) + '" text-anchor="middle" font-size="9" fill="#1F2933">' + esc(ll[0]) + '</text>';
     if (ll[1]) g += '<text x="' + cx.toFixed(1) + '" y="' + (T + ph + 25) + '" text-anchor="middle" font-size="9" fill="#1F2933">' + esc(ll[1]) + '</text>';
     if (i === 0) g += '<circle cx="' + cx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="3" fill="#0F2A3D"/>';
@@ -3626,11 +3796,11 @@ function renderPareto() {
   const topPct = total ? Math.round(top.v / total * 100) : 0;
   box.innerHTML = '<div class="tablewrap"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Pareto">' + g + '</svg></div>' +
     '<div class="note">' + (en
-      ? 'Total <b>' + total + '</b> defects. Largest: <b>' + esc(top.k) + '</b> with ' + top.v + ' (' + topPct + '%).'
-      : 'إجمالي <b>' + total + '</b> عيب. أكبر نوع: <b>' + esc(top.k) + '</b> بـ' + top.v + ' عيب (' + topPct + '%).') + '</div>' +
+      ? 'Total <b>' + total + '</b> defects. Largest: <b>' + esc(typeName(top.k)) + '</b> with ' + top.v + ' (' + topPct + '%).'
+      : 'إجمالي <b>' + total + '</b> عيب. أكبر نوع: <b>' + esc(typeName(top.k)) + '</b> بـ' + top.v + ' عيب (' + topPct + '%).') + '</div>' +
     '<div class="tablewrap"><table><thead><tr><th>' + (en ? 'Type' : 'النوع') + '</th><th>' + (en ? 'Count' : 'العدد') + '</th><th>' + (en ? 'Share' : 'النسبة') + '</th><th>' + (en ? 'Cumulative' : 'التراكمي') + '</th></tr></thead><tbody>' +
     rows.map(function (r, i) {
-      return '<tr><td>' + esc(r.k) + '</td><td class="num">' + r.v + '</td><td class="num">' + Math.round(r.v / total * 100) + '%</td><td class="num">' + Math.round(cumArr[i]) + '%</td></tr>';
+      return '<tr><td>' + esc(typeName(r.k)) + '</td><td class="num">' + r.v + '</td><td class="num">' + Math.round(r.v / total * 100) + '%</td><td class="num">' + Math.round(cumArr[i]) + '%</td></tr>';
     }).join('') + '</tbody></table></div>';
 }
 
@@ -3662,7 +3832,7 @@ function exportDefects() {
   if (!list.length) { flash('df-msg', en ? 'No defects to export.' : 'مفيش عيوب.', true); return; }
   downloadCsv('defects-' + todayISO() + '.csv',
     en ? ['Date', 'Product', 'Type', 'Cause', 'Action', 'Status'] : ['التاريخ', 'المنتج', 'النوع', 'السبب', 'الإجراء', 'الحالة'],
-    list.map(function (d) { return [d.date, d.prod, d.type, d.cause, d.act, statusText(d.status)]; }));
+    list.map(function (d) { return [d.date, d.prod, typeName(d.type), d.cause, d.act, statusText(d.status)]; }));
 }
 
 function exportNcrs() {
@@ -3830,6 +4000,7 @@ function init() {
   fillReagents(); calcLabAll();
   initTheme();
   initLang();
+  wireDateEchoes();
   wrapDetails();
   initTabs();
   renderGuide(); renderChart(); renderCards();
