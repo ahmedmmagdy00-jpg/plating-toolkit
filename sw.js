@@ -1,7 +1,7 @@
 /* Plating Toolkit - offline cache.
    Bump VERSION whenever index.html or an icon changes: the new worker
    installs a fresh cache and the old one is deleted on activate. */
-const VERSION = 'v2-2026-12-30';
+const VERSION = 'v3-2026-12-30';
 const CACHE = 'plating-toolkit-' + VERSION;
 const ASSETS = ['./', 'index.html', 'icon-180.png', 'icon-512.png', 'manifest.webmanifest'];
 

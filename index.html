@@ -481,6 +481,27 @@ header .htools button{height:36px;min-height:36px;padding:0 12px;font-size:13px;
 body.ltr #sheet .sabout .ar2{display:none}
 body.ltr #sheet .sabout .en2{display:block}
 
+/* ---------- inline formula lines (tank card) ---------- */
+.fml{
+  direction:ltr;text-align:left;
+  font-family:ui-monospace,"DejaVu Sans Mono",Menlo,monospace;
+  font-size:12px;line-height:1.6;color:var(--muted);
+  border-inline-start:1px solid var(--line);
+  padding-inline-start:12px;margin:-8px 0 16px;
+  overflow-wrap:anywhere;
+}
+.chkline{display:flex;align-items:center;gap:12px;min-height:48px;font-size:15px;color:var(--ink);cursor:pointer}
+.chkline input[type=checkbox]{width:24px;height:24px;min-height:24px;flex:0 0 24px;margin:0;accent-color:var(--accent);padding:0}
+input:disabled{opacity:.45}
+
+/* ---------- quiet note lines under the outputs ---------- */
+.fmlnote{
+  direction:inherit;text-align:start;
+  font-size:13px;line-height:1.7;color:var(--muted);
+  margin:-8px 0 16px;padding-inline-start:13px;
+  border-inline-start:1px solid var(--line);
+}
+
 </style>
 </head>
 <body>
@@ -502,6 +523,45 @@ body.ltr #sheet .sabout .en2{display:block}
 <main>
   <!-- ============ 1. حاسبات ============ -->
   <section class="view" id="view-calc" aria-labelledby="tab-calc">
+    <div class="card">
+      <h2>من التنك للقطعة</h2>
+      <p class="lead">من أبعاد الحوض والقطعة إلى التيار والزمن والجرعة.</p>
+      <div class="grid2">
+        <div class="field"><label for="tk-l">طول الحوض <span class="hint">سم</span></label><input id="tk-l" type="number" inputmode="decimal" step="1" min="0" value="120"></div>
+        <div class="field"><label for="tk-w">عرض الحوض <span class="hint">سم</span></label><input id="tk-w" type="number" inputmode="decimal" step="1" min="0" value="60"></div>
+        <div class="field"><label for="tk-d">عمق الحوض <span class="hint">سم</span></label><input id="tk-d" type="number" inputmode="decimal" step="1" min="0" value="80"></div>
+        <div class="field"><label for="tk-n">عدد القطع في الحمولة</label><input id="tk-n" type="number" inputmode="numeric" step="1" min="0" value="20"></div>
+        <div class="field"><label for="tk-pl">طول القطعة <span class="hint">سم</span></label><input id="tk-pl" type="number" inputmode="decimal" step="0.1" min="0" value="30"></div>
+        <div class="field"><label for="tk-pw">عرض القطعة <span class="hint">سم</span></label><input id="tk-pw" type="number" inputmode="decimal" step="0.1" min="0" value="10"></div>
+        <div class="field"><label for="tk-ph">ارتفاع القطعة <span class="hint">سم</span></label><input id="tk-ph" type="number" inputmode="decimal" step="0.1" min="0" value="1"></div>
+        <div class="field"><label for="tk-metal">المعدن</label><select id="tk-metal"></select></div>
+        <div class="field"><label for="tk-j">كثافة التيار <span class="hint">A/dm²</span></label><input id="tk-j" type="number" inputmode="decimal" step="0.1" min="0" value="2"></div>
+        <div class="field"><label for="tk-eta">الكفاءة <span class="hint">%</span></label><input id="tk-eta" type="number" inputmode="decimal" step="1" min="1" max="100" value="95"></div>
+        <div class="field"><label for="tk-thick">السماكة المطلوبة <span class="hint">ميكرون</span></label><input id="tk-thick" type="number" inputmode="decimal" step="0.1" min="0" value="5"></div>
+        <div class="field"><label for="tk-rate">معدل الجرعة <span class="hint">mL/kAh</span></label><input id="tk-rate" type="number" inputmode="decimal" step="0.1" min="0" placeholder="من نشرة المنتج"></div>
+      </div>
+      <div class="field" style="margin-top:16px">
+        <label for="tk-direct">إدخال المساحة مباشرة</label>
+        <label class="chkline"><input type="checkbox" id="tk-direct"><span id="tk-direct-t">استخدم المساحة الكلية بدل أبعاد القطعة</span></label>
+      </div>
+      <div class="field" id="tk-area-wrap" hidden style="margin-top:16px"><label for="tk-area">المساحة الكلية <span class="hint">dm²</span></label><input id="tk-area" type="number" inputmode="decimal" step="0.1" min="0"></div>
+      <div class="out">
+        <div class="outrow big"><span class="k">حجم الحوض</span><span class="v"><span id="tk-vol">—</span><small>لتر</small></span></div>
+        <div class="fml">V (L) = L × W × D ÷ 1000</div>
+        <div class="outrow"><span class="k">المساحة الكلية للحمولة</span><span class="v"><span id="tk-total">—</span><small>dm²</small></span></div>
+        <div class="fml">A (dm²) = n × 2(lw + lh + wh) ÷ 100</div>
+        <div class="fmlnote" id="tk-areanote">—</div>
+        <div class="outrow"><span class="k">التيار الكلي</span><span class="v"><span id="tk-amps">—</span><small>A</small></span></div>
+        <div class="fml">I (A) = J × A</div>
+        <div class="outrow"><span class="k">الزمن</span><span class="v"><span id="tk-time">—</span><small>دقيقة</small> · <span id="tk-timeh">—</span></span></div>
+        <div class="fml">t (min) = δ × ρ × z × 96,485 ÷ (M × J × η × 60)</div>
+        <div class="outrow"><span class="k">أمبير-ساعة للحمولة</span><span class="v"><span id="tk-ah">—</span><small>Ah</small></span></div>
+        <div class="fml">Ah = I × t ÷ 60</div>
+        <div class="outrow"><span class="k">الجرعة المضافة</span><span class="v"><span id="tk-dose">—</span><small>مل</small></span></div>
+        <div class="fml">dose (mL) = rate × Ah ÷ 1000</div>
+        <div class="fmlnote" id="tk-dosenote">—</div>
+      </div>
+    </div>
     <div class="card">
       <h2>زمن الطلاء</h2>
       <p class="lead">من السماكة والتيار إلى الزمن.</p>
@@ -1339,7 +1399,7 @@ const METALS = {
 };
 
 function fillMetalSelects() {
-  ['f-metal', 'm-metal', 'c-metal'].forEach(id => {
+  ['f-metal', 'm-metal', 'c-metal', 'tk-metal'].forEach(id => {
     const sel = $(id);
     if (!sel) return;
     sel.innerHTML = Object.keys(METALS).map(function (k) { return '<option value="' + k + '">' + (isEn() ? METALS[k].en : METALS[k].ar) + '</option>'; }).join('');
@@ -2053,6 +2113,8 @@ function applyLang(lang, rerender) {
       renderPareto();
       if (typeof fillReagents === 'function') fillReagents();
       if (typeof calcLabAll === 'function') calcLabAll();
+      if (typeof tankMode === 'function') tankMode();
+      if (typeof calcTank === 'function') calcTank();
       if (typeof renderGuide === 'function') renderGuide();
       if (typeof renderChart === 'function') renderChart();
       if (typeof renderCards === 'function') renderCards();
@@ -2727,6 +2789,103 @@ document.addEventListener('click', function (ev) {
   const g = ev.target.closest('[data-fc-grade]');
   if (g) { fcGrade(g.dataset.fcGrade === '1'); }
 });
+
+/* ================= من التنك للقطعة ================= */
+Object.assign(STR, {
+  'من التنك للقطعة': 'Tank to part',
+  'من أبعاد الحوض والقطعة إلى التيار والزمن والجرعة.': 'From tank and part dimensions to current, time and dose.',
+  'طول الحوض': 'Tank length',
+  'عرض الحوض': 'Tank width',
+  'عمق الحوض': 'Tank depth',
+  'عدد القطع في الحمولة': 'Parts per load',
+  'طول القطعة': 'Part length',
+  'عرض القطعة': 'Part width',
+  'ارتفاع القطعة': 'Part height',
+  'كثافة التيار': 'Current density',
+  'السماكة المطلوبة': 'Target thickness',
+  'معدل الجرعة': 'Dose rate',
+  'من نشرة المنتج': 'From the product sheet',
+  'إدخال المساحة مباشرة': 'Enter the area directly',
+  'استخدم المساحة الكلية بدل أبعاد القطعة': 'Use the total area instead of part dimensions',
+  'المساحة الكلية': 'Total area',
+  'حجم الحوض': 'Tank volume',
+  'المساحة الكلية للحمولة': 'Total area for the load',
+  'التيار الكلي': 'Total current',
+  'أمبير-ساعة للحمولة': 'Ampere-hours for the load',
+  'الجرعة المضافة': 'Additive dose',
+  'سم': 'cm',
+  'لتر': 'L',
+  'مل': 'mL',
+  'المساحة دي هي كل الأوجه الستة للقطعة. لو بتطلي وش واحد، استخدم الإدخال المباشر.':
+    'This area is all six faces of the part. Plating one face only? Use the direct entry.',
+  'الجرعة بتتحسب من معدل النشرة، مش من رقم ثابت.': 'The dose comes from the product sheet rate, never a fixed figure.'
+});
+
+function tankMode() {
+  const direct = $('tk-direct');
+  const on = !!(direct && direct.checked);
+  ['tk-pl', 'tk-pw', 'tk-ph'].forEach(function (id) {
+    const el = $(id); if (el) el.disabled = on;
+  });
+  const wrap = $('tk-area-wrap');
+  if (wrap) wrap.hidden = !on;
+}
+
+function calcTank() {
+  if (!$('tk-vol')) return;
+  const L = n('tk-l'), W = n('tk-w'), D = n('tk-d'), parts = n('tk-n');
+  const J = n('tk-j'), eta = n('tk-eta') / 100, thick = n('tk-thick');
+  const metal = $('tk-metal') ? ($('tk-metal').value || 'silver') : 'silver';
+  const m = METALS[metal] || METALS.silver;
+  const direct = !!($('tk-direct') && $('tk-direct').checked);
+
+  const vol = (L > 0 && W > 0 && D > 0) ? (L * W * D) / 1000 : NaN;
+  setT('tk-vol', isFinite(vol) ? nf(vol, 1) : '—');
+
+  let area = NaN;
+  if (direct) {
+    const a = n('tk-area');
+    area = a > 0 ? a : NaN;
+  } else {
+    const pl = n('tk-pl'), pw = n('tk-pw'), ph = n('tk-ph');
+    if (pl > 0 && pw > 0 && ph > 0 && parts > 0) area = parts * 2 * (pl * pw + pl * ph + pw * ph) / 100;
+  }
+  setT('tk-total', isFinite(area) ? nf(area, 2) : '—');
+
+  const amps = (isFinite(area) && J > 0) ? J * area : NaN;
+  setT('tk-amps', isFinite(amps) ? nf(amps, 1) : '—');
+
+  const dc = thick / 10000, Jc = J / 100;
+  const tmin = (dc > 0 && Jc > 0 && eta > 0) ? (dc * m.rho * m.n * 96485) / (m.M * Jc * eta * 60) : NaN;
+  setT('tk-time', isFinite(tmin) ? nf(tmin, 1) : '—');
+  setT('tk-timeh', isFinite(tmin) ? timeText(tmin) : '—');
+
+  const ah = (isFinite(amps) && isFinite(tmin)) ? amps * tmin / 60 : NaN;
+  setT('tk-ah', isFinite(ah) ? nf(ah, 2) : '—');
+
+  const rate = n('tk-rate');
+  const dose = (rate > 0 && isFinite(ah)) ? rate * ah / 1000 : NaN;
+  setT('tk-dose', isFinite(dose) ? nf(dose, dose < 10 ? 2 : 1) : '—');
+
+  setT('tk-direct-t', 'استخدم المساحة الكلية بدل أبعاد القطعة');
+  setT('tk-areanote', 'المساحة دي هي كل الأوجه الستة للقطعة. لو بتطلي وش واحد، استخدم الإدخال المباشر.');
+  setT('tk-dosenote', 'الجرعة بتتحسب من معدل النشرة، مش من رقم ثابت.');
+}
+
+(function () {
+  ['tk-l', 'tk-w', 'tk-d', 'tk-n', 'tk-pl', 'tk-pw', 'tk-ph', 'tk-j', 'tk-eta', 'tk-thick', 'tk-rate', 'tk-area'].forEach(function (id) {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener('input', calcTank);
+    el.addEventListener('change', calcTank);
+  });
+  const cb = $('tk-direct');
+  if (cb) cb.addEventListener('change', function () { tankMode(); calcTank(); });
+  const mt = $('tk-metal');
+  if (mt) mt.addEventListener('change', calcTank);
+  tankMode();
+  calcTank();
+})();
 
 /* ================= حالة الحفظ ================= */
 let savedTimer = null;
