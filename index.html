@@ -1410,6 +1410,17 @@ function loc(v) {
 }
 const setT = (id, v) => { const el = $(id); if (el) el.textContent = loc(v); };
 const todayISO = () => { const d = new Date(); const p = x => String(x).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+/* ISO yyyy-mm-dd is what gets stored and exported. On screen it is always dd/mm/yyyy.
+   Read with a regex, never with new Date(): a bare date string parses as UTC midnight,
+   which shows the previous day anywhere west of UTC. */
+const fmtDate = (iso) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '').trim());
+  return m ? m[3] + '/' + m[2] + '/' + m[1] : (String(iso || '').trim() || '—');
+};
+const fmtDateShort = (iso) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '').trim());
+  return m ? m[3] + '/' + m[2] : String(iso || '').trim();
+};
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 /* ================= تخزين محلي (على الجهاز بس) ================= */
@@ -2592,8 +2603,8 @@ function chartSvg(pts, band, unitLabel) {
   pts.forEach(function (p, i) {
     g += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p.v).toFixed(1) + '" r="3" style="fill:var(--accent)"/>';
   });
-  g += '<text x="' + L + '" y="' + (H - 8) + '" font-size="9" style="fill:var(--muted)">' + esc((pts[0].d || '').slice(5)) + '</text>';
-  g += '<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end" font-size="9" style="fill:var(--muted)">' + esc((pts[pts.length - 1].d || '').slice(5)) + '</text>';
+  g += '<text x="' + L + '" y="' + (H - 8) + '" font-size="9" style="fill:var(--muted)">' + esc(fmtDateShort(pts[0].d)) + '</text>';
+  g += '<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end" font-size="9" style="fill:var(--muted)">' + esc(fmtDateShort(pts[pts.length - 1].d)) + '</text>';
   return '<div class="chartbox"><svg viewBox="0 0 ' + W + ' ' + H + '" direction="ltr" role="img" aria-label="' + esc(unitLabel) + '">' + g + '</svg></div>';
 }
 
@@ -2813,7 +2824,7 @@ function renderCards() {
     : '<button data-fc-flip="1">' + (en ? 'Flip' : 'اقلب') + '</button>';
 }
 
-const TAG_AR = { pre: 'تحضير', ag: 'فضة', sn: 'قصدير', pt: 'دهان', ts: 'اختبار', bc: 'ضبط الحمام', ef: 'رصف', iso: 'ISO و Lean' };
+const TAG_AR = { pre: 'تحضير', ag: 'فضة', sn: 'قصدير', pt: 'دهان', ts: 'اختبار', bc: 'ضبط الحمام', ef: 'صرف', iso: 'ISO و Lean' };
 const TAG_EN = { pre: 'Pretreatment', ag: 'Silver', sn: 'Tin', pt: 'Paint', ts: 'Testing', bc: 'Bath control', ef: 'Effluent', iso: 'ISO and Lean' };
 
 document.addEventListener('click', function (ev) {
@@ -3329,7 +3340,7 @@ function renderShifts() {
     [[ 'ph', 'pH' ], [ 'conc', en ? 'Metal g/L' : 'تركيز المعدن جم/لتر' ], [ 'add', en ? 'Addition' : 'الإضافة' ], [ 'free', en ? 'Cyanide or acid g/L' : 'سيانيد أو حمض جم/لتر' ]].forEach(function (p) {
       if (s[p[0]] !== undefined && s[p[0]] !== '') dl += '<dt>' + p[1] + '</dt><dd>' + esc(s[p[0]]) + '</dd>';
     });
-    return '<div class="logitem"><div class="lh"><span class="lb">' + esc(s.bath || '—') + '</span><span class="ld">' + esc(s.date || '') + '</span></div>' +
+    return '<div class="logitem"><div class="lh"><span class="lb">' + esc(s.bath || '—') + '</span><span class="ld">' + esc(fmtDate(s.date)) + '</span></div>' +
       '<dl>' + dl + '</dl>' +
       (s.notes ? '<div class="ln">' + esc(s.notes) + '</div>' : '') +
       '<div class="row"><button class="small" data-del-shift="' + s.id + '">' + (en ? 'Delete' : 'حذف') + '</button></div></div>';
@@ -3393,7 +3404,7 @@ function renderDefects() {
   const box = $('df-list');
   if (!list.length) { box.innerHTML = '<p class="empty">' + (en ? 'No defects yet. Add the first one.' : 'مفيش عيوب. أضف أول واحد.') + '</p>'; renderPareto(); return; }
   box.innerHTML = list.map(function (d) {
-    return '<div class="logitem"><div class="lh"><span class="lb">' + esc(d.type || '—') + '</span><span class="ld">' + esc(d.date || '') + '</span></div>' +
+    return '<div class="logitem"><div class="lh"><span class="lb">' + esc(d.type || '—') + '</span><span class="ld">' + esc(fmtDate(d.date)) + '</span></div>' +
       '<dl>' +
       (d.prod ? '<dt>' + (en ? 'Product' : 'المنتج') + '</dt><dd>' + esc(d.prod) + '</dd>' : '') +
       (d.cause ? '<dt>' + (en ? 'Cause' : 'السبب') + '</dt><dd>' + esc(d.cause) + '</dd>' : '') +
@@ -3475,7 +3486,7 @@ function renderNcrs() {
   const box = $('nc-list');
   if (!list.length) { box.innerHTML = '<p class="empty">' + (en ? 'No NCRs yet. Add the first one.' : 'مفيش NCR. أضف أول واحد.') + '</p>'; return; }
   box.innerHTML = list.map(function (d) {
-    return '<div class="logitem"><div class="lh"><span class="lb">' + esc(d.desc || '—') + '</span><span class="ld">' + esc(d.date || '') + '</span></div>' +
+    return '<div class="logitem"><div class="lh"><span class="lb">' + esc(d.desc || '—') + '</span><span class="ld">' + esc(fmtDate(d.date)) + '</span></div>' +
       '<dl>' +
       (d.prod ? '<dt>' + (en ? 'Product' : 'المنتج') + '</dt><dd>' + esc(d.prod) + '</dd>' : '') +
       (d.req ? '<dt>' + (en ? 'Requirement' : 'المتطلب') + '</dt><dd>' + esc(d.req) + '</dd>' : '') +
