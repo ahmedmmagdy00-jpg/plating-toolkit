@@ -1,0 +1,3249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F2A3D">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="حاسبات ومراجع وكويز وخطة 12 أسبوع وسجل وردية وإنتاج وجودة - من كتاب الجودة ISO 9001:2026">
+<title>تطبيق الطلاء — من الكتاب</title>
+<style>
+/* =========================================================
+   Design system — one palette, one scale, one rhythm
+   Spacing: 8 pt scale (8 / 16 / 24 / 32 / 40 / 48)
+   Radius: 12 cards & buttons, 10 inputs
+   Shadow: none (1 px hairline borders only)
+   Type: 13 / 15 / 17 / 22 / 28 · weights 400, 600 · numerals 500 tabular
+   ========================================================= */
+:root{
+  --navy:#0F2A3D;
+  --accent:#14707F;
+  --page:#F7F5F0;
+  --card:#FFFFFF;
+  --ink:#1F2933;
+  --muted:#6B7785;
+  --line:#E3DED4;
+  --r-card:12px;
+  --r-input:10px;
+  --header-bg:#0F2A3D;
+  --header-ink:#FFFFFF;
+  --header-sub:#C3CFD8;
+  --header-sig:#9FB0BC;
+  --press:#F1EEE7;
+  --press-accent:#0F5A66;
+  --placeholder:#9AA4AE;
+}
+:root[data-theme="dark"]{
+  --navy:#E6EAEC;
+  --accent:#3FB6C4;
+  --page:#0E1519;
+  --card:#151F26;
+  --ink:#E6EAEC;
+  --muted:#93A1AA;
+  --line:#24313A;
+  --header-bg:#151F26;
+  --header-ink:#E6EAEC;
+  --header-sub:#93A1AA;
+  --header-sig:#93A1AA;
+  --press:#1B2831;
+  --press-accent:#2E8D99;
+  --placeholder:#6E7C86;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0;background:var(--page)}
+body{
+  background:var(--page);
+  color:var(--ink);
+  font-family:"Noto Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,Roboto,Arial,sans-serif;
+  font-size:15px;
+  line-height:1.7;
+  font-weight:400;
+  padding-bottom:104px;
+  -webkit-text-size-adjust:100%;
+  font-variant-numeric:tabular-nums lining-nums;
+  font-feature-settings:"tnum" 1,"lnum" 1;
+}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.5;color:var(--navy)}
+
+/* ---------- header ---------- */
+header{
+  background:var(--header-bg);
+  color:var(--header-ink);
+  padding:16px;
+  position:sticky;
+  top:0;
+  z-index:20;
+  border-bottom:1px solid var(--navy);
+}
+header h1{font-size:28px;line-height:1.3;font-weight:600;color:var(--header-ink)}
+header .sub{font-size:13px;color:var(--header-sub);margin-top:8px;line-height:1.6}
+header .sig{font-size:13px;color:var(--header-sig);margin-top:8px;font-weight:400}
+
+/* ---------- layout ---------- */
+main{max-width:720px;margin:0 auto;padding:16px 16px 24px}
+.view{display:none}
+.view.on{display:block}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r-card);
+  padding:16px;
+  margin:0 0 16px;
+}
+.card > h2{font-size:22px;line-height:1.45}
+.card .lead{font-size:15px;color:var(--muted);margin:8px 0 16px;line-height:1.7}
+.sect{
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+  margin:24px 0 8px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+
+/* ---------- forms ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label{font-size:13px;font-weight:600;color:var(--ink);line-height:1.5}
+.field .hint{font-size:13px;font-weight:400;color:var(--muted)}
+input,select,textarea{
+  width:100%;
+  font-family:inherit;
+  font-size:17px;
+  font-weight:500;
+  line-height:1.4;
+  color:var(--ink);
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r-input);
+  padding:0 16px;
+  height:48px;
+  min-height:48px;
+  text-align:right;
+  font-variant-numeric:tabular-nums lining-nums;
+  appearance:none;
+}
+select{
+  padding-left:40px;
+  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7785' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:left 16px center;
+}
+textarea{height:auto;min-height:88px;padding:16px;line-height:1.7;text-align:right}
+input::placeholder,textarea::placeholder{color:var(--placeholder);font-weight:400}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 1px var(--accent);
+}
+input[type=date]{direction:ltr;text-align:right}
+
+/* ---------- results ---------- */
+.out{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+.outrow{display:block;padding:0;margin-bottom:16px}
+.outrow:last-child{margin-bottom:0}
+.outrow .k{display:block;font-size:13px;font-weight:600;color:var(--muted);line-height:1.5;margin-bottom:8px}
+.outrow .v{
+  display:block;
+  font-size:17px;
+  font-weight:500;
+  color:var(--ink);
+  line-height:1.4;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.outrow .v small{font-size:13px;font-weight:400;color:var(--muted);margin-inline-start:8px}
+.outrow.big .v{font-size:22px;font-weight:500;color:var(--accent)}
+.outrow.big .v small{font-size:15px;color:var(--muted)}
+
+/* ---------- formula ---------- */
+.formula{
+  direction:ltr;
+  text-align:left;
+  font-family:ui-monospace,"DejaVu Sans Mono",Menlo,monospace;
+  font-size:13px;
+  line-height:1.7;
+  color:var(--muted);
+  background:transparent;
+  border-inline-start:1px solid var(--line);
+  padding:0 0 0 16px;
+  margin-top:16px;
+  overflow-x:auto;
+  white-space:pre-wrap;
+}
+
+/* ---------- buttons ---------- */
+button{
+  font-family:inherit;
+  font-size:15px;
+  font-weight:600;
+  color:var(--navy);
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r-card);
+  padding:0 16px;
+  min-height:48px;
+  cursor:pointer;
+  line-height:1.4;
+}
+button.primary{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
+button.small{font-size:13px;min-height:40px;padding:0 16px}
+button:focus-visible{outline:none;box-shadow:0 0 0 2px var(--accent)}
+button:active{background:var(--press)}
+button.primary:active{background:var(--press-accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.row > button{flex:0 1 auto}
+
+/* ---------- notes ---------- */
+.note{
+  font-size:13px;
+  line-height:1.7;
+  color:var(--muted);
+  border:1px solid var(--line);
+  border-radius:var(--r-card);
+  padding:16px;
+  margin-top:16px;
+}
+.note b{color:var(--ink);font-weight:600}
+.mistake,.auditor{
+  font-size:13px;
+  line-height:1.7;
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-inline-start:2px solid var(--accent);
+  border-radius:var(--r-card);
+  padding:16px;
+  margin:16px 0;
+}
+.mistake b,.auditor b{display:block;font-size:13px;font-weight:600;color:var(--accent);margin-bottom:8px}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.6}
+caption{caption-side:top;text-align:right;font-size:13px;color:var(--muted);padding-bottom:8px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:right;vertical-align:top}
+th{font-weight:600;color:var(--navy);font-size:13px}
+td.num{font-variant-numeric:tabular-nums lining-nums;font-weight:500;white-space:nowrap;text-align:left;direction:ltr}
+
+/* ---------- list rows (tests, bath control) ---------- */
+.trow{border:1px solid var(--line);border-radius:var(--r-card);padding:16px;margin:0 0 8px}
+.trow .th{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.trow .th b{font-size:15px;font-weight:600;color:var(--navy)}
+.trow .std{font-size:13px;font-weight:500;color:var(--accent);direction:ltr;unicode-bidi:isolate}
+.trow .td{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.7}
+.trow .td b{color:var(--ink);font-weight:600}
+
+/* ---------- spec cards ---------- */
+.spec{border:1px solid var(--line);border-radius:var(--r-card);padding:16px;margin:0 0 8px}
+.spec-h{font-size:17px;font-weight:600;color:var(--navy);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.spec dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:15px;line-height:1.7}
+.spec dt{color:var(--muted);font-weight:600;white-space:nowrap;font-size:13px}
+.spec dd{margin:0}
+.spec dd.ltr{direction:ltr;text-align:right;font-variant-numeric:tabular-nums lining-nums}
+
+/* ---------- tab bar ---------- */
+nav.tabs{
+  position:fixed;inset-inline:0;bottom:0;z-index:30;
+  background:var(--card);
+  border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(6,1fr);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+nav.tabs button{
+  position:relative;
+  border:none;background:none;border-radius:0;
+  height:56px;min-height:56px;padding:8px 0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  color:var(--muted);font-size:13px;font-weight:400;line-height:1;
+}
+nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 24px}
+nav.tabs button[aria-selected="true"]{color:var(--accent);font-weight:600}
+nav.tabs button[aria-selected="true"]::after{
+  content:"";position:absolute;top:0;inset-inline:16px;height:2px;background:var(--accent);
+}
+
+/* ---------- plan ---------- */
+.prog{height:8px;background:var(--line);border-radius:0;overflow:hidden;margin:16px 0 8px}
+.prog > i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s linear}
+.plabel{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600}
+details.week{border:1px solid var(--line);border-radius:var(--r-card);margin:0 0 8px;background:var(--card);overflow:hidden}
+details.week summary{list-style:none;cursor:pointer;padding:16px;display:flex;gap:16px;align-items:baseline}
+details.week summary::-webkit-details-marker{display:none}
+details.week[open] summary{border-bottom:1px solid var(--line)}
+.wnum{flex:0 0 auto;font-size:13px;font-weight:600;color:var(--accent);min-width:24px}
+.wtitle{flex:1;min-width:0}
+.wtitle b{display:block;font-size:17px;font-weight:600;color:var(--navy);line-height:1.5}
+.wtitle span{display:block;font-size:13px;color:var(--muted);direction:ltr;text-align:right;margin-top:8px}
+.wstat{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.wbody{padding:16px}
+.wgoal{font-size:15px;color:var(--ink);line-height:1.7;border-inline-start:2px solid var(--accent);padding-inline-start:16px;margin-bottom:16px}
+.wgoal b{font-weight:600;color:var(--navy)}
+.task{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:none;padding-top:0}
+.task input[type=checkbox]{
+  width:24px;height:24px;min-height:24px;flex:0 0 24px;margin:0;
+  accent-color:var(--accent);padding:0;border-radius:0;
+}
+.task .tt{font-size:15px;line-height:1.7}
+.task .tk{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.task input:checked + .tt{color:var(--muted)}
+
+/* ---------- quiz ---------- */
+.qmeta{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted);margin-bottom:16px;font-weight:600}
+.qtext{font-size:17px;font-weight:600;color:var(--navy);line-height:1.7;margin-bottom:16px}
+.opt{
+  display:block;width:100%;text-align:right;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);
+  padding:16px;min-height:48px;font-size:15px;font-weight:400;color:var(--ink);
+  margin-bottom:8px;line-height:1.7;
+}
+.opt .ol{display:inline-block;min-width:24px;font-weight:600;color:var(--muted)}
+.opt.correct{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.opt.correct .ol{color:var(--accent)}
+.opt.wrong{border-color:var(--ink)}
+.opt.dim{color:var(--muted);border-color:var(--line)}
+.opt:disabled{cursor:default}
+.expl{font-size:15px;line-height:1.7;color:var(--ink);border-top:1px solid var(--line);padding-top:16px;margin:16px 0}
+.expl b{font-weight:600;color:var(--accent)}
+.score{text-align:center;padding:16px 0}
+.score .big{font-size:28px;font-weight:500;color:var(--accent);line-height:1.3;font-variant-numeric:tabular-nums lining-nums}
+.score .sm{font-size:15px;color:var(--muted);margin-top:8px}
+
+/* ---------- logs ---------- */
+.logitem{border:1px solid var(--line);border-radius:var(--r-card);padding:16px;margin-bottom:8px;background:var(--card)}
+.logitem .lh{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.logitem .lb{font-size:17px;font-weight:600;color:var(--navy);line-height:1.5}
+.logitem .ld{font-size:13px;color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums lining-nums}
+.logitem dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:16px 0 0;font-size:15px}
+.logitem dt{color:var(--muted);font-size:13px;font-weight:600}
+.logitem dd{margin:0;color:var(--ink);word-break:break-word;font-variant-numeric:tabular-nums lining-nums}
+.logitem .ln{margin-top:16px;font-size:13px;color:var(--ink);border-top:1px solid var(--line);padding-top:16px;white-space:pre-wrap;line-height:1.7}
+
+/* ---------- empty state ---------- */
+.empty{
+  font-size:15px;
+  color:var(--muted);
+  line-height:1.7;
+  border:1px dashed var(--line);
+  border-radius:var(--r-card);
+  padding:24px 16px;
+  margin:0;
+  text-align:center;
+}
+.emptynote{font-size:13px;color:var(--muted);margin:8px 0 0}
+
+/* ---------- misc ---------- */
+.tag{font-size:13px;font-weight:600;color:var(--muted);background:none;border:none;padding:0}
+.foot{font-size:13px;color:var(--muted);line-height:1.7;text-align:center;padding:8px 0 0;margin:0}
+.foot.sigf{color:var(--muted);margin-top:0}
+
+@media (max-width:360px){
+  .grid3{grid-template-columns:1fr 1fr}
+  header h1{font-size:22px}
+  .card > h2{font-size:22px}
+}
+@media (min-width:420px){
+  .grid3{grid-template-columns:1fr 1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+
+/* ---------- details (التفاصيل) ---------- */
+details.more{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}
+details.more > summary{
+  list-style:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--accent);
+  padding:8px 0;display:flex;align-items:center;gap:8px;
+}
+details.more > summary::-webkit-details-marker{display:none}
+details.more > summary::before{
+  content:"";width:8px;height:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
+  transform:rotate(45deg);margin-inline-start:2px;flex:0 0 8px;
+}
+details.more[open] > summary::before{transform:rotate(-135deg)}
+details.more .note{margin-top:8px}
+.rows{margin-top:8px}
+
+/* ---------- header bar ---------- */
+.hbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.hbar .hmain{min-width:0}
+.htools{display:flex;gap:8px;flex:0 0 auto}
+.htools button{
+  min-height:40px;height:40px;padding:0 16px;font-size:13px;font-weight:600;
+  background:transparent;border:1px solid var(--header-sub);color:var(--header-ink);
+  border-radius:var(--r-card);
+}
+.htools button:active{background:var(--press)}
+
+/* ---------- language ---------- */
+header .en{display:block;font-size:22px;color:var(--header-sub);font-weight:400;line-height:1.4;margin-top:8px;direction:ltr;text-align:right}
+h2 .en{display:block;font-size:17px;color:var(--muted);font-weight:400;line-height:1.5;margin-top:8px;direction:ltr;text-align:right}
+.field label .en{display:block;font-size:13px;color:var(--muted);font-weight:400;line-height:1.5;margin-top:4px;direction:ltr;text-align:right}
+body.ltr header .en,body.ltr h2 .en,body.ltr .field label .en{text-align:left}
+body.ltr .field label{text-align:left}
+body.ltr .logitem .lb,body.ltr .trow .th,body.ltr .spec-h{text-align:left}
+body.ltr .trow .th{justify-content:flex-start}
+body.ltr .wtitle b{text-align:left}
+body.ltr input,body.ltr select,body.ltr textarea{text-align:right}
+.savebar{
+  font-size:13px;color:var(--header-sub);margin-top:8px;padding-top:8px;
+  border-top:1px solid rgba(255,255,255,.14);
+}
+:root[data-theme="dark"] .savebar{border-top-color:var(--line)}
+.savebar.ok{color:#FFFFFF}
+:root[data-theme="dark"] .savebar.ok{color:var(--accent)}
+.savebar.bad{color:#F0B8A8}
+.filebtn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:600;color:var(--navy);background:var(--card);
+  border:1px solid var(--line);border-radius:var(--r-card);padding:0 16px;min-height:48px;cursor:pointer;
+}
+#restore-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+body.ltr nav.tabs button{font-size:13px;letter-spacing:0}
+nav.tabs button{min-width:0;overflow:hidden}
+nav.tabs button span{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+
+/* ---------- sheet (المزيد) ---------- */
+#sheet{position:fixed;inset:0;z-index:40;display:none}
+#sheet.on{display:block}
+#sheet .scrim{position:absolute;inset:0;background:rgba(15,42,61,.42)}
+#sheet .panel{
+  position:absolute;inset-inline:0;bottom:0;background:var(--card);
+  border-top:1px solid var(--line);border-radius:var(--r-card) var(--r-card) 0 0;
+  padding:16px 16px calc(16px + env(safe-area-inset-bottom));
+  max-width:720px;margin:0 auto;
+}
+#sheet .sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+#sheet .sh b{font-size:17px;font-weight:600;color:var(--navy)}
+#sheet .sh button{min-height:40px;padding:0 16px;font-size:13px}
+#sheet .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#sheet .sgrid button{
+  display:flex;align-items:center;gap:8px;justify-content:flex-start;
+  min-height:56px;padding:0 16px;font-size:15px;font-weight:600;color:var(--navy);text-align:start;
+}
+#sheet .sgrid button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 24px}
+#sheet .sgrid button[aria-selected="true"]{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+
+/* ---------- defect guide ---------- */
+.dlist{display:grid;gap:8px;margin-top:8px}
+.dbtn{
+  display:flex;align-items:center;gap:16px;justify-content:space-between;
+  text-align:start;min-height:56px;font-size:15px;font-weight:600;color:var(--navy);
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:8px 16px;
+}
+.dbtn small{display:block;font-size:13px;font-weight:400;color:var(--muted);direction:ltr;text-align:start}
+.dbtn[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.dbtn .arw{flex:0 0 8px;width:8px;height:8px;border-block-start:1.6px solid var(--muted);border-inline-end:1.6px solid var(--muted);transform:rotate(-45deg)}
+body.ltr .dbtn .arw{transform:rotate(45deg)}
+.dg-part{
+  display:inline-block;font-size:13px;font-weight:600;color:var(--accent);
+  border:1px solid var(--line);border-radius:var(--r-card);padding:4px 8px;margin-bottom:8px;
+}
+.dg-sec{font-size:13px;font-weight:600;color:var(--muted);margin:16px 0 8px}
+.dg-look{font-size:15px;line-height:1.7;color:var(--ink)}
+ol.dg-ol{margin:0;padding-inline-start:24px}
+ol.dg-ol li{font-size:15px;line-height:1.7;padding:4px 0}
+.dg-box{border:1px solid var(--line);border-inline-start:2px solid var(--accent);border-radius:var(--r-card);padding:16px;margin-top:16px}
+.dg-box b{display:block;font-size:13px;font-weight:600;color:var(--accent);margin-bottom:4px}
+
+/* ---------- charts ---------- */
+.chartbox{border:1px solid var(--line);border-radius:var(--r-card);padding:8px 8px 0;margin-top:8px;background:var(--card)}
+.chartbox svg{display:block;width:100%;height:auto}
+.chart-h{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:var(--muted);margin:16px 0 0}
+
+/* ---------- flashcards ---------- */
+.fc{display:block;width:100%;text-align:start;min-height:200px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:24px 16px;margin-top:8px}
+.fc .fcq{font-size:22px;font-weight:600;color:var(--navy);line-height:1.5}
+.fc .fce{display:block;font-size:15px;font-weight:400;color:var(--muted);direction:ltr;text-align:start;margin-top:8px}
+.fc .fca{display:block;font-size:17px;line-height:1.7;color:var(--ink);margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.fc .fctap{font-size:13px;color:var(--muted);margin-top:16px}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <div class="hmain">
+      <h1>تطبيق الطلاء</h1>
+      <div class="sub">حاسبات ومراجع وسجلات للخط</div>
+      <div class="sig">Ahmed Mohammed Magdy</div>
+    </div>
+    <div class="htools">
+      <button id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+      <button id="theme-toggle" type="button" aria-label="الوضع الليلي">ليلي</button>
+    </div>
+  </div>
+  <div id="save-state" class="savebar">على الجهاز فقط</div>
+</header>
+
+<main>
+  <!-- ============ 1. حاسبات ============ -->
+  <section class="view" id="view-calc" aria-labelledby="tab-calc">
+    <div class="card">
+      <h2>زمن الطلاء</h2>
+      <p class="lead">من السماكة والتيار إلى الزمن.</p>
+      <div class="grid2">
+        <div class="field"><label for="f-metal">المعدن</label><select id="f-metal"></select></div>
+        <div class="field"><label for="f-thick">السماكة <span class="hint">ميكرون</span></label><input id="f-thick" type="number" inputmode="decimal" step="0.1" min="0" value="5"></div>
+        <div class="field"><label for="f-j">التيار <span class="hint">A/dm²</span></label><input id="f-j" type="number" inputmode="decimal" step="0.1" min="0" value="2"></div>
+        <div class="field"><label for="f-eta">الكفاءة <span class="hint">%</span></label><input id="f-eta" type="number" inputmode="decimal" step="1" min="1" max="100" value="95"></div>
+        <div class="field"><label for="f-area">المساحة <span class="hint">dm² — اختياري</span></label><input id="f-area" type="number" inputmode="decimal" step="0.1" min="0" placeholder="2"></div>
+      </div>
+      <div class="out">
+        <div class="outrow big"><span class="k">الزمن</span><span class="v"><span id="f-time">4.1</span><small>دقيقة</small></span></div>
+        <div class="outrow"><span class="k">الساعة والدقيقة</span><span class="v" id="f-timeh">4 د 6 ث</span></div>
+        <div class="outrow"><span class="k">التيار</span><span class="v" id="f-jcm">0.02 A/cm²</span></div>
+        <div class="outrow"><span class="k">المعدن</span><span class="v" id="f-gm2">55.2 جم/م²</span></div>
+        <div class="outrow" id="f-rowamps" hidden><span class="k">التيار الكلي</span><span class="v" id="f-amps">4.0 A</span></div>
+        <div class="outrow" id="f-rowah" hidden><span class="k">أمبير-ساعة</span><span class="v" id="f-ah">0.27 Ah</span></div>
+      </div>
+      <div class="formula">t(min) = (δ × ρ × n × 96485) / (M × J × η × 60)</div>
+      <div class="row">
+        <button class="small" data-ex="f-silver5">فضة <bdi dir="ltr">5 µm</bdi></button>
+        <button class="small" data-ex="f-tin5">قصدير <bdi dir="ltr">5 µm</bdi></button>
+        <button class="small" data-ex="f-silver8">فضة <bdi dir="ltr">8 µm</bdi></button>
+      </div>
+      <div class="note">ثوابت المعدن: فضة 38.4 · قصدير 30.4 · نيكل 12.3 · نحاس 13.2 ميكرون·dm² لكل ساعة أمبير.</div>
+    </div>
+
+    <div class="card">
+      <h2>استهلاك المعدن</h2>
+      <p class="lead">الجرامات لكل متر مربع، ولكل قطعة.</p>
+      <div class="grid2">
+        <div class="field"><label for="m-metal">المعدن</label><select id="m-metal"></select></div>
+        <div class="field"><label for="m-thick">السماكة <span class="hint">ميكرون</span></label><input id="m-thick" type="number" inputmode="decimal" step="0.1" min="0" value="5"></div>
+        <div class="field"><label for="m-area">المساحة <span class="hint">م²</span></label><input id="m-area" type="number" inputmode="decimal" step="0.01" min="0" value="0.02"></div>
+        <div class="field"><label for="m-qty">العدد</label><input id="m-qty" type="number" inputmode="numeric" step="1" min="0" value="500"></div>
+        <div class="field"><label for="m-eta">الكفاءة <span class="hint">%</span></label><input id="m-eta" type="number" inputmode="decimal" step="1" min="1" max="100" value="95"></div>
+      </div>
+      <div class="out">
+        <div class="outrow big"><span class="k">لكل متر مربع</span><span class="v"><span id="m-gm2">55.2</span><small>جم/م²</small></span></div>
+        <div class="outrow"><span class="k">للقطعة</span><span class="v" id="m-part">1.1 جم</span></div>
+        <div class="outrow"><span class="k">الإجمالي</span><span class="v" id="m-total">550 جم</span></div>
+        <div class="outrow"><span class="k">عند كفاءة 100%</span><span class="v" id="m-total100">525 جم</span></div>
+      </div>
+      <div class="formula">g/m² = µm × ρ ÷ η</div>
+      <div class="row"><button class="small" data-ex="m-silver">فضة <bdi dir="ltr">0.02 m²</bdi></button><button class="small" data-ex="m-tin">قصدير <bdi dir="ltr">0.22 m²</bdi></button></div>
+      <div class="note">الفرق بين النظري والفعلي هو الفاقد. مثال القصدير في الكتاب مكتوب عند كفاءة 100%؛ وعند 95% يطلع أعلى.</div>
+    </div>
+
+    <div class="card">
+      <h2>تكلفة السحب</h2>
+      <p class="lead">المعدن اللي بيخرج مع الحامل.</p>
+      <div class="grid2">
+        <div class="field"><label for="d-ml">السحب لكل حامل <span class="hint">مل</span></label><input id="d-ml" type="number" inputmode="decimal" step="1" min="0" value="50"></div>
+        <div class="field"><label for="d-conc">التركيز <span class="hint">جم/لتر</span></label><input id="d-conc" type="number" inputmode="decimal" step="0.1" min="0" value="30"></div>
+        <div class="field"><label for="d-racks">الحوامل <span class="hint">في الوردية</span></label><input id="d-racks" type="number" inputmode="numeric" step="1" min="0" value="200"></div>
+        <div class="field"><label for="d-days">الأيام <span class="hint">في الشهر</span></label><input id="d-days" type="number" inputmode="numeric" step="1" min="1" value="22"></div>
+        <div class="field"><label for="d-price">سعر الجرام <span class="hint">جنيه</span></label><input id="d-price" type="number" inputmode="decimal" step="1" min="0" placeholder="45"></div>
+      </div>
+      <div class="out">
+        <div class="outrow big"><span class="k">في الشهر</span><span class="v"><span id="d-kgmonth">6.6</span><small>كجم</small></span></div>
+        <div class="outrow"><span class="k">لكل حامل</span><span class="v" id="d-grack">1.5 جم</span></div>
+        <div class="outrow"><span class="k">في الوردية</span><span class="v" id="d-gshift">300 جم</span></div>
+        <div class="outrow" id="d-rowmoney" hidden><span class="k">التكلفة في الشهر</span><span class="v" id="d-money">297,000 جنيه</span></div>
+      </div>
+      <div class="formula">kg/month = mL × g/L / 1000 × racks × days / 1000</div>
+      <div class="row"><button class="small" data-ex="d-book">فضة <bdi dir="ltr">50 mL · 30 g/L</bdi></button></div>
+      <div class="note">سعر الجرام سعرك انت، مش رقم من الكتاب.</div>
+    </div>
+
+    <div class="card">
+      <h2>تحضير الحمام</h2>
+      <p class="lead">الملح المطلوب والإضافة بالكيلو.</p>
+      <div class="grid2">
+        <div class="field"><label for="s-kg">المعدن <span class="hint">كجم</span></label><input id="s-kg" type="number" inputmode="decimal" step="0.1" min="0" value="4"></div>
+        <div class="field"><label for="s-frac">نسبة المعدن في الملح <span class="hint">%</span></label><input id="s-frac" type="number" inputmode="decimal" step="0.1" min="1" max="100" value="55"></div>
+      </div>
+      <div class="out">
+        <div class="outrow big"><span class="k">الملح</span><span class="v"><span id="s-salt">7.3</span><small>كجم</small></span></div>
+      </div>
+      <div class="grid2" style="margin-top:24px">
+        <div class="field"><label for="a-gl">الزيادة <span class="hint">جم/لتر</span></label><input id="a-gl" type="number" inputmode="decimal" step="0.05" min="0" value="0.5"></div>
+        <div class="field"><label for="a-vol">حجم الحوض <span class="hint">لتر</span></label><input id="a-vol" type="number" inputmode="decimal" step="10" min="0" value="3000"></div>
+      </div>
+      <div class="out">
+        <div class="outrow big"><span class="k">الإضافة</span><span class="v"><span id="a-kg">1.5</span><small>كجم</small></span></div>
+      </div>
+      <div class="formula">salt = metal / fraction · addition = g/L × litres / 1000</div>
+      <div class="row"><button class="small" data-ex="s-book">قصدير <bdi dir="ltr">4 kg · 55%</bdi></button><button class="small" data-ex="a-book"><bdi dir="ltr">0.5 g/L · 3000 L</bdi></button></div>
+      <div class="note">نسبة المعدن في الملح من شهادة المورد.</div>
+    </div>
+
+    <div class="card">
+      <h2>تحويل السماكة</h2>
+      <p class="lead">ميكرون وmil وجم/م².</p>
+      <div class="grid2">
+        <div class="field"><label for="c-val">القيمة</label><input id="c-val" type="number" inputmode="decimal" step="0.1" min="0" value="5"></div>
+        <div class="field"><label for="c-unit">الوحدة</label><select id="c-unit"><option value="um">ميكرون</option><option value="mil">mil</option><option value="gm2">جم/م²</option><option value="mm">مللي</option></select></div>
+        <div class="field"><label for="c-metal">المعدن</label><select id="c-metal"></select></div>
+      </div>
+      <div class="out">
+        <div class="outrow big"><span class="k">ميكرون</span><span class="v"><span id="c-um">5.0</span><small>µm</small></span></div>
+        <div class="outrow"><span class="k">mil</span><span class="v" id="c-mil">0.197</span></div>
+        <div class="outrow"><span class="k">جم/م² عند كفاءة 100%</span><span class="v" id="c-gm2">52.5</span></div>
+        <div class="outrow"><span class="k">مللي</span><span class="v" id="c-mm">0.0050</span></div>
+      </div>
+      <div class="formula">1 mil = 25.4 µm · g/m² = µm × ρ</div>
+    </div>
+  </section>
+
+  <!-- ============ 2. مراجع ============ -->
+  <section class="view" id="view-ref" aria-labelledby="tab-ref">
+    <div id="ref-body"></div>
+  </section>
+
+    <!-- ============ 6. الإنتاج والجودة ============ -->
+  <section class="view" id="view-prod" aria-labelledby="tab-prod">
+    <div class="card">
+      <h2>كفاءة الماكينة (OEE)</h2>
+      <p class="lead">الإتاحة × الأداء × الجودة.</p>
+      <div class="grid2">
+        <div class="field"><label for="o-plan">الوقت المخطط <span class="hint">دقيقة</span></label><input id="o-plan" type="number" inputmode="decimal" min="0" step="1" value="480"></div>
+        <div class="field"><label for="o-down">التوقف <span class="hint">دقيقة</span></label><input id="o-down" type="number" inputmode="decimal" min="0" step="1" value="60"></div>
+        <div class="field"><label for="o-cycle">الزمن المثالي <span class="hint">دقيقة/وحدة</span></label><input id="o-cycle" type="number" inputmode="decimal" min="0" step="0.1" value="1"></div>
+        <div class="field"><label for="o-out">الإنتاج <span class="hint">وحدة</span></label><input id="o-out" type="number" inputmode="decimal" min="0" step="1" value="370"></div>
+        <div class="field"><label for="o-good">السليم <span class="hint">وحدة</span></label><input id="o-good" type="number" inputmode="decimal" min="0" step="1" value="355"></div>
+      </div>
+      <div class="out">
+        <div class="outrow big"><span class="k">OEE</span><span class="v"><span id="o-oee">74</span><small>%</small></span></div>
+        <div class="outrow"><span class="k">الإتاحة</span><span class="v" id="o-a">87.5 %</span></div>
+        <div class="outrow"><span class="k">الأداء</span><span class="v" id="o-p">88.1 %</span></div>
+        <div class="outrow"><span class="k">الجودة</span><span class="v" id="o-q">95.9 %</span></div>
+      </div>
+      <div class="formula">A = (planned − down) / planned · P = output / (run / cycle) · Q = good / output</div>
+      <div class="row"><button class="small" data-ex="o-book">مثال الكتاب</button></div>
+    </div>
+
+    <div class="card">
+      <h2>الطاقة وموازنة الخط</h2>
+      <p class="lead">الـTakt وعدد المحطات.</p>
+      <div class="grid2">
+        <div class="field"><label for="c-time">الوقت المتاح <span class="hint">دقيقة</span></label><input id="c-time" type="number" inputmode="decimal" min="0" step="1" value="480"></div>
+        <div class="field"><label for="c-demand">الطلب <span class="hint">وحدة</span></label><input id="c-demand" type="number" inputmode="decimal" min="0" step="1" value="80"></div>
+        <div class="field"><label for="c-work">الشغل <span class="hint">دقيقة/وحدة</span></label><input id="c-work" type="number" inputmode="decimal" min="0" step="0.1" value="20"></div>
+        <div class="field"><label for="c-stations">المحطات</label><input id="c-stations" type="number" inputmode="numeric" min="1" step="1" value="4"></div>
+      </div>
+      <div class="out">
+        <div class="outrow big"><span class="k">الـTakt</span><span class="v"><span id="c-takt">6.0</span><small>دقيقة/وحدة</small></span></div>
+        <div class="outrow"><span class="k">أقل عدد محطات</span><span class="v" id="c-min">4</span></div>
+        <div class="outrow"><span class="k">كفاءة الخط</span><span class="v" id="c-eff">83.3 %</span></div>
+        <div class="outrow"><span class="k">الطاقة</span><span class="v" id="c-cap">80 وحدة</span></div>
+      </div>
+      <div class="formula">takt = time / demand · min stations = work / takt · eff = work / (stations × takt)</div>
+      <div class="row"><button class="small" data-ex="c-book">مثال الكتاب</button></div>
+    </div>
+
+    <div class="card">
+      <h2>قدرة العملية (Cp و Cpk)</h2>
+      <p class="lead">الصق القراءات، وحدد الحدين.</p>
+      <div class="field"><label for="cp-data">القراءات</label><textarea id="cp-data" placeholder="4.8 5.1 5.2 4.9 5.3"></textarea></div>
+      <div class="grid2" style="margin-top:16px">
+        <div class="field"><label for="cp-usl">الحد الأعلى <span class="hint">USL</span></label><input id="cp-usl" type="number" inputmode="decimal" step="0.1" value="6"></div>
+        <div class="field"><label for="cp-lsl">الحد الأدنى <span class="hint">LSL</span></label><input id="cp-lsl" type="number" inputmode="decimal" step="0.1" value="4"></div>
+      </div>
+      <div class="out">
+        <div class="outrow big"><span class="k">Cpk</span><span class="v" id="cp-cpk">—</span></div>
+        <div class="outrow"><span class="k">Cp</span><span class="v" id="cp-cp">—</span></div>
+        <div class="outrow"><span class="k">الحكم</span><span class="v" id="cp-verdict">—</span></div>
+        <div class="outrow"><span class="k">القراءات</span><span class="v" id="cp-n">0</span></div>
+        <div class="outrow"><span class="k">المتوسط والانحراف</span><span class="v" id="cp-ms">—</span></div>
+      </div>
+      <div class="formula">Cp = (USL − LSL) / 6σ · Cpk = min((USL − x̄)/3σ, (x̄ − LSL)/3σ)</div>
+      <div class="row"><button class="small" data-ex="cp-book">مثال</button></div>
+      <div class="note">Cpk أقل من 1.33 = العملية مش قادرة.</div>
+    </div>
+
+    <div class="card">
+      <h2>مستوى السيجما (DPMO)</h2>
+      <p class="lead">DPMO إلى مستوى سيجما.</p>
+      <div class="grid3">
+        <div class="field"><label for="s-def">العيوب</label><input id="s-def" type="number" inputmode="numeric" min="0" step="1" value="30"></div>
+        <div class="field"><label for="s-units">الوحدات</label><input id="s-units" type="number" inputmode="numeric" min="0" step="1" value="200"></div>
+        <div class="field"><label for="s-opp">الفرص</label><input id="s-opp" type="number" inputmode="numeric" min="1" step="1" value="5"></div>
+      </div>
+      <div class="out">
+        <div class="outrow big"><span class="k">DPMO</span><span class="v"><span id="s-dpmo">30,000</span></span></div>
+        <div class="outrow"><span class="k">مستوى السيجما</span><span class="v" id="s-sigma">3.4 σ</span></div>
+        <div class="outrow"><span class="k">نسبة الصح</span><span class="v" id="s-yield">97 %</span></div>
+      </div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>المستوى</th><th>DPMO</th><th>الصح</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1σ</td><td class="num">690,000</td><td class="num">31%</td></tr>
+          <tr><td class="num">2σ</td><td class="num">308,537</td><td class="num">69.1%</td></tr>
+          <tr><td class="num">3σ</td><td class="num">66,807</td><td class="num">93.3%</td></tr>
+          <tr><td class="num">4σ</td><td class="num">6,210</td><td class="num">99.38%</td></tr>
+          <tr><td class="num">5σ</td><td class="num">233</td><td class="num">99.977%</td></tr>
+          <tr><td class="num">6σ</td><td class="num">3.4</td><td class="num">99.99966%</td></tr>
+        </tbody>
+      </table></div>
+      <div class="row"><button class="small" data-ex="s-book">مثال الكتاب</button></div>
+    </div>
+
+    <div class="card">
+      <h2>تكلفة الجودة</h2>
+      <p class="lead">COPQ من المبيعات.</p>
+      <div class="grid2">
+        <div class="field"><label for="q-prev">المنع <span class="hint">جنيه</span></label><input id="q-prev" type="number" inputmode="decimal" min="0" step="1000" value="200000"></div>
+        <div class="field"><label for="q-appr">التقييم <span class="hint">جنيه</span></label><input id="q-appr" type="number" inputmode="decimal" min="0" step="1000" value="300000"></div>
+        <div class="field"><label for="q-int">فشل داخلي <span class="hint">جنيه</span></label><input id="q-int" type="number" inputmode="decimal" min="0" step="1000" value="600000"></div>
+        <div class="field"><label for="q-ext">فشل خارجي <span class="hint">جنيه</span></label><input id="q-ext" type="number" inputmode="decimal" min="0" step="1000" value="400000"></div>
+        <div class="field"><label for="q-sales">المبيعات <span class="hint">جنيه</span></label><input id="q-sales" type="number" inputmode="decimal" min="0" step="1000" value="20000000"></div>
+      </div>
+      <div class="out">
+        <div class="outrow big"><span class="k">COPQ</span><span class="v"><span id="q-copq">1,000,000</span><small>جنيه</small></span></div>
+        <div class="outrow"><span class="k">من المبيعات</span><span class="v" id="q-pct">5.0 %</span></div>
+        <div class="outrow"><span class="k">الإجمالي</span><span class="v" id="q-total">1,500,000 جنيه</span></div>
+        <div class="outrow"><span class="k">المنع والتقييم</span><span class="v" id="q-pshare">33 %</span></div>
+      </div>
+      <div class="formula">COPQ = internal + external · % = COPQ / sales × 100</div>
+    </div>
+
+    <div class="card">
+      <h2>سجل العيوب</h2>
+      <div class="grid2">
+        <div class="field"><label for="df-date">التاريخ</label><input id="df-date" type="date"></div>
+        <div class="field"><label for="df-prod">المنتج</label><input id="df-prod" type="text" placeholder="بسبار · تشغيلة 12"></div>
+      </div>
+      <div class="field" style="margin-top:16px"><label for="df-type">النوع</label><input id="df-type" type="text" list="defect-types" placeholder="اختر أو اكتب">
+        <datalist id="defect-types"><option>تقشير / التصاق ضعيف</option><option>مسامية / تنقير</option><option>حرق عند الحواف</option><option>عقد / شجر</option><option>سماكة أقل من الحد</option><option>تغير لون / اصفرار</option><option>عيب دهان</option><option>خطوط / حبيبات</option><option>اسمرار الفضة</option><option>أخرى</option></datalist>
+      </div>
+      <div class="grid2" style="margin-top:16px">
+        <div class="field"><label for="df-cause">السبب</label><input id="df-cause" type="text" placeholder="شطف ناقص"></div>
+        <div class="field"><label for="df-act">الإجراء</label><input id="df-act" type="text" placeholder="تجديد ماء الشطف"></div>
+      </div>
+      <div class="field" style="margin-top:16px"><label for="df-status">الحالة</label><select id="df-status"><option>مفتوح</option><option>قيد التنفيذ</option><option>مقفول</option></select></div>
+      <div class="row"><button class="primary" id="df-save">أضف</button><button id="df-cancel" hidden>إلغاء</button></div>
+      <div class="note" id="df-msg" hidden></div>
+    </div>
+
+    <div class="card">
+      <h2>سجل عدم المطابقة (NCR)</h2>
+      <div class="grid2">
+        <div class="field"><label for="nc-date">التاريخ</label><input id="nc-date" type="date"></div>
+        <div class="field"><label for="nc-prod">المنتج</label><input id="nc-prod" type="text" placeholder="fishplate · تشغيلة 8"></div>
+      </div>
+      <div class="field" style="margin-top:16px"><label for="nc-desc">عدم المطابقة</label><input id="nc-desc" type="text" placeholder="سماكة أقل من الحد"></div>
+      <div class="field" style="margin-top:16px"><label for="nc-req">المتطلب</label><input id="nc-req" type="text" placeholder="8 ميكرون حد أدنى"></div>
+      <div class="field" style="margin-top:16px"><label for="nc-evid">الدليل</label><input id="nc-evid" type="text" placeholder="5.2 ميكرون على 3 من 20"></div>
+      <div class="grid2" style="margin-top:16px">
+        <div class="field"><label for="nc-cause">السبب</label><input id="nc-cause" type="text" placeholder="زمن قصير"></div>
+        <div class="field"><label for="nc-act">الإجراء</label><input id="nc-act" type="text" placeholder="ضبط الزمن"></div>
+      </div>
+      <div class="field" style="margin-top:16px"><label for="nc-status">الحالة</label><select id="nc-status"><option>مفتوح</option><option>قيد التنفيذ</option><option>مقفول</option></select></div>
+      <div class="row"><button class="primary" id="nc-save">أضف</button><button id="nc-cancel" hidden>إلغاء</button></div>
+      <div class="note" id="nc-msg" hidden></div>
+    </div>
+
+    <div class="card">
+      <h2>باريتو العيوب</h2>
+      <p class="lead">من سجل العيوب.</p>
+      <div id="pareto-box"><p class="empty">مفيش عيوب مسجلة. أضف أول عيب.</p></div>
+    </div>
+
+    <div class="card">
+      <h2>السجلات</h2>
+      <div class="row" style="margin-top:0;margin-bottom:16px"><button class="small" id="df-export">نزّل عيوب CSV</button><button class="small" id="nc-export">نزّل NCR CSV</button></div>
+      <div class="sect">العيوب</div>
+      <div id="df-list"></div>
+      <div class="sect">NCR</div>
+      <div id="nc-list"></div>
+    </div>
+  </section>
+
+
+  <!-- ============ 3. كويز ============ -->
+  <section class="view" id="view-quiz" aria-labelledby="tab-quiz">
+    <div class="card qbox" id="quiz-card"></div>
+  </section>
+
+  <!-- ============ 4. خطتي ============ -->
+  <section class="view" id="view-plan" aria-labelledby="tab-plan">
+    <div class="card">
+      <h2>خطة الـ12 أسبوع</h2>
+      <p class="lead">كل أسبوع مهمة على الخط ورقم تعرضه.</p>
+      <div class="prog"><i id="plan-bar"></i></div>
+      <div class="plabel"><span id="plan-count">0 من 36 مهمة</span><span id="plan-pct">0%</span></div>
+      <p class="emptynote" id="plan-empty">لسه مابدأتش. علّم أول مهمة.</p>
+      <div class="row"><button class="small" id="plan-reset">ابدأ من جديد</button></div>
+    </div>
+    <div id="plan-body"></div>
+  </section>
+
+  <!-- ============ 5. سجل وردية ============ -->
+  <section class="view" id="view-log" aria-labelledby="tab-log">
+    <div class="card">
+      <h2>سجل الوردية</h2>
+      <p class="lead">تحليل الحمام، محفوظ على الجهاز.</p>
+      <div class="grid2">
+        <div class="field"><label for="l-date">التاريخ</label><input id="l-date" type="date"></div>
+        <div class="field"><label for="l-bath">الحوض</label><select id="l-bath">
+          <option>فضة سيانيدي</option><option>فضة غير سيانيدي</option><option>ضربة فضة</option>
+          <option>قصدير MSA</option><option>قصدير كبريتات</option><option>تحضير</option>
+          <option>دهان</option><option>آخر</option>
+        </select></div>
+        <div class="field"><label for="l-ph">pH</label><input id="l-ph" type="number" inputmode="decimal" step="0.1" placeholder="11.5"></div>
+        <div class="field"><label for="l-conc">المعدن <span class="hint">جم/لتر</span></label><input id="l-conc" type="number" inputmode="decimal" step="0.1" placeholder="30"></div>
+        <div class="field"><label for="l-add">الإضافة</label><input id="l-add" type="text" placeholder="1.5 كجم"></div>
+        <div class="field"><label for="l-free">السيانيد أو الحمض <span class="hint">جم/لتر</span></label><input id="l-free" type="number" inputmode="decimal" step="0.1" placeholder="20"></div>
+      </div>
+      <div class="field" style="margin-top:16px"><label for="l-notes">ملاحظات</label><textarea id="l-notes" placeholder="لوحة Hull، حرارة، عكارة"></textarea></div>
+      <div class="row"><button class="primary" id="l-save">أضف</button><button id="l-clear">امسح</button></div>
+      <div class="note" id="l-msg" hidden></div>
+    </div>
+    <div class="card">
+      <h2>الورديات</h2>
+      <div class="row" style="margin-top:0;margin-bottom:16px"><button class="small" id="l-export">نزّل CSV</button><span class="tag" id="l-count">0 وردية</span></div>
+      <div id="log-list"></div>
+    </div>
+    <div class="card">
+      <h2>النسخة الاحتياطية</h2>
+      <p class="lead">ملف واحد فيه كل حاجة. الاستيراد بيستبدل اللي على الجهاز.</p>
+      <div class="row">
+        <button id="backup-btn">نزّل نسخة</button>
+        <label class="filebtn" for="restore-file">استورد</label>
+        <input type="file" id="restore-file" accept="application/json,.json">
+      </div>
+      <div class="note" id="backup-msg" hidden></div>
+    </div>
+  </section>
+
+    <!-- ============ 7. دليل العيوب ============ -->
+  <section class="view" id="view-defect" aria-labelledby="tab-defect">
+    <div class="card">
+      <h2>دليل العيوب</h2>
+      <p class="lead">اختر العيب، وخد السبب وأول فحص.</p>
+      <div class="dlist" id="dg-list"></div>
+    </div>
+    <div id="dg-detail"></div>
+  </section>
+
+
+
+    <!-- ============ 8. حاسبات المعمل ============ -->
+  <section class="view" id="view-lab" aria-labelledby="tab-lab">
+    <div class="card">
+      <h2>تحضير محلول</h2>
+      <p class="lead">الكتلة المطلوبة من التركيز والحجم.</p>
+      <div class="grid2">
+        <div class="field"><label for="lb-unit">الوحدة</label><select id="lb-unit">
+          <option value="gl">جم/لتر</option><option value="pct">%</option><option value="ppm">ppm</option><option value="mol" selected>مول/لتر</option>
+        </select></div>
+        <div class="field"><label for="lb-conc">التركيز</label><input id="lb-conc" type="number" inputmode="decimal" step="0.01" min="0" value="0.1"></div>
+        <div class="field"><label for="lb-vol">الحجم <span class="hint">لتر</span></label><input id="lb-vol" type="number" inputmode="decimal" step="0.1" min="0" value="1"></div>
+        <div class="field"><label for="lb-mw">الوزن الجزيئي <span class="hint">جم/مول</span></label><input id="lb-mw" type="number" inputmode="decimal" step="0.01" min="0" value="58.44"></div>
+        <div class="field"><label for="lb-pur">النقاوة <span class="hint">%</span></label><input id="lb-pur" type="number" inputmode="decimal" step="0.1" min="1" max="100" value="99.5"></div>
+        <div class="field"><label for="lb-frac">نسبة المعدن في الملح <span class="hint">%</span></label><input id="lb-frac" type="number" inputmode="decimal" step="0.1" min="1" max="100" value="100"></div>
+      </div>
+      <div class="out">
+        <div class="outrow big"><span class="k">الوزن المطلوب</span><span class="v"><span id="lb-mass">5.87</span><small>جم</small></span></div>
+        <div class="outrow"><span class="k">الملح لو المعدن أقل من 100 في المية</span><span class="v" id="lb-salt">5.87 جم</span></div>
+        <div class="outrow"><span class="k">المعدن في المحلول</span><span class="v" id="lb-metal">5.84 جم</span></div>
+      </div>
+      <div class="formula">mass (g) = C × V × MW ÷ purity</div>
+      <div class="row"><button class="small" data-ex="lb-nacl">كلوريد صوديوم <bdi dir="ltr">0.1 M</bdi></button><button class="small" data-ex="lb-ag">فضة <bdi dir="ltr">30 g/L</bdi></button></div>
+      <div class="note">مثال الكتاب: 1 لتر من NaCl عند 0.1 مول/لتر، وزن جزيئي 58.44، نقاوة 99.5% = 5.873 جم.</div>
+    </div>
+
+    <div class="card">
+      <h2>التخفيف</h2>
+      <p class="lead">سيب خانة فاضية، وهي اللي تتحسب.</p>
+      <div class="grid2">
+        <div class="field"><label for="lb-c1">التركيز الأول <span class="hint">جم/لتر</span></label><input id="lb-c1" type="number" inputmode="decimal" step="0.1" min="0" placeholder="—"></div>
+        <div class="field"><label for="lb-v1">الحجم الأول <span class="hint">لتر</span></label><input id="lb-v1" type="number" inputmode="decimal" step="0.1" min="0" placeholder="—"></div>
+        <div class="field"><label for="lb-c2">التركيز الثاني <span class="hint">جم/لتر</span></label><input id="lb-c2" type="number" inputmode="decimal" step="0.1" min="0" placeholder="—"></div>
+        <div class="field"><label for="lb-v2">الحجم الثاني <span class="hint">لتر</span></label><input id="lb-v2" type="number" inputmode="decimal" step="0.1" min="0" placeholder="—"></div>
+      </div>
+      <div class="out">
+        <div class="outrow big"><span class="k">الناتج</span><span class="v"><span id="lb-dil">—</span></span></div>
+        <div class="outrow"><span class="k">الماء المضاف</span><span class="v" id="lb-water">—</span></div>
+      </div>
+      <div class="formula">C1 × V1 = C2 × V2</div>
+      <div class="row"><button class="small" data-ex="lb-dil">تخفيف <bdi dir="ltr">30 → 10 g/L</bdi></button></div>
+      <div class="note">الحجم الثاني هو الحجم النهائي بعد إضافة الماء، مش حجم الماء.</div>
+    </div>
+
+    <div class="card">
+      <h2>المعايرة</h2>
+      <p class="lead">من حجم المعاير إلى تركيز الحمام.</p>
+      <div class="grid2">
+        <div class="field"><label for="lb-vt">حجم المعاير <span class="hint">مل</span></label><input id="lb-vt" type="number" inputmode="decimal" step="0.1" min="0" value="10"></div>
+        <div class="field"><label for="lb-mt">تركيز المعاير <span class="hint">مول/لتر</span></label><input id="lb-mt" type="number" inputmode="decimal" step="0.001" min="0" value="0.1"></div>
+        <div class="field"><label for="lb-st">العامل الستوكيومتري</label><input id="lb-st" type="number" inputmode="decimal" step="0.5" min="0.5" value="2"></div>
+        <div class="field"><label for="lb-mw2">الوزن الجزيئي <span class="hint">جم/مول</span></label><input id="lb-mw2" type="number" inputmode="decimal" step="0.01" min="0" value="26.02"></div>
+        <div class="field"><label for="lb-vs">حجم العينة <span class="hint">مل</span></label><input id="lb-vs" type="number" inputmode="decimal" step="0.1" min="0" value="25"></div>
+      </div>
+      <div class="out">
+        <div class="outrow big"><span class="k">التركيز</span><span class="v"><span id="lb-tconc">2.08</span><small>جم/لتر</small></span></div>
+        <div class="outrow"><span class="k">في العينة</span><span class="v" id="lb-tmg">52.0 مجم</span></div>
+      </div>
+      <div class="formula">C (g/L) = Vt × Mt × f × MW ÷ Vs</div>
+      <div class="row"><button class="small" data-ex="lb-tit">سيانيد حر <bdi dir="ltr">10 mL · 0.1 M</bdi></button></div>
+      <div class="note">العامل الستوكيومتري = مولات المادة المقاسة لكل مول معاير. للسيانيد مع نترات الفضة = 2.</div>
+    </div>
+
+    <div class="card">
+      <h2>المولارية والنورمولية</h2>
+      <p class="lead">تحويل بين المولارية والنسبة والجرام لكل لتر.</p>
+      <div class="grid2">
+        <div class="field"><label for="lb-reagent">مادة شائعة</label><select id="lb-reagent"></select></div>
+        <div class="field"><label for="lb-mm">المولارية <span class="hint">مول/لتر</span></label><input id="lb-mm" type="number" inputmode="decimal" step="0.01" min="0" value="1"></div>
+        <div class="field"><label for="lb-mw3">الوزن الجزيئي <span class="hint">جم/مول</span></label><input id="lb-mw3" type="number" inputmode="decimal" step="0.01" min="0" value="98.08"></div>
+        <div class="field"><label for="lb-eq">عدد المكافئات</label><input id="lb-eq" type="number" inputmode="decimal" step="1" min="1" value="2"></div>
+      </div>
+      <div class="out">
+        <div class="outrow big"><span class="k">جم/لتر</span><span class="v"><span id="lb-gl">98.1</span><small>جم/لتر</small></span></div>
+        <div class="outrow"><span class="k">النسبة</span><span class="v" id="lb-pct">9.81 %</span></div>
+        <div class="outrow"><span class="k">النورمولية</span><span class="v" id="lb-norm">2.00 N</span></div>
+        <div class="outrow"><span class="k">ppm</span><span class="v" id="lb-ppm">98,080</span></div>
+      </div>
+      <div class="formula">g/L = M × MW · N = M × eq · % = g/L ÷ 10 · ppm = g/L × 1000</div>
+      <div class="note">النسبة هنا وزن/حجم (جم لكل 100 مل). لو المادة سائلة، الوزن النوعي بيتحسب من شهادة المورد.</div>
+    </div>
+  </section>
+
+
+
+    <!-- ============ 9. رسوم سجل الحمام ============ -->
+  <section class="view" id="view-chart" aria-labelledby="tab-more">
+    <div class="card">
+      <h2>رسوم الحمام</h2>
+      <p class="lead">المعدن والـpH من سجل الوردية.</p>
+      <div class="field"><label for="ch-bath">الحوض</label><select id="ch-bath"></select></div>
+      <div class="chart-h"><span>المعدن <bdi dir="ltr">g/L</bdi></span><span id="ch-meta">—</span></div>
+      <div id="ch-metal"></div>
+      <div class="chart-h"><span>pH</span><span id="ch-phmeta">—</span></div>
+      <div id="ch-ph"></div>
+      <div class="note" id="ch-note">الشريط الرمادي هو مدى الضبط من المرجع. النقط هي قراءات السجل.</div>
+    </div>
+  </section>
+
+
+
+    <!-- ============ 10. بطاقات مراجعة ============ -->
+  <section class="view" id="view-cards" aria-labelledby="tab-more">
+    <div class="card">
+      <h2>بطاقات مراجعة</h2>
+      <p class="lead">اقلب البطاقة، وقل إن كنت عارفها.</p>
+      <div class="prog"><i id="fc-bar"></i></div>
+      <div class="plabel"><span id="fc-due">—</span><span id="fc-total">—</span></div>
+      <div id="fc-box"></div>
+      <div class="row" id="fc-actions"></div>
+      <div class="note">الجدول: اللي تعرفه بيرجع بعد 1 ثم 3 ثم 7 ثم 16 يوم، واللي مش متأكد بيرجع في نفس الجلسة.</div>
+    </div>
+  </section>
+
+
+
+  <p class="foot" id="app-foot">الأرقام من كتاب الجودة — إصدار v8. يعمل بدون إنترنت، وكل حاجة محفوظة على جهازك.</p>
+  <p class="foot sigf">Ahmed Mohammed Magdy</p>
+</main>
+
+<nav class="tabs" role="tablist" aria-label="الأقسام">
+  <button role="tab" id="tab-calc" data-view="calc" aria-selected="true">
+    <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2M16 16h.01"/></svg>
+    <span>حاسبات</span>
+  </button>
+  <button role="tab" id="tab-ref" data-view="ref" aria-selected="false">
+    <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M15 3v5h5M8 13h8M8 17h5"/></svg>
+    <span>مراجع</span>
+  </button>
+  <button role="tab" id="tab-defect" data-view="defect" aria-selected="false">
+    <svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/></svg>
+    <span>عيوب</span>
+  </button>
+  <button role="tab" id="tab-lab" data-view="lab" aria-selected="false">
+    <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/></svg>
+    <span>معمل</span>
+  </button>
+  <button role="tab" id="tab-log" data-view="log" aria-selected="false">
+    <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+    <span>السجل</span>
+  </button>
+  <button role="tab" id="tab-more" data-view="more" aria-selected="false">
+    <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>
+    <span>المزيد</span>
+  </button>
+</nav>
+
+<div id="sheet" aria-hidden="true">
+  <div class="scrim" data-close-sheet="1"></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sh"><b id="sheet-title">المزيد</b><button type="button" data-close-sheet="1">إغلاق</button></div>
+    <div class="sgrid">
+      <button type="button" data-view="quiz" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.4 2.5c-.6.2-.9.7-.9 1.3v.5"/><path d="M12 17h.01"/></svg><span>كويز</span></button>
+      <button type="button" data-view="cards" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="13" rx="2"/><path d="M8 6V4h11a2 2 0 0 1 2 2v11h-2"/></svg><span>بطاقات</span></button>
+      <button type="button" data-view="chart" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M7 15l3-4 3 2 4-6"/></svg><span>الرسوم</span></button>
+      <button type="button" data-view="plan" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M18.5 16.5l1.5 1.5 3-3"/></svg><span>الخطة</span></button>
+      <button type="button" data-view="prod" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>الإنتاج</span></button>
+    </div>
+  </div>
+</div>
+
+<noscript><p style="padding:16px">التطبيق محتاج جافاسكربت شغال في المتصفح.</p></noscript>
+<script>
+(function(){
+"use strict";
+/* ---------- مراجع: صفوف قصيرة (عربي / إنجليزي / قيمة / ملاحظة) ---------- */
+const REF = {
+  silver: [
+    ['سيانيدي لامع', 'Cyanide bright', 'فضة 20–40 · سيانيد حر 15–30 · كربونات 30–90 جم/لتر', 'Ag 20–40 · free CN 15–30 · carbonate 30–90 g/L', 'pH 11–13 · 15–30 °C · 0.5–3 A/dm²', 'pH 11–13 · 15–30 °C · 0.5–3 A/dm²'],
+    ['ضربة فضة', 'Silver strike', 'فضة 1–3 · سيانيد حر 60–90 جم/لتر', 'Ag 1–3 · free CN 60–90 g/L', 'حرارة الغرفة · 1–3 A/dm² · 30–60 ثانية', 'Room temperature · 1–3 A/dm² · 30–60 s'],
+    ['غير سيانيدي', 'Non-cyanide', 'فضة 10–30 جم/لتر', 'Ag 10–30 g/L', 'pH 8–10 · 20–40 °C · 0.5–3 A/dm²', 'pH 8–10 · 20–40 °C · 0.5–3 A/dm²'],
+    ['الأنود', 'Anode', 'نقاوة 99.95% على الأقل', 'Purity 99.95% minimum', 'أنود:كاثود 1:1 إلى 2:1', 'Anode:cathode 1:1 to 2:1']
+  ],
+  tin: [
+    ['MSA', 'MSA', 'قصدير 60–100 · حمض حر 100–180 جم/لتر', 'Sn 60–100 · free acid 100–180 g/L', '20–30 °C', '20–30 °C'],
+    ['كبريتات', 'Sulphate', 'قصدير كبريتات + حمض كبريتيك', 'Tin sulphate + sulphuric acid', 'ذوبان أقل وعكارة أعلى', 'Lower solubility, more haze']
+  ],
+  thick: [
+    ['فضة — مقاومة تلامس', 'Silver — contact resistance', '1–3 µm', '1–3 µm', 'تغطية كاملة وقفل المسامية', 'Full coverage and pore closure'],
+    ['فضة — فك وتركيب', 'Silver — repeated mating', '5–10 µm', '5–10 µm', 'عدد مرات الربط وخشونة السطح', 'Mating cycles and surface roughness'],
+    ['فضة — أسطح متحركة', 'Silver — moving surfaces', '8–15 µm', '8–15 µm', 'التآكل الميكانيكي وصلادة الطبقة', 'Mechanical wear and coating hardness'],
+    ['قصدير — بسبار', 'Tin — busbar', '3–10 µm', '3–10 µm', 'الرسم والرشح وقابلية اللحام', 'Drawing, salt spray, solderability'],
+    ['بودرة', 'Powder', '60–100 µm', '60–100 µm', '180–200 °C', '180–200 °C'],
+    ['e-coat', 'E-coat', '15–30 µm', '15–30 µm', '150–180 °C', '150–180 °C'],
+    ['إيبوكيس سائل', 'Liquid epoxy', '40–80 µm', '40–80 µm', 'طبقة أو طبقتين', 'One or two coats'],
+    ['دهان الخزان', 'Tank coating', '160–240 µm', '160–240 µm', 'برايمر + تكويت · C4/C5', 'Primer + topcoat · C4/C5']
+  ],
+  limits: [
+    ['زنك كهربائي', 'Electroplated zinc', '8–15 µm', '8–15 µm', '', ''],
+    ['نيكل–زنك', 'Nickel–zinc', '8–12 µm', '8–12 µm', '', ''],
+    ['نيكل تزييني', 'Decorative nickel', '10–25 µm', '10–25 µm', '', ''],
+    ['كروم تزييني', 'Decorative chrome', '0.25–0.8 µm', '0.25–0.8 µm', '', ''],
+    ['طلاء بودرة', 'Powder coating', '60–80 µm', '60–80 µm', '', ''],
+    ['E-coat', 'E-coat', '15–25 µm', '15–25 µm', '', ''],
+    ['أنودة Type II', 'Anodising Type II', '10–25 µm', '10–25 µm', '', ''],
+    ['جلفنة بالغمس', 'Hot-dip galvanising', 'ISO 1461', 'ISO 1461', 'حسب سماكة القطعة', 'Depends on section thickness']
+  ],
+  control: [
+    ['الفضة', 'Silver', '20–40 جم/لتر', '20–40 g/L', 'معايرة · يومي', 'Titration · daily'],
+    ['السيانيد الحر', 'Free cyanide', '15–30 جم/لتر', '15–30 g/L', 'معايرة · يومي', 'Titration · daily'],
+    ['الكربونات', 'Carbonate', '30–90 جم/لتر', '30–90 g/L', 'معايرة · أسبوعي', 'Titration · weekly'],
+    ['pH الفضة', 'Silver pH', '11–13', '11–13', 'pH متر · يومي', 'pH meter · daily'],
+    ['حرارة الفضة', 'Silver temperature', '15–30 °C', '15–30 °C', 'ترمومتر · كل وردية', 'Thermometer · every shift'],
+    ['الإضافات', 'Addition agents', 'لوحة Hull', 'Hull cell', 'كل وردية', 'Every shift'],
+    ['القصدير', 'Tin', '60–100 جم/لتر', '60–100 g/L', 'معايرة · يومي', 'Titration · daily'],
+    ['حمض MSA الحر', 'Free MSA', '100–180 جم/لتر', '100–180 g/L', 'معايرة · يومي', 'Titration · daily'],
+    ['حرارة القصدير', 'Tin temperature', '20–30 °C', '20–30 °C', 'ترمومتر · كل وردية', 'Thermometer · every shift'],
+    ['مزيل الشحوم', 'Degreaser', '30–60 جم/لتر', '30–60 g/L', 'يومي · 50–65 °C', 'Daily · 50–65 °C'],
+    ['حمض التنشيط', 'Activation acid', '5–10 %', '5–10 %', 'يومي', 'Daily'],
+    ['الحديد الذائب', 'Dissolved iron', 'أقل من 30 جم/لتر', 'Below 30 g/L', 'أسبوعي', 'Weekly'],
+    ['توصيلية الشطف', 'Rinse conductivity', 'أقل من 10–20 µS/cm', 'Below 10–20 µS/cm', 'كل وردية', 'Every shift'],
+    ['فوسفاتة', 'Phosphate coat', '1.5–4 جم/م²', '1.5–4 g/m²', 'أسبوعي', 'Weekly']
+  ],
+  tests: [
+    ['سماكة — مغناطيسي', 'Thickness — magnetic', 'ISO 2178:2016', 'ISO 2178:2016', 'دهان على صلب', 'Paint on steel'],
+    ['سماكة — تيار دوامي', 'Thickness — eddy current', 'ISO 2360:2017', 'ISO 2360:2017', 'دهان على ألومنيوم ونحاس', 'Paint on aluminium and copper'],
+    ['سماكة — مقطع', 'Thickness — cross-section', 'ISO 1463:2021', 'ISO 1463:2021', 'الحكم عند الخلاف', 'Referee in disputes'],
+    ['سماكة — كولومتري', 'Thickness — coulometric', 'ISO 2177:2003', 'ISO 2177:2003', 'فضة وقصدير على نحاس', 'Silver and tin on copper'],
+    ['سماكة — XRF', 'Thickness — XRF', 'ISO 3497:2000', 'ISO 3497:2000', 'الأسرع للفضة والقصدير', 'Fastest for silver and tin'],
+    ['سماكة فيلم الدهان', 'Paint film thickness', 'ISO 2808:2019', 'ISO 2808:2019', 'المرجع الجامع', 'Collecting standard'],
+    ['التصاق — قطع متقاطع', 'Adhesion — cross-cut', 'ISO 2409:2020', 'ISO 2409:2020', 'الدهان · مقارن', 'Paint · comparative'],
+    ['التصاق — شد', 'Adhesion — pull-off', 'ISO 4624:2023', 'ISO 4624:2023', 'الدهان · كمي', 'Paint · quantitative'],
+    ['التصاق المعادن', 'Metal adhesion', 'ISO 2819:2017 · ISO 4522-2:1985', 'ISO 2819:2017 · ISO 4522-2:1985', 'الفضة والقصدير', 'Silver and tin'],
+    ['الرشح الملحي', 'Salt spray', 'ISO 9227:2022', 'ISO 9227:2022', '35 °C · 50 g/L NaCl · pH 6.5–7.2', '35 °C · 50 g/L NaCl · pH 6.5–7.2'],
+    ['تقييم الرشح', 'Salt spray rating', 'ISO 10289:1999', 'ISO 10289:1999', 'درجة موحدة', 'Common rating scale'],
+    ['عيوب الدهان', 'Paint defects', 'ISO 4628-1 · 2 · 3', 'ISO 4628-1 · 2 · 3', 'فقاعات وصدأ وتغيرات', 'Blistering, rust, change'],
+    ['الثين', 'Bend test', 'ISO 1519:2011', 'ISO 1519:2011', 'عينة بنفس السماكة', 'Sample of the same thickness'],
+    ['الصدم', 'Impact test', 'ISO 6272-1 · 2', 'ISO 6272-1 · 2', 'سقوط ثقل', 'Falling weight'],
+    ['اللمعان', 'Gloss', 'ISO 2813:2014', 'ISO 2813:2014', '20 و60 و85 درجة', '20, 60 and 85 degrees'],
+    ['صلادة الفيلم', 'Film hardness', 'ISO 15184:2020', 'ISO 15184:2020', 'قلم رصاص', 'Pencil test'],
+    ['مقاومة الرطوبة', 'Humidity resistance', 'ISO 6270-1:2017', 'ISO 6270-1:2017', 'تكاثف على وش واحد', 'Condensation, one side'],
+    ['فرك المذيب', 'Solvent rub', 'ASTM D5402', 'ASTM D5402', 'نفس المذيب ونفس المرات', 'Same solvent, same strokes'],
+    ['اسمرار الفضة', 'Silver tarnish', 'ISO 4538:1978', 'ISO 4538:1978', 'TAA · معملي', 'TAA · laboratory'],
+    ['الفوسفاتة', 'Phosphate coating', 'ISO 9717:2024', 'ISO 9717:2024', 'وزن الطبقة', 'Coating weight'],
+    ['العزل والصدمة', 'Insulation and impulse', 'IEC 61439-1:2020 · 61439-6:2012', 'IEC 61439-1:2020 · 61439-6:2012', 'القيم من الجداول', 'Values from the tables'],
+    ['المسامية', 'Porosity', 'ISO 10308:2006', 'ISO 10308:2006', 'الفضة والقصدير', 'Silver and tin'],
+    ['العينات', 'Sampling', 'ISO 2859-1:2026', 'ISO 2859-1:2026', 'AQL', 'AQL']
+  ],
+  hull: [
+    ['الفضة', 'Silver', '1 A · 5 دقايق', '1 A · 5 min', '267 مللي', '267 mL'],
+    ['القصدير', 'Tin', '1–2 A · 5 دقايق', '1–2 A · 5 min', '267 مللي', '267 mL']
+  ],
+  constants: [
+    ['ثابت فاراداي', 'Faraday constant', '96,485 C/mol', '96,485 C/mol', '', ''],
+    ['1 dm²', '1 dm²', '100 cm²', '100 cm²', '', ''],
+    ['1 ميكرون', '1 micron', '0.001 mm', '0.001 mm', '', ''],
+    ['كثافة الفضة', 'Silver density', '10.49 جم/سم³', '10.49 g/cm³', '', ''],
+    ['كثافة القصدير', 'Tin density', '7.28 جم/سم³', '7.28 g/cm³', '', ''],
+    ['كثافة النيكل', 'Nickel density', '8.9 جم/سم³', '8.9 g/cm³', '', ''],
+    ['كثافة النحاس', 'Copper density', '8.96 جم/سم³', '8.96 g/cm³', '', ''],
+    ['كثافة الزنك', 'Zinc density', '7.14 جم/سم³', '7.14 g/cm³', '', ''],
+    ['الوزن الجزيئي Zn', 'Atomic weight Zn', '65.38', '65.38', '', ''],
+    ['الوزن الجزيئي Ni', 'Atomic weight Ni', '58.7', '58.7', '', ''],
+    ['الوزن الجزيئي NaCl', 'Molecular weight NaCl', '58.44', '58.44', '', ''],
+    ['ثوابت المعدن', 'Metal constants', 'فضة 38.4 · قصدير 30.4 · نيكل 12.3 · نحاس 13.2', 'Silver 38.4 · tin 30.4 · nickel 12.3 · copper 13.2', 'ميكرون·dm²/Ah عند 100%', 'µm·dm²/Ah at 100%']
+  ],
+  defects: [
+    ['تقشير', 'Peeling', 'شحوم أو أكسيد · تنشيط ضعيف · انقطاع تيار', 'Grease or oxide · weak activation · current break', 'water-break وسجل التنشيط', 'water-break and activation log'],
+    ['مسامية / تنقير', 'Porosity / pitting', 'تلوث عضوي · تحرك ضعيف · جزيئات', 'Organic contamination · poor agitation · particles', 'لوحة Hull والفلتر', 'Hull cell and filter'],
+    ['حرق عند الحواف', 'Edge burning', 'تيار عالي · معدن منخفض · توصيل ضعيف', 'High current · low metal · poor contact', 'نقاط التلامس', 'Contact points'],
+    ['عقد / شجر', 'Treeing', 'جزيئات أنود · فلترة واقفة', 'Anode particles · stalled filtration', 'الفلتر وكيس الأنود', 'Filter and anode bag'],
+    ['سماكة أقل', 'Low thickness', 'زمن قصير · Ah أقل · رّك مزحوم', 'Short time · low Ah · crowded rack', 'عداد الـAh', 'Ampere-hour meter'],
+    ['تغير لون', 'Colour change', 'ملح متبقي · تجفيف بطيء · رطوبة', 'Residual salt · slow drying · humidity', 'الشطف والتجفيف', 'Rinse and drying'],
+    ['عيب دهان', 'Paint defect', 'شحوم أو رطوبة · تصليد ناقص · سماكة', 'Grease or moisture · under-cure · thickness', 'DFT وسجل التصليد', 'DFT and cure log'],
+    ['خطوط / حبيبات', 'Streaks / graininess', 'نقص إضافات · تلوث عضوي', 'Low addition agents · organic contamination', 'لوحة Hull', 'Hull cell'],
+    ['اسمرار الفضة', 'Silver tarnish', 'اسمرار كبريتيدي · شطف ضعيف · تغليف', 'Sulphide tarnish · weak rinse · packaging', 'الشطف والتخزين', 'Rinse and storage']
+  ],
+  complaint: [
+    ['1', '1', 'أثبت العيب', 'Prove the defect', 'عينة وصورة ورقم تشغيلة وتاريخ', 'Sample, photo, batch number, date'],
+    ['2', '2', 'صنّف', 'Classify', 'التصاق · سماكة · مسامية · لون · عزل', 'Adhesion · thickness · porosity · colour · insulation'],
+    ['3', '3', 'ارجع للسجل', 'Check the record', 'تحليل وإضافات وحرارة وشطف نفس اليوم', 'Analysis, additions, temperature, rinse that day'],
+    ['4', '4', 'افحص التحضير', 'Check pretreatment', 'water-break وتوصيلية الشطف', 'water-break and rinse conductivity'],
+    ['5', '5', 'افحص الحمام', 'Check the bath', 'لوحة Hull والكربونات والشوائب', 'Hull cell, carbonate, contamination'],
+    ['6', '6', 'افحص بعد الحمام', 'Check after the bath', 'شطف وتجفيف وتغليف وتخزين', 'Rinse, drying, packaging, storage'],
+    ['7', '7', 'اكتب الفعل', 'Write the action', 'المتطلب والدليل والفرق', 'Requirement, evidence, gap']
+  ]
+};
+
+function refRows(list) {
+  const en = isEn();
+  return list.map(function (r) {
+    const label = en ? r[1] : r[0];
+    const value = en ? r[3] : r[2];
+    const note = en ? r[5] : r[4];
+    return '<div class="trow"><div class="th"><b>' + label + '</b><span class="std">' + value + '</span></div>' +
+      (note ? '<div class="td">' + note + '</div>' : '') + '</div>';
+  }).join('');
+}
+
+function refCard(titleKey, list) {
+  return '<div class="card"><h2>' + t(titleKey) + '</h2><div class="rows">' + refRows(list) + '</div></div>';
+}
+
+function refHtml() {
+  return refCard('حمامات الفضة', REF.silver) +
+    refCard('حمامات القصدير', REF.tin) +
+    refCard('السماكات', REF.thick) +
+    refCard('حدود القبول', REF.limits) +
+    refCard('ضبط الحمامات', REF.control) +
+    refCard('الاختبارات', REF.tests) +
+    refCard('خلية Hull', REF.hull) +
+    refCard('الثوابت', REF.constants) +
+    refCard('العيوب', REF.defects) +
+    refCard('الشكوى', REF.complaint);
+}
+
+/* ---------- الكويز: أسئلة من أقسام الأسئلة في الكتاب ---------- */
+const QUIZ = [
+  {q:"أنهي بند بيغطي سياق المنظمة؟", qe:"Which clause covers the context of the organisation?", o:["4","5","7","9"], oe:["4","5","7","9"], a:0, ex:"سياق المنظمة هو البند 4.", exe:"Context of the organisation is clause 4."},
+  {q:"مين المسؤول عن فعالية نظام إدارة الجودة؟", qe:"Who is accountable for the effectiveness of the QMS?", o:["مسؤول الجودة","الإدارة العليا","المدقق","المشغلين"], oe:["Quality officer","Top management","Auditor","Operators"], a:1, ex:"الإدارة العليا، مش مسؤول الجودة.", exe:"Top management, not the quality officer."},
+  {q:"الفرص بتتعالج في:", qe:"Opportunities are addressed in:", o:["6.1.3","7.4","8.7","10.2"], oe:["6.1.3","7.4","8.7","10.2"], a:0, ex:"الفرص في 6.1.3، والمخاطر في 6.1.2.", exe:"Opportunities sit in 6.1.3, risks in 6.1.2."},
+  {q:"الدفعة المرفوضة بتتحكم تحت:", qe:"A rejected batch is controlled under:", o:["8.4","8.7","5.3","7.1.4"], oe:["8.4","8.7","5.3","7.1.4"], a:1, ex:"8.7 هو ضبط المخرجات غير المطابقة.", exe:"8.7 controls nonconforming outputs."},
+  {q:"المرحلة الأولى من التدقيق بتفحص أساسًا:", qe:"A stage 1 audit mainly checks:", o:["الجاهزية","المبيعات","الرواتب","التسويق"], oe:["Readiness","Sales","Salaries","Marketing"], a:0, ex:"الأولى جاهزية، والثانية تنفيذ.", exe:"Stage 1 is readiness, stage 2 is implementation."},
+  {q:"إصلاح الجزء المعيب نفسه هو:", qe:"Fixing the defective part itself is:", o:["إجراء تصحيحي","تصحيح","تدقيق","تحقق"], oe:["Corrective action","Correction","Audit","Validation"], a:1, ex:"التصحيح بيعالج الحالة، والإجراء بيعالج السبب.", exe:"A correction fixes the case, corrective action fixes the cause."},
+  {q:"تحقق التصميم بيفحص:", qe:"Design validation checks:", o:["الملاءمة للاستخدام المقصود","الفاتورة","المعايرة","سعر المورد"], oe:["Fitness for intended use","The invoice","Calibration","Supplier price"], a:0, ex:"التحقق بيتأكد إن التصميم بيحقق الاستخدام.", exe:"Validation confirms fitness for intended use."},
+  {q:"التحسين المستمر في إصدار 2026 بقى في:", qe:"Continual improvement in the 2026 edition sits in:", o:["10.3","10.1","9.3","8.1"], oe:["10.3","10.1","9.3","8.1"], a:1, ex:"10.3 اتدمج في 10.1.", exe:"10.3 merged into 10.1."},
+  {q:"التتبع بينتمي لـ:", qe:"Traceability belongs to:", o:["8.5","4.2","6.2","7.4"], oe:["8.5","4.2","6.2","7.4"], a:0, ex:"التتبع في 8.5.", exe:"Traceability sits in 8.5."},
+  {q:"المدقق لازم يبني نتائجه على:", qe:"An auditor bases findings on:", o:["الرأي","الدليل","الكلام المتناقل","المسميات الوظيفية"], oe:["Opinion","Evidence","Hearsay","Job titles"], a:1, ex:"الدليل أساس أي نتيجة.", exe:"Evidence is the basis of any finding."},
+
+  {q:"في أنهي مرحلة بيتحدد خط الأساس؟", qe:"In which phase is the baseline established?", o:["Define","Measure","Improve","Control"], oe:["Define","Measure","Improve","Control"], a:1, ex:"القياس بيثبت الوضع بالأرقام.", exe:"Measure pins the current state down in numbers."},
+  {q:"أنهي خريطة تناسب نسبة الوحدات المعيبة؟", qe:"Which chart fits the proportion of defective units?", o:["c","p","I-MR","X̄-R"], oe:["c","p","I-MR","X̄-R"], a:1, ex:"p للنسبة المعيبة، وc لعدد العيوب.", exe:"p is for the defective proportion, c for defect counts."},
+  {q:"Cp = 1.6 و Cpk = 0.7، العملية إيه؟", qe:"Cp is 1.6 and Cpk is 0.7. The process is:", o:["منزاحة عن المركز","متمركزة","تشتتها عالي","قادرة"], oe:["Off-centre","Centred","Too variable","Capable"], a:0, ex:"Cp عالي وCpk منخفض = إزاحة.", exe:"High Cp with low Cpk means the process is off-centre."},
+  {q:"أنهي أداة بتمنع الخطأ قبل حدوثه؟", qe:"Which tool prevents an error before it happens?", o:["باريتو","Poka-yoke","SIPOC","هيستوجرام"], oe:["Pareto","Poka-yoke","SIPOC","Histogram"], a:1, ex:"Poka-yoke بيمنع، مش بيكشف.", exe:"Poka-yoke prevents rather than detects."},
+  {q:"p-value = 0.01 مع alpha = 0.05، معناه إيه؟", qe:"A p-value of 0.01 with alpha 0.05 means:", o:["نقبل H0","نرفض H0","مفيش بيانات","خطأ من النوع الثاني"], oe:["Keep H0","Reject H0","No data","Type II error"], a:1, ex:"0.01 أقل من 0.05، فنرفض.", exe:"0.01 is below 0.05, so H0 is rejected."},
+  {q:"مقارنة متوسطات أربع موردين:", qe:"Comparing the means of four suppliers:", o:["t مزدوج","ANOVA","t لعينة واحدة","كاي تربيع"], oe:["Paired t","ANOVA","One-sample t","Chi-square"], a:1, ex:"أكثر من مجموعتين = ANOVA.", exe:"More than two groups means ANOVA."},
+  {q:"زمن الـTakt بيتحدد بـ:", qe:"Takt time is driven by:", o:["سرعة الماكينة","طلب العميل","عدد العمال","حجم الدفعة"], oe:["Machine speed","Customer demand","Headcount","Batch size"], a:1, ex:"Takt = الوقت المتاح ÷ الطلب.", exe:"Takt equals available time divided by demand."},
+  {q:"Gage R&R بنسبة 45% يبقى إيه؟", qe:"A Gage R&R of 45% is:", o:["ممتاز","مقبول","غير مقبول","مالوش لازمة"], oe:["Excellent","Acceptable","Unacceptable","Irrelevant"], a:2, ex:"45% أكبر من الحد المقبول.", exe:"45% is above the acceptable limit."},
+
+  {q:"السيانيد الحر في حمام الفضة اللامع:", qe:"Free cyanide in the bright silver bath:", o:["5–10 جم/لتر","15–30 جم/لتر","60–90 جم/لتر","100–180 جم/لتر"], oe:["5–10 g/L","15–30 g/L","60–90 g/L","100–180 g/L"], a:1, ex:"15–30 في اللامع، و60–90 في الضربة.", exe:"15–30 in the bright bath, 60–90 in the strike."},
+  {q:"الفضة في حمام الضربة:", qe:"Silver content in the strike bath:", o:["1–3 جم/لتر","10–30 جم/لتر","20–40 جم/لتر","60–100 جم/لتر"], oe:["1–3 g/L","10–30 g/L","20–40 g/L","60–100 g/L"], a:0, ex:"فضة قليلة وسيانيد حر عالي.", exe:"Little silver, plenty of free cyanide."},
+  {q:"5 ميكرون فضة عند 2 A/dm² وكفاءة 85% بدل 95%، تاخد قد إيه؟", qe:"5 µm of silver at 2 A/dm² and 85% instead of 95% takes:", o:["3.7 دقيقة","4.1 دقيقة","4.6 دقيقة","5.4 دقيقة"], oe:["3.7 min","4.1 min","4.6 min","5.4 min"], a:2, ex:"4.6 دقيقة — كفاءة أقل، زمن أطول.", exe:"4.6 min: lower efficiency means a longer time."},
+  {q:"ثابت الفضة (ميكرون·dm² لكل ساعة أمبير) عند 100%:", qe:"The silver constant (µm·dm² per ampere-hour) at 100%:", o:["12.3","30.4","38.4","13.2"], oe:["12.3","30.4","38.4","13.2"], a:2, ex:"فضة 38.4، قصدير 30.4.", exe:"Silver 38.4, tin 30.4."},
+  {q:"قياس سماكة الفضة فوق النحاس:", qe:"Measuring silver thickness on copper:", o:["مغناطيسي","تيار دوامي","XRF أو كولومتري","بالعين"], oe:["Magnetic","Eddy current","XRF or coulometric","By eye"], a:2, ex:"المغناطيسي والدوامي مش بيشتغلوا على نحاس مطلي.", exe:"Magnetic and eddy current do not work on plated copper."},
+  {q:"الرشح الملحي المحايد ISO 9227 بيشتغل على:", qe:"Neutral salt spray ISO 9227 runs at:", o:["35 °C · 50 g/L NaCl · pH 6.5–7.2","50 °C · 35 g/L NaCl · pH 5","25 °C · 100 g/L NaCl · pH 7","35 °C · 5 g/L NaCl · pH 8"], oe:["35 °C · 50 g/L NaCl · pH 6.5–7.2","50 °C · 35 g/L NaCl · pH 5","25 °C · 100 g/L NaCl · pH 7","35 °C · 5 g/L NaCl · pH 8"], a:0, ex:"35 درجة، 50 جم/لتر، pH 6.5–7.2.", exe:"35 °C, 50 g/L, pH 6.5–7.2."},
+  {q:"اختبار اسمرار الفضة في:", qe:"The silver tarnish test is:", o:["ISO 4538","ISO 9227","ISO 2409","ISO 2178"], oe:["ISO 4538","ISO 9227","ISO 2409","ISO 2178"], a:0, ex:"TAA في ISO 4538.", exe:"TAA sits in ISO 4538."},
+  {q:"إزاي تقلل خطر الشعريات؟", qe:"How do you cut whisker risk?", o:["تزوّد سماكة اللامع","طبقة نيكل حاجزة أو معالجة حرارية","تزوّد التيار","تقلل الشطف"], oe:["Thicken the bright deposit","Nickel barrier or heat treatment","Raise the current","Cut the rinsing"], a:1, ex:"نيكل 0.5–1 ميكرون أو 150 °C ساعة.", exe:"A 0.5–1 µm nickel barrier or 150 °C for an hour."},
+  {q:"الحمض الحر في حمام القصدير MSA:", qe:"Free acid in the MSA tin bath:", o:["10–30 جم/لتر","30–60 جم/لتر","100–180 جم/لتر","200–250 جم/لتر"], oe:["10–30 g/L","30–60 g/L","100–180 g/L","200–250 g/L"], a:2, ex:"100–180، ونقصه بيوقف الأنود.", exe:"100–180; too little and the anode stops."},
+  {q:"زيادة 0.5 جم/لتر في تانك 3000 لتر = كام كيلو؟", qe:"0.5 g/L in a 3000 L tank is how many kilograms?", o:["0.15 كجم","1.5 كجم","15 كجم","150 كجم"], oe:["0.15 kg","1.5 kg","15 kg","150 kg"], a:1, ex:"(0.5 × 3000) ÷ 1000 = 1.5 كجم.", exe:"(0.5 × 3000) ÷ 1000 = 1.5 kg."},
+  {q:"5 ميكرون قصدير على 0.22 م² = كام جرام للقطعة؟", qe:"5 µm of tin on 0.22 m² is how many grams per part?", o:["3.6 جم","8 جم","11 جم","18 جم"], oe:["3.6 g","8 g","11 g","18 g"], a:1, ex:"5 × 7.28 × 0.22 = 8 جم.", exe:"5 × 7.28 × 0.22 = 8 g."},
+  {q:"خلية Hull للفضة بتشتغل على:", qe:"The Hull cell runs on silver at:", o:["1 A لمدة 5 دقايق","2 A لمدة 10 دقايق","5 A لمدة دقيقة","1 A لمدة ساعة"], oe:["1 A for 5 min","2 A for 10 min","5 A for 1 min","1 A for 1 hour"], a:0, ex:"فضة 1 أمبير لـ5 دقايق، وقصدير 1–2 أمبير.", exe:"Silver 1 A for 5 min, tin 1–2 A for 5 min."},
+  {q:"Cpk أقل من 1.33 معناه إن العملية:", qe:"A Cpk below 1.33 means the process is:", o:["قادرة","مش قادرة","متمركزة","مالهاش علاقة"], oe:["Capable","Not capable","Centred","Irrelevant"], a:1, ex:"تحت 1.33 مش قادرة، والتحسين في الخط.", exe:"Below 1.33 it is not capable; fix it on the line."}
+];
+
+/* ---------- خطة الـ12 أسبوع ---------- */
+const PLAN = [
+  {n:1, ar:"خريطة الخط", en:"Line map",
+   goal:"تاخد أي جزء وتقول بيتغطى بإيه، والسماكة كام، والمواصفة فين.",
+   goalEn:"Take any part and say what coats it, at what thickness, against which standard.",
+   tasks:[
+     {k:"على الخط", ke:"On the line", t:"جدول 4 أجزاء: السطح والتغطية والسماكة والمواصفة، وخريطة الأحواض بالسعة والحرارة والتيار.", te:"A table of 4 parts: surface, coating, thickness, standard, plus a tank map with volume, temperature and current."},
+     {k:"تعرضه", ke:"Present", t:"سلايد بجدول 3 عمليات × 2 عائلة منتجات، وجمبه كام م² سطح بيتغطى في الشهر.", te:"One slide: 3 processes by 2 product families, plus square metres coated per month."},
+     {k:"الجمعة", ke:"Friday", t:"الجدول مكتمل، وخريطة الأحواض معلّقة، وتشرح لأي حد جديد في دقيقتين.", te:"Table complete, tank map on the wall, and you can brief a newcomer in two minutes."}
+   ]},
+  {n:2, ar:"التحضير المسبق", en:"Pretreatment",
+   goal:"تقييم تحضير كامل قبل الحمام، مش بعد الرفض.",
+   goalEn:"A full pretreatment check before the tank, not after the reject.",
+   tasks:[
+     {k:"على الخط", ke:"On the line", t:"water-break على 20 جزء، وتركيز وحرارة مزيل الشحوم مرتين في اليوم.", te:"water-break on 20 parts, and degreaser concentration and temperature twice a day."},
+     {k:"تعرضه", ke:"Present", t:"نسبة اللي عدّى water-break من أول مرة، وجنبها نسبة الرفض بسبب الالتصاق.", te:"First-pass water-break rate beside the adhesion reject rate."},
+     {k:"الجمعة", ke:"Friday", t:"20 جزء اتفحصوا، والنتيجة مكتوبة، وتقدر تقول نسبة النجاح.", te:"20 parts checked, results written, and you can state the first-pass rate."}
+   ]},
+  {n:3, ar:"الفضة", en:"Silver",
+   goal:"ترشح حمام الفضة مكوّن بمكوّن، وتقيس السماكة بالطريقة الصح.",
+   goalEn:"Break the silver bath down component by component and measure thickness the right way.",
+   tasks:[
+     {k:"على الخط", ke:"On the line", t:"سماكة على 20 جزء × 5 نقط: أقل قيمة، وأعلى قيمة، والمدى، وآخر تحليل فضة وسيانيد.", te:"Thickness on 20 parts, 5 points each: minimum, maximum, range, and the last silver and cyanide analysis."},
+     {k:"تعرضه", ke:"Present", t:"نسبة النقاط تحت الحد الأدنى، والتفاوت على نفس الجزء.", te:"Share of points below the lower limit, and spread on a single part."},
+     {k:"الجمعة", ke:"Friday", t:"100 قياس، وتقدر تقول أقل قيمة ونسبة اللي تحت الحد.", te:"100 readings, and you can state the minimum and the share below the limit."}
+   ]},
+  {n:4, ar:"القصدير", en:"Tin",
+   goal:"تفرّق بين الكبريتات والـMSA من واقع شغلك، وترشح اللمعان والشعريات.",
+   goalEn:"Tell sulphate from MSA on your own line, and read brightness against whiskers.",
+   tasks:[
+     {k:"على الخط", ke:"On the line", t:"سماكة على 10 أجزاء، وثين بسيط، وتصنيف الشكل: مطفي أو لامع أو محروق.", te:"Thickness on 10 parts, a simple bend test, and a visual class: matte, bright or burnt."},
+     {k:"تعرضه", ke:"Present", t:"استهلاك الإضافات لكل 1000 Ah، ونسبة الأجزاء داخل السماكة.", te:"Addition consumption per 1000 Ah, and the share of parts inside the thickness band."},
+     {k:"الجمعة", ke:"Friday", t:"10 أجزاء مقاسة ومصنفة، ورقم الإضافة من السجل.", te:"10 parts measured and classified, and the addition figure taken from the log."}
+   ]},
+  {n:5, ar:"فاراداي وخلية Hull", en:"Faraday and the Hull cell",
+   goal:"تحسب الزمن والـAh قبل الطلاء، وتقرا لوحة Hull.",
+   goalEn:"Work out time and ampere-hours before plating, and read the Hull panel.",
+   tasks:[
+     {k:"على الخط", ke:"On the line", t:"لوحة Hull (1 A / 5 دقايق) وصوّرها وارسم المناطق، وسجّل الأمبير والزمن لرّك واحد.", te:"A Hull panel (1 A, 5 min), photographed and zoned, with amps and time logged for one rack."},
+     {k:"تعرضه", ke:"Present", t:"الـAh المحسوبة مقابل العدّاد لنفس الرّك، وجنبها صورة اللوحة.", te:"Calculated ampere-hours against the meter for the same rack, beside the panel photo."},
+     {k:"الجمعة", ke:"Friday", t:"لوحة معلّق عليها، وحساب Ah بفرق أقل من 15%.", te:"Panel annotated, and the Ah figure within 15% of the meter."}
+   ]},
+  {n:6, ar:"تحليل الحمام", en:"Bath analysis",
+   goal:"تحليل كامل لحوضين بإيدك، وإضافة محسوبة بالكيلو.",
+   goalEn:"A complete analysis of two tanks by hand, and the addition in kilograms.",
+   tasks:[
+     {k:"على الخط", ke:"On the line", t:"تحليل كامل لحوض من أول المعايرة لآخر حساب، واحسب الإضافة بالكيلو، وكررها على حوض تاني.", te:"A full analysis of one tank from titration to final figure, the addition in kilograms, repeated on a second tank."},
+     {k:"تعرضه", ke:"Present", t:"استهلاك لكل م² مطلي في الشهر مقابل المعيار، وحوض فوق وحوض تحت.", te:"Consumption per square metre per month against standard, one tank above and one below."},
+     {k:"الجمعة", ke:"Friday", t:"تحليل مكتوب لحوضين، وإضافة بالكيلو، ورقم استهلاك لكل م².", te:"Written analysis for two tanks, the addition in kilograms, and consumption per square metre."}
+   ]},
+  {n:7, ar:"العيوب", en:"Defects",
+   goal:"من جزء مرفوض لسبب مرجّح في أقل من ساعة، بدليل.",
+   goalEn:"From a rejected part to a likely cause in under an hour, with evidence.",
+   tasks:[
+     {k:"على الخط", ke:"On the line", t:"5 أجزاء مرفوضة، ولكل واحد النوع والمحطة والسبب بالدليل، وصوّرهم.", te:"Five rejected parts, each with type, station and evidence for the cause, photographed."},
+     {k:"تعرضه", ke:"Present", t:"باريتو أسبوعي بالعيب والمحطة، وأكبر عيب مع أثره.", te:"A weekly Pareto by defect and station, and the biggest defect with its cost."},
+     {k:"الجمعة", ke:"Friday", t:"باريتو فيه 5 عيوب مصنفة، وأكبر عيب بسبب ودليل.", te:"A Pareto of five classified defects, and the top defect with cause and evidence."}
+   ]},
+  {n:8, ar:"الدهان والإيبوكيس", en:"Paint and epoxy",
+   goal:"تفرّق بين عيب سطح وعيب تصليد وعيب سماكة بالقياس.",
+   goalEn:"Separate a surface defect from a cure defect from a thickness defect, by measurement.",
+   tasks:[
+     {k:"على الخط", ke:"On the line", t:"سماكة على 10 أجزاء، وقطع متقاطع، وفحص تصليد، وأرضي التعليق.", te:"Thickness on 10 parts, a cross-cut, a cure check, and the hanging earth."},
+     {k:"تعرضه", ke:"Present", t:"توزيع السماكة، ونتيجة الالتصاق، ونسبة إعادة التشغيل وسبب واحد.", te:"Thickness distribution, adhesion result, rework rate and one named cause."},
+     {k:"الجمعة", ke:"Friday", t:"10 قياسات، واختبار تصليد، و10 نتائج التصاق، وسبب محدد.", te:"10 thickness readings, a cure test, 10 adhesion results and one specific cause."}
+   ]},
+  {n:9, ar:"الاختبار والقبول", en:"Tests and acceptance",
+   goal:"خطة اختبار لجزء واحد، وتنفيذها، وقراءة شهادة مورد.",
+   goalEn:"A test plan for one part, run it, and read a supplier certificate.",
+   tasks:[
+     {k:"على الخط", ke:"On the line", t:"خطة اختبار لجزء واحد، ونفّذ 3 اختبارات، واطلب شهادة معايرة مقياس السماكة.", te:"A test plan for one part, three tests run, and the thickness gauge calibration certificate."},
+     {k:"تعرضه", ke:"Present", t:"جدول 5 اختبارات: الاختبار والمواصفة والنتيجة والقبول والحالة، وجنبها حالة المعايرة.", te:"A five-row table: test, standard, result, acceptance, status, beside the calibration state."},
+     {k:"الجمعة", ke:"Friday", t:"خطة مكتوبة، و3 اختبارات منفذة، والمعايرة معروفة.", te:"A written plan, three tests run, and calibration known."}
+   ]},
+  {n:10, ar:"الصرف والامتثال", en:"Effluent and compliance",
+   goal:"تحسب حمل التلوث من كل حوض، وتقرا نتيجة الصرف مقابل التصريح.",
+   goalEn:"Calculate the load each tank sends to effluent, and read the result against the permit.",
+   tasks:[
+     {k:"على الخط", ke:"On the line", t:"عينة من نقطة الصرف: واحدة للمعمل وواحدة تقيسها انت، وافحص معايرة pH وORP.", te:"A sample at the discharge point, split between the lab and your own check, plus pH and ORP calibration."},
+     {k:"تعرضه", ke:"Present", t:"سجل صرف في صفحة، وأكبر تجاوز وسببه، والوفر من تقليل السحب بالكيلو في السنة.", te:"A one-page effluent log, the biggest exceedance and its cause, and the annual saving from less drag-out."},
+     {k:"الجمعة", ke:"Friday", t:"نتيجة عينة مقابل التصريح، ورقم السحب بالكيلو في السنة.", te:"A sample result against the permit, and drag-out in kilograms per year."}
+   ]},
+  {n:11, ar:"الجودة على الخط", en:"Quality on the line",
+   goal:"لوحة متابعة على السماكة، وتفريق بين داخل المواصفة وتحت الضبط.",
+   goalEn:"A small thickness chart, and the difference between in-spec and in-control.",
+   tasks:[
+     {k:"على الخط", ke:"On the line", t:"30 نقطة سماكة متتالية، خريطة I-MR، والحدود، وCpk، وNCR واحد.", te:"30 consecutive thickness points, an I-MR chart with limits, Cpk, and one NCR."},
+     {k:"تعرضه", ke:"Present", t:"الخريطة وCpk وإجراء تصحيحي بمالك وتاريخ، وجنبها OEE ونتيجة 5S.", te:"The chart, Cpk, one corrective action with owner and date, beside OEE and the 5S score."},
+     {k:"الجمعة", ke:"Friday", t:"خريطة على 30 نقطة، وCpk، وNCR مكتوب صح.", te:"A chart on 30 points, Cpk, and an NCR written properly."}
+   ]},
+  {n:12, ar:"المشروع", en:"The project",
+   goal:"مشروع منفّذ برقم قبل وبعد، وإجراء تثبيت.",
+   goalEn:"A finished project with a before-and-after number, and a hold plan.",
+   tasks:[
+     {k:"على الخط", ke:"On the line", t:"نفّذ واحد: تقليل السحب، أو ضبط الإضافة على الـAh، أو تقليل فشل الرش، أو 5S.", te:"Do one: cut drag-out, tie additions to ampere-hours, cut salt-spray failures, or run 5S."},
+     {k:"تعرضه", ke:"Present", t:"رقم قبل وبعد، والوفر، وإجراء التثبيت، وجملة الخطوة الجاية.", te:"Before and after, the saving, the hold plan, and the next step."},
+     {k:"الجمعة", ke:"Friday", t:"مشروع منفّذ، وإجراء تثبيت مكتوب، وجملة الخطوة الجاية.", te:"Project done, hold plan written, and the next step stated."}
+   ]}
+];
+
+/* ================= أدوات مساعدة ================= */
+const $ = id => document.getElementById(id);
+const n = id => { const el = typeof id === 'string' ? $(id) : id; if (!el) return 0; const v = parseFloat(String(el.value).replace(',', '.')); return isFinite(v) ? v : 0; };
+const nf = (v, d) => {
+  if (!isFinite(v)) return '—';
+  d = (d === undefined) ? 1 : d;
+  const a = Math.abs(v);
+  const dd = a >= 1000 ? 0 : (a >= 100 ? 1 : d);
+  return v.toLocaleString('en-US', { maximumFractionDigits: dd, minimumFractionDigits: 0 });
+};
+const U = s => '\u2066' + s + '\u2069';
+const UNIT_MAP = [
+  [/جم\/م²/g, 'g/m²'], [/جم\/لتر/g, 'g/L'], [/كجم/g, 'kg'], [/جنيه/g, 'EGP'],
+  [/دقيقة\/وحدة/g, 'min/unit'], [/دقيقة/g, 'min'], [/مللي/g, 'mm'], [/وحدة/g, 'units'], [/جم/g, 'g']
+];
+function loc(v) {
+  if (typeof v !== 'string') return v;
+  if (!isEn()) return v;
+  if (STR[v]) return STR[v];
+  let s = v;
+  UNIT_MAP.forEach(function (p) { s = s.replace(p[0], p[1]); });
+  return s;
+}
+const setT = (id, v) => { const el = $(id); if (el) el.textContent = loc(v); };
+const todayISO = () => { const d = new Date(); const p = x => String(x).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+/* ================= تخزين محلي (على الجهاز بس) ================= */
+const store = (function () {
+  let ok = true;
+  try { localStorage.setItem('qapp.probe', '1'); localStorage.removeItem('qapp.probe'); } catch (e) { ok = false; }
+  const mem = Object.create(null);
+  return {
+    ok: ok,
+    get(k, d) { try { const raw = ok ? localStorage.getItem(k) : mem[k]; return raw == null ? d : JSON.parse(raw); } catch (e) { return d; } },
+    set(k, v) { try { const raw = JSON.stringify(v); if (ok) localStorage.setItem(k, raw); else mem[k] = raw; return true; } catch (e) { return false; } }
+  };
+})();
+
+const METALS = {
+  silver: { ar: 'فضة (Ag)', en: 'Silver (Ag)', rho: 10.49, M: 107.87, n: 1, c: 38.4 },
+  tin:    { ar: 'قصدير (Sn)', en: 'Tin (Sn)', rho: 7.28, M: 118.70, n: 2, c: 30.4 },
+  nickel: { ar: 'نيكل (Ni)', en: 'Nickel (Ni)', rho: 8.90, M: 58.69, n: 2, c: 12.3 },
+  copper: { ar: 'نحاس (Cu)', en: 'Copper (Cu)', rho: 8.96, M: 63.55, n: 2, c: 13.2 },
+  zinc:   { ar: 'زنك (Zn)', en: 'Zinc (Zn)', rho: 7.14, M: 65.38, n: 2, c: 0 }
+};
+
+function fillMetalSelects() {
+  ['f-metal', 'm-metal', 'c-metal'].forEach(id => {
+    const sel = $(id);
+    if (!sel) return;
+    sel.innerHTML = Object.keys(METALS).map(function (k) { return '<option value="' + k + '">' + (isEn() ? METALS[k].en : METALS[k].ar) + '</option>'; }).join('');
+    sel.value = 'silver';
+  });
+}
+
+/* ================= حاسبات ================= */
+function timeText(mins) {
+  if (!isFinite(mins) || mins <= 0) return '—';
+  const en = isEn();
+  const total = Math.round(mins * 60);
+  const h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+  if (h > 0) return h + (en ? ' h ' : ' س ') + m + (en ? ' m' : ' د');
+  if (m > 0) return m + (en ? ' min ' : ' د ') + s + (en ? ' s' : ' ث');
+  return s + (en ? ' s' : ' ث');
+}
+
+function calcFaraday() {
+  const m = METALS[$('f-metal').value] || METALS.silver;
+  const d = n('f-thick'), J = n('f-j'), eta = n('f-eta') / 100, area = n('f-area');
+  const dc = d / 10000;            /* µm → cm */
+  const Jc = J / 100;              /* A/dm² → A/cm² */
+  const t = (Jc > 0 && eta > 0) ? (dc * m.rho * m.n * 96485) / (m.M * Jc * eta * 60) : NaN;
+  setT('f-time', isFinite(t) ? nf(t, t >= 1 ? 1 : 2) : '—');
+  setT('f-timeh', timeText(t));
+  setT('f-jcm', U((J / 100).toFixed(J / 100 >= 1 ? 2 : 3) + ' A/cm²'));
+  const gm2 = eta > 0 ? (d * m.rho) / eta : NaN;
+  setT('f-gm2', U(nf(gm2, 1) + ' جم/م²'));
+  const rowA = $('f-rowamps'), rowAh = $('f-rowah');
+  if (area > 0 && isFinite(t)) {
+    const amp = J * area;            /* A/dm² × dm² = A */
+    rowA.hidden = false; rowAh.hidden = false;
+    setT('f-amps', U(nf(amp, 1) + ' A'));
+    setT('f-ah', U(nf(amp * t / 60, 2) + ' Ah'));
+  } else {
+    rowA.hidden = true; rowAh.hidden = true;
+  }
+}
+
+function calcConsumption() {
+  const m = METALS[$('m-metal').value] || METALS.silver;
+  const d = n('m-thick'), area = n('m-area'), qty = n('m-qty'), eta = n('m-eta') / 100;
+  const gm2 = eta > 0 ? (d * m.rho) / eta : NaN;
+  const part = Math.round(gm2 * area * 100) / 100, total = part * qty, total100 = d * m.rho * area * qty;
+  setT('m-gm2', nf(gm2, 1));
+  setT('m-part', nf(part, 2) + ' جم');
+  setT('m-total', nf(total, 2) + ' جم');
+  setT('m-total100', nf(total100, 1) + ' جم');
+}
+
+function calcDrag() {
+  const ml = n('d-ml'), conc = n('d-conc'), racks = n('d-racks'), days = n('d-days') || 22, price = n('d-price');
+  const gRack = ml * conc / 1000;
+  const gShift = gRack * racks;
+  const kgMonth = gShift * days / 1000;
+  setT('d-grack', nf(gRack, 2) + ' جم');
+  setT('d-gshift', nf(gShift, 1) + ' جم');
+  setT('d-kgmonth', nf(kgMonth, 2) + ' كجم');
+  const row = $('d-rowmoney');
+  if (price > 0) {
+    row.hidden = false;
+    setT('d-money', nf(kgMonth * 1000 * price, 0) + ' جنيه');
+  } else { row.hidden = true; }
+}
+
+function calcSalt() {
+  const kg = n('s-kg'), frac = n('s-frac') / 100;
+  setT('s-salt', frac > 0 ? nf(kg / frac, 1) : '—');
+  const gl = n('a-gl'), vol = n('a-vol');
+  setT('a-kg', nf(gl * vol / 1000, 2));
+}
+
+function calcConv() {
+  const v = n('c-val'), unit = $('c-unit').value;
+  const m = METALS[$('c-metal').value] || METALS.silver;
+  let um;
+  if (unit === 'um') um = v;
+  else if (unit === 'mil') um = v * 25.4;
+  else if (unit === 'gm2') um = v / m.rho;
+  else um = v * 1000;
+  setT('c-um', nf(um, 1));
+  setT('c-mil', nf(um / 25.4, 3));
+  setT('c-gm2', nf(um * m.rho, 1));
+  setT('c-mm', (um / 1000).toFixed(um / 1000 < 0.1 ? 4 : 3));
+}
+
+/* ================= أمثلة من الكتاب ================= */
+const EXAMPLES = {
+  'f-silver5': () => { $('f-metal').value = 'silver'; $('f-thick').value = 5; $('f-j').value = 2; $('f-eta').value = 95; $('f-area').value = ''; calcFaraday(); },
+  'f-tin5':    () => { $('f-metal').value = 'tin'; $('f-thick').value = 5; $('f-j').value = 3; $('f-eta').value = 95; $('f-area').value = ''; calcFaraday(); },
+  'f-silver8': () => { $('f-metal').value = 'silver'; $('f-thick').value = 8; $('f-j').value = 2; $('f-eta').value = 95; $('f-area').value = ''; calcFaraday(); },
+  'm-silver':  () => { $('m-metal').value = 'silver'; $('m-thick').value = 5; $('m-area').value = 0.02; $('m-qty').value = 500; $('m-eta').value = 95; calcConsumption(); },
+  'm-tin':     () => { $('m-metal').value = 'tin'; $('m-thick').value = 5; $('m-area').value = 0.22; $('m-qty').value = 500; $('m-eta').value = 95; calcConsumption(); },
+  'd-book':    () => { $('d-ml').value = 50; $('d-conc').value = 30; $('d-racks').value = 200; $('d-days').value = 22; $('d-price').value = 45; calcDrag(); },
+  's-book':    () => { $('s-kg').value = 4; $('s-frac').value = 55; calcSalt(); },
+  'a-book':    () => { $('a-gl').value = 0.5; $('a-vol').value = 3000; calcSalt(); },
+  'o-book':    () => { $('o-plan').value = 480; $('o-down').value = 60; $('o-cycle').value = 1; $('o-out').value = 370; $('o-good').value = 355; calcOEE(); },
+  'c-book':    () => { $('c-time').value = 480; $('c-demand').value = 80; $('c-work').value = 20; $('c-stations').value = 4; calcCapacity(); },
+  's-book2':   () => { $('s-def').value = 30; $('s-units').value = 200; $('s-opp').value = 5; calcDPMO(); },
+  'cp-book':   () => {
+    $('cp-data').value = '4.7 4.9 5.1 5.0 5.2 4.8 5.1 4.9 5.0 5.3 4.8 5.0 5.1 4.9 5.2 4.7 5.0 5.1 4.8 5.0 5.2 4.9 5.1 5.0 4.8 5.1 4.9 5.0 5.2 4.9';
+    $('cp-usl').value = 6; $('cp-lsl').value = 4; calcCP();
+  }
+};
+
+/* ================= الإنتاج والجودة ================= */
+function calcOEE() {
+  const planned = n('o-plan'), down = n('o-down'), cycle = n('o-cycle'), out = n('o-out'), good = n('o-good');
+  const run = Math.max(planned - down, 0);
+  const A = planned > 0 ? run / planned : NaN;
+  const ideal = cycle > 0 ? run / cycle : NaN;
+  const P = (isFinite(ideal) && ideal > 0) ? Math.min(out / ideal, 9) : NaN;
+  const Q = out > 0 ? good / out : NaN;
+  const OEE = A * P * Q;
+  setT('o-a', nf(A * 100, 1) + ' %');
+  setT('o-p', nf(P * 100, 1) + ' %');
+  setT('o-q', nf(Q * 100, 1) + ' %');
+  setT('o-oee', nf(OEE * 100, 0));
+}
+
+function calcCapacity() {
+  const avail = n('c-time'), demand = n('c-demand'), work = n('c-work'), stations = n('c-stations');
+  const takt = demand > 0 ? avail / demand : NaN;
+  const minSt = (isFinite(takt) && takt > 0) ? Math.ceil(work / takt) : NaN;
+  const useSt = stations > 0 ? stations : minSt;
+  const eff = (isFinite(takt) && takt > 0 && useSt > 0) ? work / (useSt * takt) : NaN;
+  setT('c-takt', isFinite(takt) ? nf(takt, 2) : '—');
+  setT('c-min', isFinite(minSt) ? String(minSt) : '—');
+  setT('c-eff', isFinite(eff) ? nf(eff * 100, 1) + ' %' : '—');
+  setT('c-cap', isFinite(takt) && takt > 0 ? nf(avail / takt, 0) + ' وحدة' : '—');
+}
+
+function parseNumbers(txt) {
+  return String(txt || '').split(/[^0-9.+-]+/).map(s => parseFloat(s)).filter(v => isFinite(v));
+}
+
+function calcCP() {
+  const xs = parseNumbers($('cp-data').value);
+  const usl = n('cp-usl'), lsl = n('cp-lsl');
+  setT('cp-n', String(xs.length));
+  if (xs.length < 2) {
+    setT('cp-ms', '—'); setT('cp-cp', '—'); setT('cp-cpk', '—'); setT('cp-verdict', 'محتاج قراءتين على الأقل');
+    return;
+  }
+  const mean = xs.reduce((a, b) => a + b, 0) / xs.length;
+  const varr = xs.reduce((a, b) => a + (b - mean) * (b - mean), 0) / (xs.length - 1);
+  const sd = Math.sqrt(varr);
+  const cp = sd > 0 ? (usl - lsl) / (6 * sd) : NaN;
+  const cpk = sd > 0 ? Math.min((usl - mean) / (3 * sd), (mean - lsl) / (3 * sd)) : NaN;
+  setT('cp-ms', U(nf(mean, 2) + ' ± ' + nf(sd, 2)));
+  setT('cp-cp', isFinite(cp) ? nf(cp, 2) : '—');
+  setT('cp-cpk', isFinite(cpk) ? nf(cpk, 2) : '—');
+  let verdict = '—';
+  if (isFinite(cpk)) {
+    if (cpk >= 1.33) verdict = 'قادرة';
+    else if (cpk >= 1.0) verdict = 'مقبولة بالعافية — مش قادرة';
+    else verdict = 'مش قادرة';
+  }
+  setT('cp-verdict', verdict);
+}
+
+/* معكوس التوزيع الطبيعي (تقريب Acklam) — لتحويل DPMO لمستوى سيجما */
+function normInv(p) {
+  if (p <= 0) return -8; if (p >= 1) return 8;
+  const a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+  const b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+  const c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+  const d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+  const pl = 0.02425;
+  let q, r;
+  if (p < pl) {
+    q = Math.sqrt(-2 * Math.log(p));
+    return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+  }
+  if (p > 1 - pl) {
+    q = Math.sqrt(-2 * Math.log(1 - p));
+    return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+  }
+  q = p - 0.5; r = q * q;
+  return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+}
+
+function calcDPMO() {
+  const def = n('s-def'), units = n('s-units'), opp = n('s-opp');
+  const total = units * opp;
+  const dpmo = total > 0 ? (def / total) * 1e6 : NaN;
+  setT('s-dpmo', isFinite(dpmo) ? nf(dpmo, dpmo < 10 ? 1 : 0) : '—');
+  if (isFinite(dpmo)) {
+    const yield_ = Math.max(0, Math.min(1, 1 - dpmo / 1e6));
+    const sigma = normInv(yield_) + 1.5;
+    setT('s-sigma', U(nf(sigma, 2) + ' σ'));
+    setT('s-yield', nf(yield_ * 100, yield_ > 0.999 ? 3 : 2) + ' %');
+  } else {
+    setT('s-sigma', '—'); setT('s-yield', '—');
+  }
+}
+
+function calcCOQ() {
+  const p = n('q-prev'), a = n('q-appr'), i = n('q-int'), e = n('q-ext'), sales = n('q-sales');
+  const total = p + a + i + e, copq = i + e;
+  setT('q-total', nf(total, 0) + ' جنيه');
+  setT('q-copq', nf(copq, 0));
+  setT('q-pct', sales > 0 ? nf(copq / sales * 100, 2) + ' %' : '—');
+  setT('q-pshare', total > 0 ? nf((p + a) / total * 100, 0) + ' %' : '—');
+}
+
+/* ================= تبويبات ================= */
+const VIEWS = ['calc', 'ref', 'quiz', 'plan', 'log', 'prod', 'defect', 'lab', 'chart', 'cards'];
+const TABVIEWS = ['calc', 'ref', 'defect', 'lab', 'log'];
+
+function openSheet() {
+  const s = $('sheet');
+  if (!s) return;
+  s.classList.add('on');
+  s.setAttribute('aria-hidden', 'false');
+}
+function closeSheet() {
+  const s = $('sheet');
+  if (!s) return;
+  s.classList.remove('on');
+  s.setAttribute('aria-hidden', 'true');
+}
+
+function showView(name) {
+  if (VIEWS.indexOf(name) < 0) name = 'calc';
+  VIEWS.forEach(function (v) {
+    const sec = $('view-' + v);
+    if (sec) sec.classList.toggle('on', v === name);
+  });
+  document.querySelectorAll('nav.tabs button').forEach(function (b) {
+    const v = b.dataset.view;
+    const on = v === 'more' ? (TABVIEWS.indexOf(name) < 0) : v === name;
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('#sheet .sgrid button').forEach(function (b) {
+    b.setAttribute('aria-selected', b.dataset.view === name ? 'true' : 'false');
+  });
+  closeSheet();
+  window.scrollTo(0, 0);
+  try { history.replaceState(null, '', '#' + name); } catch (e) { }
+  if (name === 'chart' && typeof renderChart === 'function') renderChart();
+  if (name === 'cards' && typeof renderCards === 'function') renderCards();
+}
+
+function initTabs() {
+  document.querySelectorAll('nav.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.view === 'more') openSheet();
+      else showView(b.dataset.view);
+    });
+  });
+  document.querySelectorAll('#sheet [data-view]').forEach(function (b) {
+    b.addEventListener('click', function () { showView(b.dataset.view); });
+  });
+  document.querySelectorAll('[data-close-sheet]').forEach(function (b) {
+    b.addEventListener('click', closeSheet);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+  const h = (location.hash || '').replace('#', '');
+  showView(VIEWS.indexOf(h) >= 0 ? h : 'calc');
+}
+
+/* ================= الكويز ================= */
+const QUIZ_KEY = 'qapp.quiz.v1';
+const quiz = { order: [], i: 0, right: 0, wrong: [], done: false };
+
+function saveQuiz() {
+  store.set(QUIZ_KEY, { order: quiz.order, i: quiz.i, right: quiz.right, wrong: quiz.wrong, done: quiz.done });
+}
+
+function startQuiz(reset) {
+  if (!reset) {
+    const saved = store.get(QUIZ_KEY, null);
+    if (saved && saved.order && saved.order.length === QUIZ.length) {
+      quiz.order = saved.order; quiz.i = saved.i || 0; quiz.right = saved.right || 0;
+      quiz.wrong = saved.wrong || []; quiz.done = !!saved.done;
+      renderQuiz();
+      return;
+    }
+  }
+  quiz.order = QUIZ.map(function (_, i) { return i; });
+  for (let i = quiz.order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t0 = quiz.order[i]; quiz.order[i] = quiz.order[j]; quiz.order[j] = t0; }
+  quiz.i = 0; quiz.right = 0; quiz.wrong = []; quiz.done = false;
+  saveQuiz();
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const box = $('quiz-card');
+  const en = isEn();
+  if (quiz.done) {
+    const total = QUIZ.length;
+    const pctv = Math.round(quiz.right / total * 100);
+    let verdict = en
+      ? (pctv >= 85 ? 'Strong. You can teach from it.' : pctv >= 70 ? 'Fine. Review what you missed.' : 'Review the chapters behind the misses.')
+      : (pctv >= 85 ? 'ممتاز — تقدر تشرح منه' : pctv >= 70 ? 'كويس، راجع اللي غلط' : 'راجع الأجزاء اللي فيها الأخطاء');
+    let html = '<div class="score"><div class="big">' + quiz.right + ' / ' + total + '</div>' +
+      '<div class="sm">' + pctv + '% · ' + verdict + '</div></div>';
+    if (quiz.wrong.length) {
+      html += '<div class="sect">' + (en ? 'What you got wrong' : 'اللي غلطت فيه') + '</div>';
+      quiz.wrong.forEach(function (w) {
+        const q = QUIZ[w];
+        html += '<div class="expl"><b>' + (en ? q.qe : q.q) + '</b><br>' + (en ? q.oe[q.a] : q.o[q.a]) + '<br>' + (en ? q.exe : q.ex) + '</div>';
+      });
+    }
+    html += '<div class="row"><button class="primary" id="quiz-retry">' + (en ? 'Start over' : 'ابدأ من جديد') + '</button></div>';
+    box.innerHTML = html;
+    $('quiz-retry').addEventListener('click', function () { startQuiz(true); });
+    return;
+  }
+  const qi = quiz.order[quiz.i];
+  const q = QUIZ[qi];
+  const opts = en ? q.oe : q.o;
+  let html = '<div class="qmeta"><span>' + (en ? 'Question ' + (quiz.i + 1) + ' of ' + QUIZ.length : 'سؤال ' + (quiz.i + 1) + ' من ' + QUIZ.length) + '</span></div>' +
+    '<div class="qtext">' + (en ? q.qe : q.q) + '</div>';
+  const letters = en ? ['A', 'B', 'C', 'D'] : ['أ', 'ب', 'ج', 'د'];
+  opts.forEach(function (opt, k) {
+    html += '<button class="opt" data-k="' + k + '"><span class="ol">' + letters[k] + ')</span> ' + opt + '</button>';
+  });
+  html += '<div id="quiz-fb"></div>';
+  box.innerHTML = html;
+  box.querySelectorAll('.opt').forEach(function (b) {
+    b.addEventListener('click', function () { answerQuiz(parseInt(b.dataset.k, 10)); });
+  });
+}
+
+function answerQuiz(k) {
+  const en = isEn();
+  const qi = quiz.order[quiz.i];
+  const q = QUIZ[qi];
+  const opts = document.querySelectorAll('#quiz-card .opt');
+  opts.forEach(function (b, idx) {
+    b.disabled = true;
+    if (idx === q.a) b.classList.add('correct');
+    else if (idx === k) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+  if (k === q.a) quiz.right++; else quiz.wrong.push(qi);
+  const fb = $('quiz-fb');
+  const last = quiz.i === QUIZ.length - 1;
+  fb.innerHTML = '<div class="expl"><b>' + (k === q.a ? (en ? 'Correct.' : 'صح.') : (en ? 'Wrong.' : 'غلط.')) + '</b> ' + (en ? q.exe : q.ex) + '</div>' +
+    '<div class="row"><button class="primary" id="quiz-next">' + (last ? (en ? 'Result' : 'النتيجة') : (en ? 'Next' : 'التالي')) + '</button></div>';
+  saveQuiz();
+  $('quiz-next').addEventListener('click', function () {
+    if (last) { quiz.done = true; saveQuiz(); renderQuiz(); }
+    else { quiz.i++; saveQuiz(); renderQuiz(); }
+  });
+}
+
+/* ================= الخطة ================= */
+const PLAN_KEY = 'qapp.plan.v1';
+function planState() { return store.get(PLAN_KEY, {}); }
+
+function renderPlan() {
+  const st = planState();
+  const en = isEn();
+  let done = 0, total = 0;
+  let html = '';
+  PLAN.forEach(function (w) {
+    const marks = st[w.n] || [];
+    let wd = 0;
+    const tasks = w.tasks.map(function (tk, i) {
+      const on = !!marks[i];
+      if (on) { wd++; done++; }
+      total++;
+      return '<label class="task"><input type="checkbox" data-w="' + w.n + '" data-i="' + i + '"' + (on ? ' checked' : '') + '>' +
+        '<span class="tt"><span class="tk">' + (en ? tk.ke : tk.k) + '</span>' + (en ? tk.te : tk.t) + '</span></label>';
+    }).join('');
+    const stat = wd === 3 ? (en ? 'Done' : 'خلص') : wd > 0 ? wd + '/3' : '—';
+    html += '<details class="week"' + (wd > 0 && wd < 3 ? ' open' : '') + '>' +
+      '<summary><span class="wnum">' + w.n + '</span><span class="wtitle"><b>' + (en ? w.en : w.ar) + '</b></span><span class="wstat">' + stat + '</span></summary>' +
+      '<div class="wbody"><div class="wgoal"><b>' + (en ? 'Goal: ' : 'الهدف: ') + '</b>' + (en ? w.goalEn : w.goal) + '</div>' + tasks + '</div></details>';
+  });
+  $('plan-body').innerHTML = html;
+  const pctv = total ? Math.round(done / total * 100) : 0;
+  $('plan-bar').style.width = pctv + '%';
+  setT('plan-count', en ? done + ' of ' + total + ' tasks' : done + ' من ' + total + ' مهمة');
+  setT('plan-pct', pctv + '%');
+  const pe = $('plan-empty');
+  if (pe) { pe.hidden = done > 0; pe.textContent = en ? 'Not started. Tick your first task.' : 'لسه مابدأتش. علّم أول مهمة.'; }
+  document.querySelectorAll('#plan-body input[type=checkbox]').forEach(function (cb) {
+    cb.addEventListener('change', function () {
+      const st2 = planState();
+      st2[cb.dataset.w] = st2[cb.dataset.w] || [];
+      st2[cb.dataset.w][parseInt(cb.dataset.i, 10)] = cb.checked;
+      store.set(PLAN_KEY, st2);
+      markSaved();
+      renderPlan();
+    });
+  });
+}
+
+/* ================= اللغة ================= */
+const LANG_KEY = 'qapp.lang';
+let LANG = 'ar';
+
+const STR = {
+  /* العناوين */
+  'تطبيق الطلاء': 'Plating Toolkit',
+  'حاسبات ومراجع وسجلات للخط': 'Calculators, references and line logs',
+  'زمن الطلاء': 'Plating time',
+  'استهلاك المعدن': 'Metal consumption',
+  'تكلفة السحب': 'Drag-out cost',
+  'تحضير الحمام': 'Bath make-up',
+  'تحويل السماكة': 'Thickness conversion',
+  'خطة الـ12 أسبوع': '12-week plan',
+  'سجل الوردية': 'Shift log',
+  'النسخة الاحتياطية': 'Backup',
+  'الورديات': 'Shifts',
+  'حمامات الفضة': 'Silver baths',
+  'حمامات القصدير': 'Tin baths',
+  'السماكات': 'Thickness',
+  'حدود القبول': 'Acceptance limits',
+  'ضبط الحمامات': 'Bath control',
+  'الاختبارات': 'Tests',
+  'خلية Hull': 'Hull cell',
+  'الثوابت': 'Constants',
+  'العيوب': 'Defects',
+  'الشكوى': 'Complaints',
+  'كفاءة الماكينة (OEE)': 'Overall equipment effectiveness (OEE)',
+  'الطاقة وموازنة الخط': 'Capacity and line balancing',
+  'قدرة العملية (Cp و Cpk)': 'Process capability (Cp and Cpk)',
+  'مستوى السيجما (DPMO)': 'Sigma level (DPMO)',
+  'تكلفة الجودة': 'Cost of quality',
+  'سجل العيوب': 'Defect log',
+  'سجل عدم المطابقة (NCR)': 'NCR log',
+  'باريتو العيوب': 'Defect Pareto',
+  'السجلات': 'Records',
+  'الكويز': 'Quiz',
+
+  /* المقدمة */
+  'من السماكة والتيار إلى الزمن.': 'From thickness and current density to time.',
+  'الجرامات لكل متر مربع، ولكل قطعة.': 'Grams per square metre, and per part.',
+  'المعدن اللي بيخرج مع الحامل.': 'Metal leaving the tank on the rack.',
+  'الملح المطلوب والإضافة بالكيلو.': 'Salt needed and the addition in kilograms.',
+  'ميكرون وmil وجم/م².': 'Microns, mil and g/m².',
+  'كل أسبوع مهمة على الخط ورقم تعرضه.': 'Each week has a line task and a number to present.',
+  'تحليل الحمام، محفوظ على الجهاز.': 'Bath analysis, stored on the device.',
+  'الإتاحة × الأداء × الجودة.': 'Availability × performance × quality.',
+  'الـTakt وعدد المحطات.': 'Takt time and station count.',
+  'الصق القراءات، وحدد الحدين.': 'Paste the readings and set both limits.',
+  'DPMO إلى مستوى سيجما.': 'DPMO to sigma level.',
+  'COPQ من المبيعات.': 'COPQ as a share of sales.',
+  'من سجل العيوب.': 'Built from the defect log.',
+
+  /* الحقول */
+  'المعدن': 'Metal',
+  'السماكة': 'Thickness',
+  'التيار': 'Current density',
+  'الكفاءة': 'Efficiency',
+  'المساحة': 'Area',
+  'العدد': 'Quantity',
+  'السحب لكل حامل': 'Drag-out per rack',
+  'التركيز': 'Concentration',
+  'الحوامل': 'Racks',
+  'الأيام': 'Days',
+  'سعر الجرام': 'Price per gram',
+  'نسبة المعدن في الملح': 'Metal fraction in the salt',
+  'الزيادة': 'Addition',
+  'حجم الحوض': 'Tank volume',
+  'القيمة': 'Value',
+  'الوحدة': 'Unit',
+  'التاريخ': 'Date',
+  'الحوض': 'Bath',
+  'الإضافة': 'Addition',
+  'السيانيد أو الحمض': 'Cyanide or acid',
+  'ملاحظات': 'Notes',
+  'الوقت المخطط': 'Planned time',
+  'التوقف': 'Downtime',
+  'الزمن المثالي': 'Ideal cycle',
+  'الإنتاج': 'Output',
+  'السليم': 'Good units',
+  'الوقت المتاح': 'Available time',
+  'الطلب': 'Demand',
+  'الشغل': 'Work content',
+  'المحطات': 'Stations',
+  'القراءات': 'Readings',
+  'الحد الأعلى': 'Upper limit',
+  'الحد الأدنى': 'Lower limit',
+  'العيوب': 'Defects',
+  'الوحدات': 'Units',
+  'الفرص': 'Opportunities',
+  'المنع': 'Prevention',
+  'التقييم': 'Appraisal',
+  'فشل داخلي': 'Internal failure',
+  'فشل خارجي': 'External failure',
+  'المبيعات': 'Sales',
+  'المنتج': 'Product',
+  'النوع': 'Type',
+  'السبب': 'Cause',
+  'الإجراء': 'Action',
+  'الحالة': 'Status',
+  'عدم المطابقة': 'Nonconformity',
+  'المتطلب': 'Requirement',
+  'الدليل': 'Evidence',
+
+  /* التلميحات */
+  'ميكرون': 'µm',
+  'dm² — اختياري': 'dm² — optional',
+  'جم/لتر': 'g/L',
+  'في الوردية': 'per shift',
+  'في الشهر': 'per month',
+  'م²': 'm²',
+  'كجم': 'kg',
+  'لتر': 'L',
+  'مل': 'mL',
+  'دقيقة': 'min',
+  'دقيقة/وحدة': 'min/unit',
+  'وحدة': 'units',
+  'جنيه': 'EGP',
+  '%': '%',
+  'A/dm²': 'A/dm²',
+  'USL': 'USL',
+  'LSL': 'LSL',
+
+  /* النتائج */
+  'الزمن': 'Time',
+  'الساعة والدقيقة': 'Hours and minutes',
+  'لكل متر مربع': 'Per square metre',
+  'للقطعة': 'Per part',
+  'الإجمالي': 'Total',
+  'عند كفاءة 100%': 'At 100% efficiency',
+  'في الشهر': 'Per month',
+  'لكل حامل': 'Per rack',
+  'في الوردية': 'Per shift',
+  'التكلفة في الشهر': 'Cost per month',
+  'الملح': 'Salt',
+  'الإضافة': 'Addition',
+  'ميكرون': 'µm',
+  'مللي': 'mm',
+  'جم/م² عند كفاءة 100%': 'g/m² at 100% efficiency',
+  'الساعة والدقيقة': 'Hours and minutes',
+  'التيار الكلي': 'Total current',
+  'أمبير-ساعة': 'Ampere-hours',
+  'الإتاحة': 'Availability',
+  'الأداء': 'Performance',
+  'الجودة': 'Quality',
+  'أقل عدد محطات': 'Minimum stations',
+  'كفاءة الخط': 'Line efficiency',
+  'الطاقة': 'Capacity',
+  'الحكم': 'Verdict',
+  'المتوسط والانحراف': 'Mean and deviation',
+  'مستوى السيجما': 'Sigma level',
+  'نسبة الصح': 'Yield',
+  'من المبيعات': 'Of sales',
+  'المنع والتقييم': 'Prevention and appraisal',
+  'القطعة': 'Part',
+
+  /* الأزرار */
+  'أضف': 'Add',
+  'امسح': 'Clear',
+  'حذف': 'Delete',
+  'تعديل': 'Edit',
+  'إلغاء': 'Cancel',
+  'نزّل CSV': 'Export CSV',
+  'نزّل عيوب CSV': 'Export defects CSV',
+  'نزّل NCR CSV': 'Export NCR CSV',
+  'نزّل نسخة': 'Back up',
+  'استورد': 'Restore',
+  'ابدأ من جديد': 'Start over',
+  'التالي': 'Next',
+  'النتيجة': 'Result',
+  'مثال': 'Example',
+  'فضة 5 µm': 'Silver 5 µm',
+  'قصدير 5 µm': 'Tin 5 µm',
+  'فضة 8 µm': 'Silver 8 µm',
+  'فضة 0.02 m²': 'Silver 0.02 m²',
+  'قصدير 0.22 m²': 'Tin 0.22 m²',
+  'فضة 50 mL · 30 g/L': 'Silver 50 mL · 30 g/L',
+  'قصدير 4 kg · 55%': 'Tin 4 kg · 55%',
+  '0.5 g/L · 3000 L': '0.5 g/L · 3000 L',
+  'مثال الكتاب': 'Book example',
+  'التفاصيل': 'Details',
+  'حفظ التعديل': 'Save changes',
+
+  /* الفارغ */
+  'مفيش ورديات. أضف أول واحدة.': 'No shifts yet. Add the first one.',
+  'مفيش عيوب. أضف أول واحد.': 'No defects yet. Add the first one.',
+  'مفيش NCR. أضف أول واحد.': 'No NCRs yet. Add the first one.',
+  'لسه مابدأتش. علّم أول مهمة.': 'Not started. Tick your first task.',
+
+  /* أخرى */
+  'الأرقام من كتاب الجودة — إصدار v8. يعمل بدون إنترنت، وكل حاجة محفوظة على جهازك.': 'Figures from the Quality Book, v8. Works offline; everything is stored on your device.',
+  'ثوابت المعدن: فضة 38.4 · قصدير 30.4 · نيكل 12.3 · نحاس 13.2 ميكرون·dm² لكل ساعة أمبير.': 'Metal constants: silver 38.4 · tin 30.4 · nickel 12.3 · copper 13.2 µm·dm² per ampere-hour.',
+  'الفرق بين النظري والفعلي هو الفاقد. مثال القصدير في الكتاب مكتوب عند كفاءة 100%؛ وعند 95% يطلع أعلى.': 'The gap between theoretical and actual is loss. The book quotes tin at 100% efficiency; at 95% the figure is higher.',
+  'سعر الجرام سعرك انت، مش رقم من الكتاب.': 'Your own price per gram, not a book figure.',
+  'نسبة المعدن في الملح من شهادة المورد.': 'Metal fraction comes from the supplier certificate.',
+  'Cpk أقل من 1.33 = العملية مش قادرة.': 'Cpk below 1.33 means the process is not capable.',
+  'من سجل العيوب: عدد كل نوع، بترتيب تنازلي، وخط النسبة التراكمية.': 'From the defect log: count per type, descending, with the cumulative line.',
+  'اللي غلطت فيه': 'What you got wrong',
+  'سؤال': 'Question',
+  'من': 'of',
+  'صح': 'Correct',
+  'غلط': 'Wrong',
+  'خلص': 'Done',
+  'مفتوح': 'Open',
+  'قيد التنفيذ': 'In progress',
+  'مقفول': 'Closed',
+  'وردة': 'shift',
+  'جم/م²': 'g/m²',
+  'كجم': 'kg',
+  'جنيه': 'EGP',
+  'دقيقة/وحدة': 'min/unit',
+  'وحدة': 'units',
+  'قادرة': 'Capable',
+  'مش قادرة': 'Not capable',
+  'مقبولة بالعافية — مش قادرة': 'Marginal — not capable',
+  'محتاج قراءتين على الأقل': 'Needs at least two readings',
+  'محفوظ': 'Saved',
+  'الحفظ مش شغال على المتصفح ده': 'Saving is blocked in this browser'
+};
+
+function t(s) { return LANG === 'en' ? (STR[s] || s) : s; }
+
+function isEn() { return LANG === 'en'; }
+
+/* النصوص الثابتة في الماركب */
+function applyStatic() {
+  const en = isEn();
+
+  document.querySelectorAll('h1, h2').forEach(function (el) {
+    if (!el.dataset.ar) el.dataset.ar = el.textContent.trim();
+    const ar = el.dataset.ar, tr = STR[ar] || ar;
+    el.innerHTML = en ? esc(tr) : esc(ar) + (STR[ar] ? '<span class="en">' + esc(tr) + '</span>' : '');
+  });
+
+  document.querySelectorAll('.field label').forEach(function (el) {
+    const first = el.firstChild;
+    if (!first || first.nodeType !== 3) return;
+    if (!el.dataset.ar) el.dataset.ar = first.nodeValue.trim();
+    const ar = el.dataset.ar, tr = STR[ar] || ar;
+    first.nodeValue = (en ? tr : ar) + ' ';
+    let sp = el.querySelector('.en');
+    if (!en && STR[ar]) {
+      if (!sp) { sp = document.createElement('span'); sp.className = 'en'; el.appendChild(sp); }
+      sp.textContent = tr;
+    } else if (sp) sp.remove();
+  });
+
+  document.querySelectorAll('.field .hint, th, .lead, .sect, .outrow .k, .foot:not(.sigf), .plabel span, .empty, .emptynote').forEach(function (el) {
+    if (!el.dataset.ar) el.dataset.ar = el.textContent.trim();
+    const ar = el.dataset.ar;
+    el.textContent = en ? (STR[ar] || ar) : ar;
+  });
+
+  const NAV = { 'حاسبات': 'Calc', 'مراجع': 'Refs', 'كويز': 'Quiz', 'الخطة': 'Plan', 'الإنتاج': 'Prod', 'السجل': 'Log', 'عيوب': 'Defects', 'معمل': 'Lab', 'المزيد': 'More' };
+  document.querySelectorAll('nav.tabs button, #sheet .sgrid button').forEach(function (b) {
+    const s = b.querySelector('span');
+    if (!s) return;
+    if (!s.dataset.ar) s.dataset.ar = s.textContent.trim();
+    const ar = s.dataset.ar;
+    s.textContent = en ? (NAV[ar] || STR[ar] || ar) : ar;
+  });
+  document.querySelectorAll('#sheet .sh b').forEach(function (el) {
+    if (!el.dataset.ar) el.dataset.ar = el.textContent.trim();
+    el.textContent = en ? (STR[el.dataset.ar] || el.dataset.ar) : el.dataset.ar;
+  });
+
+  document.querySelectorAll('button').forEach(function (b) {
+    if (b.id === 'theme-toggle' || b.id === 'lang-toggle') return;
+    if (b.closest('nav.tabs')) return;
+    if (b.closest('#sheet')) return;
+    if (!b.dataset.ar) b.dataset.ar = b.textContent.trim();
+    const ar = b.dataset.ar;
+    if (b.dataset.en) {
+      b.textContent = en ? b.dataset.en : ar;
+    } else if (STR[ar]) {
+      b.textContent = en ? STR[ar] : ar;
+    }
+  });
+
+  const h1 = document.querySelector('header h1');
+  if (h1 && en) h1.textContent = 'Plating Toolkit';
+
+  document.querySelectorAll('header .sub, header .sig').forEach(function (el) {
+    if (!el.dataset.ar) el.dataset.ar = el.textContent.trim();
+    el.textContent = el.classList.contains('sig') ? el.dataset.ar : (en ? (STR[el.dataset.ar] || el.dataset.ar) : el.dataset.ar);
+  });
+
+  document.querySelectorAll('.outrow .v small').forEach(function (sm) {
+    if (!sm.dataset.ar) sm.dataset.ar = sm.textContent.trim();
+    const ar = sm.dataset.ar;
+    sm.textContent = en ? (STR[ar] || ar) : ar;
+  });
+
+  const lb = document.getElementById('lang-toggle');
+  if (lb) { lb.textContent = en ? 'ع' : 'EN'; lb.setAttribute('aria-label', en ? 'التبديل للعربية' : 'Switch to English'); }
+}
+
+function applyLang(lang, rerender) {
+  LANG = lang === 'en' ? 'en' : 'ar';
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = isEn() ? 'ltr' : 'rtl';
+  document.body.classList.toggle('ltr', isEn());
+  applyStatic();
+  if (rerender !== false) {
+    try {
+      fillMetalSelects();
+      calcFaraday(); calcConsumption(); calcDrag(); calcSalt(); calcConv();
+      calcOEE(); calcCapacity(); calcCP(); calcDPMO(); calcCOQ();
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+      const ss = $('save-state');
+      if (ss) ss.textContent = ss.classList.contains('ok') ? (isEn() ? 'Saved' : 'محفوظ') : (isEn() ? 'On this device only' : 'على الجهاز فقط');
+      $('ref-body').innerHTML = refHtml();
+      startQuiz();
+      renderPlan();
+      renderShifts();
+      renderDefects();
+      renderNcrs();
+      renderPareto();
+      if (typeof fillReagents === 'function') fillReagents();
+      if (typeof calcLabAll === 'function') calcLabAll();
+      if (typeof renderGuide === 'function') renderGuide();
+      if (typeof renderChart === 'function') renderChart();
+      if (typeof renderCards === 'function') renderCards();
+    } catch (e) { }
+  }
+}
+
+function initLang() {
+  const saved = store.get(LANG_KEY, 'ar');
+  LANG = saved === 'en' ? 'en' : 'ar';
+  const b = $('lang-toggle');
+  if (b) b.addEventListener('click', function () {
+    applyLang(isEn() ? 'ar' : 'en');
+    store.set(LANG_KEY, LANG);
+  });
+  applyLang(LANG);
+}
+
+/* ================= دليل العيوب ================= */
+const PARTS = {
+  pre:  { ar: 'التحضير',      en: 'Pretreatment' },
+  bath: { ar: 'الحمام',       en: 'Bath' },
+  jig:  { ar: 'الحامل',       en: 'Jig' },
+  cur:  { ar: 'توزيع التيار', en: 'Current distribution' },
+  post: { ar: 'بعد الحمام',   en: 'Post-treatment' },
+  paint:{ ar: 'الدهان',       en: 'Paint' }
+};
+
+const GUIDE = [
+  { id: 'adh', ar: 'ضعف الالتصاق', en: 'Poor adhesion', part: 'pre',
+    look: 'الطبقة بتطلع بالشريط أو بالقطع المتقاطع، والمعدن تحتها لامع.',
+    lookEn: 'The layer lifts with tape or cross-cut, and the metal under it is bright.',
+    causes: ['شحوم أو أكسيد قبل الطلاء', 'تنشيط ضعيف أو القطعة استنت بعده', 'انقطاع تيار في أول ثانية'],
+    causesEn: ['Grease or oxide before plating', 'Weak activation, or the part stood after it', 'Current cut in the first second'],
+    first: 'water-break على أول قطعة، وسجل التنشيط',
+    firstEn: 'Water-break on the first part, and the activation record',
+    act: 'صلّح التحضير قبل أي إضافة في الحمام. الحمام بيعمل خشونة وتغطية بس.',
+    actEn: 'Fix pretreatment before touching the bath. The bath only causes roughness and coverage.' },
+
+  { id: 'rough', ar: 'خشونة وحبيبات', en: 'Roughness and particles', part: 'bath',
+    look: 'سطح خشن أو حبيبات باينة بالعين أو بالإصبع.',
+    lookEn: 'A rough surface, or grains you can see or feel.',
+    causes: ['جزيئات معلقة وطني', 'أنود بكيس مقطوع أو شوائب', 'كثافة تيار عالية'],
+    causesEn: ['Suspended particles and tin sludge', 'A torn anode bag or impure anode', 'High current density'],
+    first: 'لوحة Hull وحالة الفلتر وكيس الأنود',
+    firstEn: 'Hull panel, filter condition and the anode bag',
+    act: 'فلترة وتنظيف كيس الأنود. متضيفش لامع: بيدفن الجزيئات.',
+    actEn: 'Filter and clean the anode bag. Do not add brightener: it buries the particles.' },
+
+  { id: 'burn', ar: 'حرق عند التلامس', en: 'Burning at contacts', part: 'jig',
+    look: 'طبقة داكنة أو محروقة عند المسند وحواليها.',
+    lookEn: 'A dark, burnt layer at the contact and around it.',
+    causes: ['تلامس نقطي صغير', 'تيار عالي على مساحة صغيرة', 'مساند مش نضيفة أو مكشوفة'],
+    causesEn: ['A small point contact', 'High current on a small area', 'Dirty or bare contacts'],
+    first: 'نقاط التلامس وتوزيع المساند',
+    firstEn: 'Contact points and how the contacts are spread',
+    act: 'وسّع مساحة التلامس، نظّف المساند، وقلل التيار الكلي لو لازم.',
+    actEn: 'Widen the contact area, clean the contacts, and lower total current if needed.' },
+
+  { id: 'thinmid', ar: 'سماكة قليلة في النص', en: 'Thin in the middle', part: 'cur',
+    look: 'القياس عند المسند مطابق، وفي نص البسبار أقل من الرسم.',
+    lookEn: 'The reading at the contact matches, the middle of the busbar is under the drawing.',
+    causes: ['مقاومة المسار الطويل', 'تيار كلي منخفض', 'حامل مزحوم أو مساند قليلة'],
+    causesEn: ['Resistance along a long path', 'Total current too low', 'An overloaded rack or too few contacts'],
+    first: 'قياس 5 نقط: عند المسند والنص وثلاثة موزعة',
+    firstEn: 'Five-point measurement: at the contact, the middle, three spread out',
+    act: 'زوّد مساند أو قلل التيار الكلي. متزودش الزمن، هتحرق الحرف.',
+    actEn: 'Add contacts or lower total current. Do not add time, it burns the edge.' },
+
+  { id: 'dist', ar: 'توزيع سماكة غير منتظم', en: 'Uneven thickness', part: 'cur',
+    look: 'فرق كبير بين نقط على نفس القطعة.',
+    lookEn: 'A large gap between points on the same part.',
+    causes: ['كثافة موضعية عالية عند الحرف', 'فقاعة هوا محبوسة', 'مسافة أنود غير متساوية'],
+    causesEn: ['High local current density at the edge', 'A trapped air bubble', 'Uneven anode distance'],
+    first: 'قياس 5 نقط ووضع القطعة في الحوض',
+    firstEn: 'Five-point measurement and how the part sits in the tank',
+    act: 'دوّر القطعة أو احجب الحرف، وزوّد التقليب، وراجع مسافة الأنود.',
+    actEn: 'Rotate the part or shield the edge, increase agitation, check anode distance.' },
+
+  { id: 'dull', ar: 'فضة مطفية أو متغيرة اللون', en: 'Dull or discoloured silver', part: 'bath',
+    look: 'لمعان أقل من المعتاد، أو لون داكن في منطقة من القطعة.',
+    lookEn: 'Less brightness than usual, or a dark area on part of the work.',
+    causes: ['كربونات عالية', 'إضافات ناقصة أو زيادة', 'شوائب نحاس أو حديد من الأنود'],
+    causesEn: ['High carbonate', 'Too little or too much addition agent', 'Copper or iron from the anode'],
+    first: 'الكربونات والإضافات ولوحة Hull',
+    firstEn: 'Carbonate, additions and a Hull panel',
+    act: 'لوحة قبل أي إضافة ولوحة بعدها. الكربونات بالتبريد أو التخفيف المحسوب.',
+    actEn: 'A panel before any addition and one after. Carbonate by cooling or a calculated dilution.' },
+
+  { id: 'tarnish', ar: 'اسمرار الفضة', en: 'Silver tarnish', part: 'post',
+    look: 'بقع داكنة بعد التخزين، ومقاومة التلامس بتضعف.',
+    lookEn: 'Dark patches after storage, and contact resistance climbs.',
+    causes: ['شطف ضعيف وملح متبقي', 'تغليف أو ورق فيه كبريت', 'تخزين في هوا المصنع أو قرب مطاط'],
+    causesEn: ['Weak rinse leaving salt', 'Sulphur-bearing paper or packaging', 'Plant air or rubber near the store'],
+    first: 'الشطف النهائي ومكان التخزين والتغليف',
+    firstEn: 'Final rinse, storage place and packaging',
+    act: 'شطف متتالي وتجفيف كامل، وتغليف خالي من الكبريت.',
+    actEn: 'Cascade rinse, dry fully, and use sulphur-free packaging.' },
+
+  { id: 'whisker', ar: 'شعريات القصدير', en: 'Tin whiskers', part: 'bath',
+    look: 'خيوط قصدير دقيقة بتطلع بعد أسابيع من الطلاء.',
+    lookEn: 'Fine tin filaments that grow weeks after plating.',
+    causes: ['إجهاد داخلي في طبقة لامعة', 'سماكة كبيرة', 'قصدير على نحاس من غير نيكل حاجز'],
+    causesEn: ['Internal stress in a bright deposit', 'Excessive thickness', 'Tin straight on copper with no nickel barrier'],
+    first: 'نوع الحمام (مطفي أو لامع) والسماكة',
+    firstEn: 'Bath type (matte or bright) and thickness',
+    act: 'مطفي بحبيبة كبيرة، نيكل حاجز 0.5–1 ميكرون، ومعالجة حرارية 150°م ساعة لو العميل طالب.',
+    actEn: 'Matte with a coarse grain, a 0.5–1 µm nickel barrier, and 150 °C for an hour if the customer asks.' },
+
+  { id: 'solder', ar: 'قابلية لحام ضعيفة', en: 'Poor solderability', part: 'post',
+    look: 'اللحام مش بيمشي على السطح، أو بيعمل كرات.',
+    lookEn: 'Solder will not wet the surface, or it balls up.',
+    causes: ['أكسيد من التخزين', 'إضافات زيادة أو سماكة قليلة', 'شطف وتجفيف ناقص'],
+    causesEn: ['Oxide from storage', 'Too many additions or too little thickness', 'Weak rinse and drying'],
+    first: 'السماكة والتخزين ونوع الحمام',
+    firstEn: 'Thickness, storage and bath type',
+    act: 'تخزين جاف ومغلف ودورة FIFO، وسماكة مش أقل من الرسم.',
+    actEn: 'Dry, sealed storage on FIFO, and thickness never under the drawing.' },
+
+  { id: 'pit', ar: 'تنقري', en: 'Pitting', part: 'bath',
+    look: 'نقط صغيرة غير مطلية أو ثقوب في الطبقة.',
+    lookEn: 'Small unplated spots or holes in the layer.',
+    causes: ['تلوث عضوي', 'تحريك ضعيف للحمام', 'كثافة تيار عالية'],
+    causesEn: ['Organic contamination', 'Weak bath movement', 'High current density'],
+    first: 'لوحة Hull وحالة الفلتر',
+    firstEn: 'Hull panel and filter condition',
+    act: 'تنظيف كربوني وفلترة، وتقليب أقوى، وخفض التيار.',
+    actEn: 'Carbon treat and filter, agitate harder, lower the current.' },
+
+  { id: 'blister', ar: 'فقاعات وتقشير', en: 'Blistering', part: 'pre',
+    look: 'انتفاخات أو تقشير، غالبًا بعد الرشح أو الحرارة.',
+    lookEn: 'Blisters or peeling, usually after salt spray or heat.',
+    causes: ['شحوم أو رطوبة على السطح', 'تنشيط ناقص', 'سماكة زيادة وإجهاد داخلي'],
+    causesEn: ['Grease or moisture on the surface', 'Incomplete activation', 'Excess thickness and internal stress'],
+    first: 'water-break والتنشيط والسماكة',
+    firstEn: 'Water-break, activation and thickness',
+    act: 'راجع التحضير والتجفيف بين الطبقات.',
+    actEn: 'Check pretreatment and drying between layers.' },
+
+  { id: 'orange', ar: 'قشر برتقالي', en: 'Orange peel', part: 'paint',
+    look: 'سطح متعرج مش ناعم.',
+    lookEn: 'A wavy, uneven surface.',
+    causes: ['حبيبة خشنة أو بودرة قديمة', 'سماكة زيادة', 'مسافة رش قريبة'],
+    causesEn: ['Coarse grain or old powder', 'Excess film thickness', 'Spray distance too close'],
+    first: 'البودرة والمسافة والكثافة',
+    firstEn: 'Powder, spray distance and density',
+    act: 'اضبط مسافة الرش والسماكة، ودفعة بودرة واحدة للون.',
+    actEn: 'Set spray distance and film build, one powder batch per colour.' },
+
+  { id: 'cure', ar: 'تصليد ناقص', en: 'Poor cure', part: 'paint',
+    look: 'طراوة وتأثر بالمذيب بعد الفرن.',
+    lookEn: 'Soft film that the solvent still attacks after the oven.',
+    causes: ['حرارة سطح القطعة أقل من المطلوب', 'زمن في الفرن قصير', 'حمل زائد على الحامل'],
+    causesEn: ['Part surface temperature below spec', 'Too short in the oven', 'Overloaded rack'],
+    first: 'حرارة سطح القطعة، مش مؤشر الفرن',
+    firstEn: 'Part surface temperature, not the oven gauge',
+    act: 'ترمومتر على قطعة حقيقية، واضبط الفرن أو سرعة الخط.',
+    actEn: 'A thermocouple on a real part, then set the oven or the line speed.' },
+
+  { id: 'filmthin', ar: 'سماكة دهان قليلة', en: 'Low film thickness', part: 'paint',
+    look: 'القياس أقل من الرسم على 5 نقط.',
+    lookEn: 'Five-point measurement under the drawing.',
+    causes: ['مسافة رش بعيدة', 'كثافة بودرة قليلة', 'وضع القطعة في الرش'],
+    causesEn: ['Spray distance too far', 'Low powder density', 'How the part sits in the booth'],
+    first: 'قياس 5 نقط ومسافة الرش',
+    firstEn: 'Five-point measurement and spray distance',
+    act: 'اضبط مسافة الرش والكثافة، وسجل رقم دفعة البودرة.',
+    actEn: 'Set spray distance and density, and log the powder batch number.' }
+];
+
+let guideSel = null;
+
+function guideItem(g) {
+  const en = isEn();
+  return '<button type="button" class="dbtn" data-guide="' + g.id + '"' + (guideSel === g.id ? ' aria-current="true"' : '') + '>' +
+    '<span>' + esc(en ? g.en : g.ar) + '<small>' + esc(en ? PARTS[g.part].en : g.en + ' · ' + PARTS[g.part].ar) + '</small></span>' +
+    '<span class="arw" aria-hidden="true"></span></button>';
+}
+
+function renderGuide() {
+  const en = isEn();
+  const list = $('dg-list');
+  if (list) list.innerHTML = GUIDE.map(guideItem).join('');
+  const box = $('dg-detail');
+  if (!box) return;
+  if (!guideSel) { box.innerHTML = ''; return; }
+  const g = GUIDE.find(function (x) { return x.id === guideSel; });
+  if (!g) { box.innerHTML = ''; return; }
+  const causes = en ? g.causesEn : g.causes;
+  box.innerHTML = '<div class="card">' +
+    '<h2>' + esc(en ? g.en : g.ar) + '</h2>' +
+    '<div class="lead"><span class="dg-part">' + esc(en ? PARTS[g.part].en : PARTS[g.part].ar) + '</span></div>' +
+    '<div class="dg-sec">' + (en ? 'What you see' : 'اللي بتشوفه') + '</div>' +
+    '<div class="dg-look">' + esc(en ? g.lookEn : g.look) + '</div>' +
+    '<div class="dg-sec">' + (en ? 'Likely causes, in order' : 'الأسباب المحتملة بالترتيب') + '</div>' +
+    '<ol class="dg-ol">' + causes.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ol>' +
+    '<div class="dg-box"><b>' + (en ? 'First check' : 'أول فحص') + '</b>' + esc(en ? g.firstEn : g.first) + '</div>' +
+    '<div class="dg-box"><b>' + (en ? 'Action' : 'الإجراء') + '</b>' + esc(en ? g.actEn : g.act) + '</div>' +
+    '</div>';
+}
+
+function pickGuide(id) {
+  guideSel = id;
+  renderGuide();
+  const box = $('dg-detail');
+  if (box) window.scrollTo(0, box.getBoundingClientRect().top + window.scrollY - 96);
+}
+
+document.addEventListener('click', function (ev) {
+  const b = ev.target.closest('[data-guide]');
+  if (b) pickGuide(b.dataset.guide);
+});
+
+/* ================= حاسبات المعمل ================= */
+Object.assign(STR, {
+  'تحضير محلول': 'Solution preparation',
+  'الكتلة المطلوبة من التركيز والحجم.': 'The mass you weigh from concentration and volume.',
+  'الحجم': 'Volume',
+  'الوزن الجزيئي': 'Molecular weight',
+  'النقاوة': 'Purity',
+  'الوزن المطلوب': 'Weight to take',
+  'الملح لو المعدن أقل من 100 في المية': 'Salt when the metal is under 100%',
+  'المعدن في المحلول': 'Metal in the solution',
+  'التخفيف': 'Dilution',
+  'سيب خانة فاضية، وهي اللي تتحسب.': 'Leave one box empty, and it gets calculated.',
+  'التركيز الأول': 'First concentration',
+  'الحجم الأول': 'First volume',
+  'التركيز الثاني': 'Second concentration',
+  'الحجم الثاني': 'Second volume',
+  'الناتج': 'Result',
+  'الماء المضاف': 'Water to add',
+  'المعايرة': 'Titration',
+  'من حجم المعاير إلى تركيز الحمام.': 'From titre volume to bath concentration.',
+  'حجم المعاير': 'Titre volume',
+  'تركيز المعاير': 'Titrant strength',
+  'العامل الستوكيومتري': 'Stoichiometric factor',
+  'حجم العينة': 'Sample volume',
+  'في العينة': 'In the sample',
+  'المولارية والنورمولية': 'Molarity and normality',
+  'تحويل بين المولارية والنسبة والجرام لكل لتر.': 'Between molarity, percentage and grams per litre.',
+  'مادة شائعة': 'Common reagent',
+  'المولارية': 'Molarity',
+  'عدد المكافئات': 'Equivalents',
+  'النسبة': 'Percentage',
+  'النورمولية': 'Normality',
+  'مجم': 'mg',
+  'مول/لتر': 'mol/L',
+  'جم/مول': 'g/mol',
+  'كلوريد صوديوم': 'Sodium chloride',
+  'فضة': 'Silver',
+  'تخفيف': 'Dilution',
+  'سيانيد حر': 'Free cyanide',
+  'دليل العيوب': 'Defect guide',
+  'اختر العيب، وخد السبب وأول فحص.': 'Pick the defect, get the cause and the first check.',
+  'رسوم الحمام': 'Bath charts',
+  'المعدن والـpH من سجل الوردية.': 'Metal and pH from the shift log.',
+  'بطاقات مراجعة': 'Flashcards',
+  'اقلب البطاقة، وقل إن كنت عارفها.': 'Flip the card, then say whether you knew it.',
+  'الشريط الرمادي هو مدى الضبط من المرجع. النقط هي قراءات السجل.': 'The grey band is the control range from the reference. The dots are log readings.',
+  'الجدول: اللي تعرفه بيرجع بعد 1 ثم 3 ثم 7 ثم 16 يوم، واللي مش متأكد بيرجع في نفس الجلسة.': 'Schedule: a card you know returns after 1, 3, 7 then 16 days; one you are unsure of returns in the same session.',
+  'المزيد': 'More',
+  'إغلاق': 'Close',
+  'عيوب': 'Defects',
+  'معمل': 'Lab',
+  'الرسوم': 'Charts',
+  'بطاقات': 'Cards',
+  'مادة': 'Substance',
+  'الشكل': 'What you see',
+  'الأسباب المحتملة': 'Likely causes',
+  'أول فحص': 'First check',
+  'الإجراء': 'Action',
+  'التحضير': 'Pretreatment',
+  'الحامل': 'Jig',
+  'توزيع التيار': 'Current distribution',
+  'بعد الحمام': 'Post-treatment',
+  'الدهان': 'Paint'
+});
+
+const REAGENTS = [
+  ['حمض كبريتيك', 'Sulphuric acid', 98.08, 2],
+  ['حمض ميثان سلفونيك', 'Methanesulphonic acid', 96.11, 1],
+  ['حمض هيدروكلوريك', 'Hydrochloric acid', 36.46, 1],
+  ['حمض نيتريك', 'Nitric acid', 63.01, 1],
+  ['صودا كاوية', 'Sodium hydroxide', 40.00, 1],
+  ['سيانيد صوديوم', 'Sodium cyanide', 49.01, 1],
+  ['سيانيد بوتاسيوم', 'Potassium cyanide', 65.12, 1],
+  ['سيانيد فضة', 'Silver cyanide', 133.89, 1],
+  ['كبريتات نحاس', 'Copper sulphate', 249.68, 2],
+  ['كبريتات نيكل', 'Nickel sulphate', 262.85, 2],
+  ['كلوريد صوديوم', 'Sodium chloride', 58.44, 1],
+  ['مخصص', 'Custom', 0, 1]
+];
+
+function fillReagents() {
+  const sel = $('lb-reagent');
+  if (!sel) return;
+  const en = isEn();
+  sel.innerHTML = REAGENTS.map(function (r, i) {
+    return '<option value="' + i + '">' + (en ? r[1] : r[0]) + (r[2] ? ' · ' + r[2] : '') + '</option>';
+  }).join('');
+  sel.value = '0';
+}
+
+function calcSolution() {
+  const unit = $('lb-unit').value;
+  const C = n('lb-conc'), V = n('lb-vol'), MW = n('lb-mw');
+  const pur = n('lb-pur') / 100, frac = n('lb-frac') / 100;
+  let pure = NaN;
+  if (unit === 'gl') pure = C * V;
+  else if (unit === 'pct') pure = C * 10 * V;
+  else if (unit === 'ppm') pure = C * V / 1000;
+  else pure = C * V * MW;
+  const salt = (frac > 0) ? pure / frac : NaN;
+  const weigh = (pur > 0 && isFinite(salt)) ? salt / pur : NaN;
+  setT('lb-mass', isFinite(weigh) ? nf(weigh, weigh < 10 ? 3 : 2) : '—');
+  setT('lb-salt', isFinite(salt) ? nf(salt, 2) + ' جم' : '—');
+  setT('lb-metal', isFinite(pure) ? nf(pure, pure < 10 ? 3 : 2) + ' جم' : '—');
+}
+
+function calcDilution() {
+  const raw = { c1: $('lb-c1').value.trim(), v1: $('lb-v1').value.trim(), c2: $('lb-c2').value.trim(), v2: $('lb-v2').value.trim() };
+  const blank = Object.keys(raw).filter(function (k) { return raw[k] === ''; });
+  const el = $('lb-dil'), wl = $('lb-water');
+  if (!el) return;
+  if (blank.length !== 1) {
+    el.textContent = '—';
+    if (wl) wl.textContent = '—';
+    return;
+  }
+  const c1 = n('lb-c1'), v1 = n('lb-v1'), c2 = n('lb-c2'), v2 = n('lb-v2');
+  const k = blank[0];
+  let val = NaN;
+  if (k === 'c1') val = v1 > 0 ? c2 * v2 / v1 : NaN;
+  else if (k === 'v1') val = c1 > 0 ? c2 * v2 / c1 : NaN;
+  else if (k === 'c2') val = v2 > 0 ? c1 * v1 / v2 : NaN;
+  else val = c2 > 0 ? c1 * v1 / c2 : NaN;
+  const unit = (k === 'v1' || k === 'v2') ? ' لتر' : ' جم/لتر';
+  const name = { c1: 'التركيز الأول', v1: 'الحجم الأول', c2: 'التركيز الثاني', v2: 'الحجم الثاني' }[k];
+  setT('lb-dil', isFinite(val) ? (isEn() ? (STR[name] || name) : name) + ' = ' + nf(val, val < 10 ? 2 : 1) + (isEn() ? (unit === ' لتر' ? ' L' : ' g/L') : unit) : '—');
+  const addWater = (k === 'v2' && isFinite(val)) ? val - v1 : (k === 'v1' && isFinite(val) ? v2 - val : NaN);
+  setT('lb-water', isFinite(addWater) && addWater >= 0 ? nf(addWater, addWater < 10 ? 2 : 1) + (isEn() ? ' L' : ' لتر') : '—');
+}
+
+function calcTitration() {
+  const vt = n('lb-vt'), mt = n('lb-mt'), f = n('lb-st'), mw = n('lb-mw2'), vs = n('lb-vs');
+  const C = (vs > 0) ? (vt * mt * f * mw) / vs : NaN;
+  setT('lb-tconc', isFinite(C) ? nf(C, C < 10 ? 2 : 1) : '—');
+  setT('lb-tmg', isFinite(C) ? nf(C * vs, 1) + ' مجم' : '—');
+}
+
+function calcMolar() {
+  const M = n('lb-mm'), MW = n('lb-mw3'), eq = n('lb-eq');
+  const gl = M * MW;
+  setT('lb-gl', isFinite(gl) ? nf(gl, 1) : '—');
+  setT('lb-pct', isFinite(gl) ? nf(gl / 10, 2) + ' %' : '—');
+  setT('lb-norm', isFinite(gl) ? nf(M * eq, 2) + ' N' : '—');
+  setT('lb-ppm', isFinite(gl) ? nf(gl * 1000, 0) : '—');
+}
+
+function calcLabAll() { calcSolution(); calcDilution(); calcTitration(); calcMolar(); }
+
+Object.assign(EXAMPLES, {
+  'lb-nacl': function () {
+    $('lb-unit').value = 'mol'; $('lb-conc').value = 0.1; $('lb-vol').value = 1;
+    $('lb-mw').value = 58.44; $('lb-pur').value = 99.5; $('lb-frac').value = 100; calcSolution();
+  },
+  'lb-ag': function () {
+    $('lb-unit').value = 'gl'; $('lb-conc').value = 30; $('lb-vol').value = 10;
+    $('lb-mw').value = 133.89; $('lb-pur').value = 100; $('lb-frac').value = 80.6; calcSolution();
+  },
+  'lb-dil': function () {
+    $('lb-c1').value = 30; $('lb-v1').value = 0.5; $('lb-c2').value = 10; $('lb-v2').value = ''; calcDilution();
+  },
+  'lb-tit': function () {
+    $('lb-vt').value = 10; $('lb-mt').value = 0.1; $('lb-st').value = 2;
+    $('lb-mw2').value = 26.02; $('lb-vs').value = 25; calcTitration();
+  }
+});
+
+/* ================= رسوم الحمام ================= */
+const BANDS = {
+  'فضة سيانيدي':    { conc: [20, 40],  ph: [11, 13] },
+  'ضربة فضة':       { conc: [1, 3],    ph: null },
+  'فضة غير سيانيدي': { conc: [10, 30], ph: [8, 10] },
+  'قصدير MSA':      { conc: [60, 100], ph: null },
+  'قصدير كبريتات':  { conc: null,      ph: null },
+  'تحضير':          { conc: [30, 60],  ph: null },
+  'دهان':           { conc: null,      ph: null },
+  'آخر':            { conc: null,      ph: null }
+};
+const BATH_EN = {
+  'فضة سيانيدي': 'Cyanide silver', 'ضربة فضة': 'Silver strike', 'فضة غير سيانيدي': 'Non-cyanide silver',
+  'قصدير MSA': 'Tin MSA', 'قصدير كبريتات': 'Tin sulphate', 'تحضير': 'Pretreatment', 'دهان': 'Paint', 'آخر': 'Other'
+};
+let chartBath = null;
+
+function bathName(b) { return isEn() ? (BATH_EN[b] || b) : b; }
+
+function chartSeries(bath) {
+  const list = getShifts().filter(function (s) { return s.bath === bath; });
+  const pts = { conc: [], ph: [] };
+  list.forEach(function (s) {
+    const c = parseFloat(String(s.conc).replace(',', '.'));
+    const p = parseFloat(String(s.ph).replace(',', '.'));
+    const d = s.date || '';
+    if (isFinite(c) && c > 0) pts.conc.push({ d: d, v: c });
+    if (isFinite(p) && p > 0) pts.ph.push({ d: d, v: p });
+  });
+  ['conc', 'ph'].forEach(function (k) {
+    pts[k].sort(function (a, b) { return (a.d || '').localeCompare(b.d || ''); });
+  });
+  return pts;
+}
+
+function chartSvg(pts, band, unitLabel) {
+  const W = 360, H = 180, L = 40, R = 12, T = 12, B = 28;
+  const pw = W - L - R, ph = H - T - B;
+  const vals = pts.map(function (p) { return p.v; });
+  if (band) vals.push(band[0], band[1]);
+  let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+  const pad = (hi - lo) * 0.12 || 1;
+  lo = lo - pad; hi = hi + pad;
+  if (lo < 0) lo = 0;
+  const x = function (i) { return pts.length > 1 ? L + pw * i / (pts.length - 1) : L + pw / 2; };
+  const y = function (v) { return T + ph - (v - lo) / (hi - lo) * ph; };
+  let g = '';
+  if (band) {
+    const y1 = y(Math.min(band[1], hi)), y2 = y(Math.max(band[0], lo));
+    const tol = (hi - lo) * 0.03;
+    g += '<rect x="' + L + '" y="' + y1.toFixed(1) + '" width="' + pw + '" height="' + Math.max(y2 - y1, 1).toFixed(1) + '" style="fill:var(--line)"/>';
+    if (Math.abs(band[1] - hi) > tol) g += '<text x="' + (W - R) + '" y="' + (y1 - 3).toFixed(1) + '" text-anchor="end" font-size="9" style="fill:var(--muted)">' + band[1] + '</text>';
+    if (Math.abs(band[0] - lo) > tol) g += '<text x="' + (W - R) + '" y="' + (y2 + 10).toFixed(1) + '" text-anchor="end" font-size="9" style="fill:var(--muted)">' + band[0] + '</text>';
+  }
+  g += '<line x1="' + L + '" y1="' + (T + ph) + '" x2="' + (W - R) + '" y2="' + (T + ph) + '" style="stroke:var(--line)" stroke-width="1"/>';
+  const dec = (hi - lo) < 5 ? 1 : 0;
+  g += '<text x="' + (L - 4) + '" y="' + (T + 8) + '" text-anchor="end" font-size="9" style="fill:var(--muted)">' + nf(hi, dec) + '</text>';
+  g += '<text x="' + (L - 4) + '" y="' + (T + ph) + '" text-anchor="end" font-size="9" style="fill:var(--muted)">' + nf(lo, dec) + '</text>';
+  const path = pts.map(function (p, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p.v).toFixed(1); }).join(' ');
+  g += '<path d="' + path + '" fill="none" style="stroke:var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+  pts.forEach(function (p, i) {
+    g += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p.v).toFixed(1) + '" r="3" style="fill:var(--accent)"/>';
+  });
+  g += '<text x="' + L + '" y="' + (H - 8) + '" font-size="9" style="fill:var(--muted)">' + esc((pts[0].d || '').slice(5)) + '</text>';
+  g += '<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end" font-size="9" style="fill:var(--muted)">' + esc((pts[pts.length - 1].d || '').slice(5)) + '</text>';
+  return '<div class="chartbox"><svg viewBox="0 0 ' + W + ' ' + H + '" direction="ltr" role="img" aria-label="' + esc(unitLabel) + '">' + g + '</svg></div>';
+}
+
+function chartEmpty() {
+  return '<p class="empty">' + (isEn() ? 'Three readings at least, for this bath. Add them in the shift log.' : 'محتاج 3 قراءات على الأقل للحوض ده. أضفها من سجل الوردية.') + '</p>';
+}
+
+function renderChart() {
+  const sel = $('ch-bath');
+  if (!sel) return;
+  const baths = Object.keys(BANDS).filter(function (b) {
+    return getShifts().some(function (s) { return s.bath === b; });
+  });
+  if (!baths.length) {
+    sel.innerHTML = '';
+    sel.disabled = true;
+    $('ch-metal').innerHTML = chartEmpty();
+    $('ch-ph').innerHTML = chartEmpty();
+    setT('ch-meta', '—'); setT('ch-phmeta', '—');
+    return;
+  }
+  sel.disabled = false;
+  if (!chartBath || baths.indexOf(chartBath) < 0) chartBath = baths[0];
+  sel.innerHTML = baths.map(function (b) {
+    return '<option value="' + esc(b) + '"' + (b === chartBath ? ' selected' : '') + '>' + esc(bathName(b)) + '</option>';
+  }).join('');
+  const band = BANDS[chartBath] || {};
+  const pts = chartSeries(chartBath);
+  if (pts.conc.length >= 3) {
+    $('ch-metal').innerHTML = chartSvg(pts.conc, band.conc || null, 'g/L');
+    const last = pts.conc[pts.conc.length - 1];
+    setT('ch-meta', (isEn() ? 'Last ' : 'آخر ') + nf(last.v, last.v < 10 ? 1 : 0) + (isEn() ? ' g/L · ' : ' جم/لتر · ') + pts.conc.length + (isEn() ? ' readings' : ' قراءات'));
+  } else {
+    $('ch-metal').innerHTML = chartEmpty();
+    setT('ch-meta', pts.conc.length + (isEn() ? ' readings' : ' قراءات'));
+  }
+  if (pts.ph.length >= 3) {
+    $('ch-ph').innerHTML = chartSvg(pts.ph, band.ph || null, 'pH');
+    const lastp = pts.ph[pts.ph.length - 1];
+    setT('ch-phmeta', (isEn() ? 'Last ' : 'آخر ') + nf(lastp.v, 1) + ' · ' + pts.ph.length + (isEn() ? ' readings' : ' قراءات'));
+  } else {
+    $('ch-ph').innerHTML = chartEmpty();
+    setT('ch-phmeta', pts.ph.length + (isEn() ? ' readings' : ' قراءات'));
+  }
+}
+
+/* ================= بطاقات مراجعة ================= */
+const FC_KEY = 'qapp.cards.v1';
+const FC_STEPS = [1, 3, 7, 16, 30];
+
+const CARDS = [
+  { t: 'pre', q: 'إيه أهم خطوة في الخط كله؟', qe: 'What is the most important step on the line?', a: 'التحضير قبل الطلاء. الحمام بيرسّب على اللي التحضير سابه، مش على المعدن النضيف.', ae: 'Pretreatment. The bath deposits on what pretreatment left behind, not on clean metal.' },
+  { t: 'pre', q: 'اختبار water-break بيثبت إيه؟', qe: 'What does the water-break test prove?', a: 'إن السطح نضيف: فيلم ماء متصل لمدة 30 ثانية.', ae: 'That the surface is clean: a continuous water film for 30 seconds.' },
+  { t: 'pre', q: 'لو فيلم الماء اتقطع، معناها إيه؟', qe: 'What does a broken water film mean?', a: 'شحوم أو أكسيد، والقطعة مش جاهزة للحمام.', ae: 'Grease or oxide. The part is not ready for the bath.' },
+  { t: 'pre', q: 'إزالة الشحوم بتشتغل بأنهي 3 ميكانيزمات؟', qe: 'Which three mechanisms drive degreasing?', a: 'تصبن، استحالب، تشتيت.', ae: 'Saponification, emulsification, dispersion.' },
+  { t: 'pre', q: 'التصبن بيشتغل على أنهي زيوت؟', qe: 'Which oils does saponification work on?', a: 'الزيوت والشحوم الحيوانية والنباتية. مش شغال على المعدنية.', ae: 'Animal and vegetable oils. It does nothing on mineral oil.' },
+  { t: 'pre', q: 'الألومنيوم محتاج إيه قبل الطلاء؟', qe: 'What does aluminium need before plating?', a: 'زنكاتة مزدوجة: زنكاتة، شيل الزنك بحمض نيتريك خفيف، زنكاتة تانية.', ae: 'A double zincate: zincate, strip in dilute nitric, zincate again.' },
+  { t: 'pre', q: 'النحاس محتاج إيه قبل الطلاء؟', qe: 'What does copper need before plating?', a: 'إزالة شحوم وشطف وغمس حمضي خفيف 5–10% كبريتيك.', ae: 'Degrease, rinse, then a light dip in 5–10% sulphuric acid.' },
+  { t: 'pre', q: 'الزنك الميت شكله إيه؟', qe: 'What does a dead zincate layer look like?', a: 'رمادي مطفي غير موحد، والطلاء بيقرش بعد شهور.', ae: 'Flat, uneven grey, and the deposit peels months later.' },
+  { t: 'pre', q: 'توصيلية ماء الشطف النهائي؟', qe: 'Final rinse conductivity?', a: 'أقل من 10–20 ميكروسيمنز/سم — رقم بداية، والحاكم مواصفة العميل.', ae: 'Below 10–20 µS/cm — a starting figure; the customer spec governs.' },
+  { t: 'pre', q: 'لو الالتصاق فاشل، تصلح الحمام؟', qe: 'Adhesion failed. Do you fix the bath?', a: 'لأ. الحمام بيعمل عيبين بس: خشونة وتغطية. الالتصاق بييجي من قبله.', ae: 'No. The bath only causes roughness and coverage. Adhesion comes from before it.' },
+
+  { t: 'ag', q: 'الفضة بتتحط على أجزاء التلامس ليه؟', qe: 'Why is silver plated on contacts?', a: 'مقاومة تلامس منخفضة وثابتة، وعمر طويل مع الفك والتركيب.', ae: 'Low, stable contact resistance and long life through mating cycles.' },
+  { t: 'ag', q: 'تركيز الفضة في الحمام السيانيدي؟', qe: 'Silver in a cyanide bath?', a: '20–40 جم/لتر.', ae: '20–40 g/L.' },
+  { t: 'ag', q: 'السيانيد الحر في حمام الفضة؟', qe: 'Free cyanide in a silver bath?', a: '15–30 جم/لتر.', ae: '15–30 g/L.' },
+  { t: 'ag', q: 'الكربونات في حمام الفضة؟', qe: 'Carbonate in a silver bath?', a: '30–90 جم/لتر.', ae: '30–90 g/L.' },
+  { t: 'ag', q: 'pH الحمام السيانيدي؟', qe: 'pH of the cyanide bath?', a: '11–13.', ae: '11–13.' },
+  { t: 'ag', q: 'نقاوة أنود الفضة؟', qe: 'Silver anode purity?', a: '99.95% على الأقل، والأنود في كيس بويل بروبيلين.', ae: '99.95% minimum, in a polypropylene bag.' },
+  { t: 'ag', q: 'نسبة الأنود للكاثود؟', qe: 'Anode to cathode ratio?', a: '1:1 إلى 2:1.', ae: '1:1 to 2:1.' },
+  { t: 'ag', q: 'لو مساحة الأنود قليلة، بيحصل إيه؟', qe: 'What happens when anode area is short?', a: 'الأنود بيتغطى بطبقة سوداء ويتوقف، والجهد يطلع، والطلاء يبقى مطفي وخشن.', ae: 'The anode passivates under a black film, voltage climbs, the deposit goes dull and rough.' },
+  { t: 'ag', q: 'الكربونات بتتعالج إزاي؟', qe: 'How is carbonate treated?', a: 'تبريد أو تخفيف محسوب. مش بالكربون النشط.', ae: 'By cooling or a calculated dilution. Not with activated carbon.' },
+  { t: 'ag', q: 'زمن 5 ميكرون فضة على 2 A/dm² وكفاءة 95%؟', qe: 'Time for 5 µm silver at 2 A/dm², 95% efficiency?', a: 'حوالي 4.1 دقيقة.', ae: 'About 4.1 minutes.' },
+  { t: 'ag', q: 'ولو الكفاءة الحقيقية 85% بدل 95%؟', qe: 'And if real efficiency is 85%?', a: '4.6 دقيقة، والطبقة تطلع 4.5 ميكرون لو حسبت على 95%.', ae: '4.6 minutes, and plating on 95% gives 4.5 µm.' },
+  { t: 'ag', q: 'اسمرار الفضة سببه؟', qe: 'What causes silver tarnish?', a: 'كبريتيد الهيدروجين في الهوا، وورق وكرتون ومطاط فيه كبريت.', ae: 'Hydrogen sulphide in the air, and sulphur-bearing paper, board or rubber.' },
+  { t: 'ag', q: 'سماكة الفضة للفك والتركيب المتكرر؟', qe: 'Silver thickness for repeated mating?', a: '5–10 ميكرون. الرقم الحاكم هو الرسم.', ae: '5–10 µm. The drawing governs.' },
+
+  { t: 'sn', q: 'القصدير بيعمل إيه على البسبار؟', qe: 'What does tin do on a busbar?', a: 'سطح يلحم بسهولة، منع أكسدة النحاس، وسطح يتحمل التركيب.', ae: 'A solderable surface, copper oxidation protection, and a wear surface.' },
+  { t: 'sn', q: 'تركيز القصدير في حمام MSA؟', qe: 'Tin in an MSA bath?', a: '60–100 جم/لتر.', ae: '60–100 g/L.' },
+  { t: 'sn', q: 'الحمض الحر في حمام MSA؟', qe: 'Free acid in MSA?', a: '100–180 جم/لتر.', ae: '100–180 g/L.' },
+  { t: 'sn', q: 'حرارة حمام القصدير؟', qe: 'Tin bath temperature?', a: '20–30 °م. الحرارة العالية بتسرّع الأكسدة.', ae: '20–30 °C. Heat speeds up oxidation.' },
+  { t: 'sn', q: 'الشعريات بتطلع ليه؟', qe: 'Why do whiskers grow?', a: 'إجهاد داخلي ضاغط، أكسيد، انتشار، وحرارة متغيرة.', ae: 'Compressive stress, oxide, diffusion, and thermal cycling.' },
+  { t: 'sn', q: 'إيه اللي يقلل الشعريات؟', qe: 'What reduces whiskers?', a: 'مطفي بحبيبة كبيرة، نيكل حاجز 0.5–1 ميكرون، ومعالجة حرارية 150°م ساعة.', ae: 'Matte with a coarse grain, a 0.5–1 µm nickel barrier, and 150 °C for an hour.' },
+  { t: 'sn', q: 'سماكة القصدير المعتادة على البسبار؟', qe: 'Usual tin thickness on a busbar?', a: '3–10 ميكرون — رقم بداية.', ae: '3–10 µm — a starting figure.' },
+  { t: 'sn', q: 'زمن 5 ميكرون قصدير على 3 A/dm² و95%؟', qe: 'Time for 5 µm tin at 3 A/dm², 95%?', a: 'حوالي 3.5 دقيقة.', ae: 'About 3.5 minutes.' },
+  { t: 'sn', q: 'القصدير بيمشي أسرع من الفضة لنفس السماكة ليه؟', qe: 'Why does tin plate faster than silver?', a: 'تيار أعلى وكفاءة أعلى وn=2.', ae: 'Higher current, higher efficiency, and n = 2.' },
+  { t: 'sn', q: 'الترسيب الإسفنجي سببه؟', qe: 'What causes a spongy deposit?', a: 'تيار عالي أو تركيز قليل.', ae: 'High current or low concentration.' },
+
+  { t: 'pt', q: 'القشر البرتقالي سببه؟', qe: 'What causes orange peel?', a: 'حبيبة خشنة، سماكة زيادة، مسافة رش قريبة.', ae: 'Coarse grain, excess film, spray distance too close.' },
+  { t: 'pt', q: 'التصليد الناقص بيتقاس بإيه؟', qe: 'How do you judge cure?', a: 'حرارة سطح القطعة، مش مؤشر الفرن.', ae: 'Part surface temperature, not the oven gauge.' },
+  { t: 'pt', q: 'سماكة البودرة؟', qe: 'Powder film thickness?', a: '60–100 ميكرون.', ae: '60–100 µm.' },
+  { t: 'pt', q: 'الكراتر في الدهان سببه؟', qe: 'What causes craters?', a: 'زيت أو سيليكون في هوا الرش. افحص فلتر الهوا والضاغط.', ae: 'Oil or silicone in the spray air. Check the air filter and compressor.' },
+  { t: 'pt', q: 'تغير اللون بين القطع؟', qe: 'Colour difference between parts?', a: 'دفعة بودرة مختلفة أو حرارة مختلفة. راجع رقم الدفعة وسجل الفرن.', ae: 'A different powder batch or a different temperature. Check batch number and oven log.' },
+  { t: 'pt', q: 'عزل البسبار بيتحدد من فين؟', qe: 'Where do busbar insulation values come from?', a: 'IEC 61439-1 و61439-6، حسب Ui وUimp.', ae: 'IEC 61439-1 and 61439-6, by Ui and Uimp.' },
+
+  { t: 'ts', q: 'سماكة دهان على صلب بأي طريقة؟', qe: 'Paint on steel: which thickness method?', a: 'ISO 2178 — مغناطيسي.', ae: 'ISO 2178 — magnetic.' },
+  { t: 'ts', q: 'دهان على ألومنيوم أو نحاس؟', qe: 'Paint on aluminium or copper?', a: 'ISO 2360 — تيار دوامي.', ae: 'ISO 2360 — eddy current.' },
+  { t: 'ts', q: 'سماكة فضة أو قصدير على نحاس؟', qe: 'Silver or tin on copper?', a: 'XRF (ISO 3497) أو كولومتري (ISO 2177).', ae: 'XRF (ISO 3497) or coulometric (ISO 2177).' },
+  { t: 'ts', q: 'الحكم النهائي في الخلاف؟', qe: 'The referee in a dispute?', a: 'مقطع ISO 1463، ولو إنه بيدمر العينة.', ae: 'A cross-section, ISO 1463, even though it destroys the sample.' },
+  { t: 'ts', q: 'التصاق الدهان بالقطع المتقاطع؟', qe: 'Paint adhesion by cross-cut?', a: 'ISO 2409 — تصنيف مقارن مش كمي.', ae: 'ISO 2409 — a comparative rating, not a number.' },
+  { t: 'ts', q: 'الرشح الملحي؟', qe: 'Salt spray?', a: 'ISO 9227، والتقييم ISO 10289. المدة من العميل.', ae: 'ISO 9227, rated to ISO 10289. The duration comes from the customer.' },
+  { t: 'ts', q: 'المواصفة بتدي إيه والعميل بيدي إيه؟', qe: 'What does the standard give, and what the customer?', a: 'المواصفة الطريقة، والعميل الحد.', ae: 'The standard gives the method; the customer gives the limit.' },
+  { t: 'ts', q: 'اسمرار الفضة معمليًا؟', qe: 'Silver tarnish in the lab?', a: 'ISO 4538 — اختبار الثيوأسيتاميد.', ae: 'ISO 4538 — the thioacetamide test.' },
+
+  { t: 'bc', q: 'المتغير اللي مش متقاس؟', qe: 'A variable nobody measures?', a: 'مش متحكم فيه.', ae: 'It is not controlled.' },
+  { t: 'bc', q: 'المعايرة ولا الجهاز؟', qe: 'Titration or instrument?', a: 'المعايرة للقرار، والجهاز مؤشر كل وردية.', ae: 'Titration for the decision, the instrument as a shift indicator.' },
+  { t: 'bc', q: 'أهم معايرة في حمام الفضة؟', qe: 'The most important titration in a silver bath?', a: 'السيانيد الحر.', ae: 'Free cyanide.' },
+  { t: 'bc', q: 'لوحة Hull بتتعمل إمتى؟', qe: 'When do you run a Hull panel?', a: 'قبل أي إضافة وبعدها. لو أضفت من غير لوحة، انت بتخمن.', ae: 'Before any addition and after it. Adding without a panel is guessing.' },
+  { t: 'bc', q: 'تيار خلية Hull للفضة؟', qe: 'Hull cell current for silver?', a: '1 أمبير لـ5 دقايق في خلية 267 مللي.', ae: '1 A for 5 minutes in a 267 mL cell.' },
+  { t: 'bc', q: 'عينة التحليل بتتاخد منين؟', qe: 'Where do you take the analysis sample?', a: 'من نص الحمام وعلى عمق، مش من السطح.', ae: 'From mid-tank at depth, never from the surface.' },
+  { t: 'bc', q: 'العينة المرجعية بتثبت إيه؟', qe: 'What does a control sample prove?', a: 'إن التحليل نفسه صح، مش إن الحمام صح.', ae: 'That the analysis is right, not that the bath is right.' },
+
+  { t: 'ef', q: 'الكروم السداسي بيتعالج إزاي؟', qe: 'How is hexavalent chromium treated?', a: 'اختزال لثلاثي في مسار منفصل عند pH 2–3، والتأكد إن السداسي قرب من الصفر.', ae: 'Reduced to trivalent in a separate stream at pH 2–3, verified near zero before neutralising.' },
+  { t: 'ef', q: 'السيانيد بيتأكسد إزاي؟', qe: 'How is cyanide destroyed?', a: 'هيبوكلوريت في وسط قلوي على مرحلتين: سيانات ثم تكسير.', ae: 'Hypochlorite at alkaline pH in two stages: to cyanate, then broken down.' },
+  { t: 'ef', q: 'ليه ممنوع خلط سيانيد على حامض؟', qe: 'Why never mix cyanide with acid?', a: 'بيطلع غاز سيانيد هيدروجين.', ae: 'It releases hydrogen cyanide gas.' },
+  { t: 'ef', q: 'الحمأة؟', qe: 'The sludge?', a: 'مخلفات خطرة لمتعهد مرخص، مع سجل نقل.', ae: 'Hazardous waste to a licensed contractor, with a transfer record.' },
+  { t: 'ef', q: 'أرخص حاجة تقلل الرصف؟', qe: 'Cheapest way to cut effluent?', a: 'تقليل السحب وشطف متتالي — أرخص من أي محطة معالجة.', ae: 'Cut drag-out and cascade the rinses — cheaper than any treatment plant.' },
+
+  { t: 'iso', q: 'تصحيح مقابل إجراء تصحيحي؟', qe: 'Correction versus corrective action?', a: 'التصحيح يعالج الحالة، والإجراء التصحيحي يعالج السبب.', ae: 'A correction fixes the case; corrective action fixes the cause.' },
+  { t: 'iso', q: 'عملية خاصة؟', qe: 'A special process?', a: 'عملية ما بتتقاسش بالكامل بعد التنفيذ.', ae: 'A process that cannot be fully verified after the fact.' },
+  { t: 'iso', q: 'تحقق مقابل مصادقة؟', qe: 'Verification versus validation?', a: 'تحقق: حقق المدخلات. مصادقة: صالح للاستخدام المقصود.', ae: 'Verification meets the inputs; validation is fit for intended use.' },
+  { t: 'iso', q: 'الهدر؟', qe: 'Waste?', a: 'نشاط لا يضيف قيمة.', ae: 'Any activity that adds no value.' },
+  { t: 'iso', q: 'OEE بتتكوّن من إيه؟', qe: 'What makes up OEE?', a: 'الإتاحة × الأداء × الجودة.', ae: 'Availability × performance × quality.' },
+  { t: 'iso', q: 'Cpk أقل من 1.33؟', qe: 'Cpk below 1.33?', a: 'العملية مش قادرة.', ae: 'The process is not capable.' },
+  { t: 'iso', q: 'التتبع؟', qe: 'Traceability?', a: 'ربط المنتج بتاريخه ومواده.', ae: 'Linking the product to its history and materials.' },
+  { t: 'iso', q: 'متابعة مقابل قياس؟', qe: 'Monitoring versus measurement?', a: 'المتابعة ملاحظة الحالة على فترات.', ae: 'Monitoring observes state over time.' }
+];
+
+/* ---------- الجدول والحالة ---------- */
+function fcGet() { const v = store.get(FC_KEY, {}); return (v && typeof v === 'object') ? v : {}; }
+function fcPut(v) { return store.set(FC_KEY, v); }
+function fcAddDays(iso, days) {
+  const p = String(iso).split('-');
+  const d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  d.setDate(d.getDate() + days);
+  const q = function (x) { return String(x).padStart(2, '0'); };
+  return d.getFullYear() + '-' + q(d.getMonth() + 1) + '-' + q(d.getDate());
+}
+function fcDue(st) {
+  const today = todayISO();
+  return CARDS.map(function (_, i) { return i; }).filter(function (i) {
+    const r = st[i];
+    return !r || !r.d || r.d <= today;
+  });
+}
+
+let fcSess = null;
+
+function fcStart(all) {
+  const st = fcGet();
+  const list = all ? CARDS.map(function (_, i) { return i; }) : fcDue(st);
+  if (!list.length) { fcSess = null; renderCards(); return; }
+  fcSess = { order: list, i: 0, flip: false, graded: 0, known: 0 };
+  renderCards();
+}
+
+function fcGrade(known) {
+  if (!fcSess) return;
+  const st = fcGet();
+  const idx = fcSess.order[fcSess.i];
+  const prev = st[idx] || { b: 0 };
+  const b = known ? Math.min((prev.b || 0) + 1, FC_STEPS.length) : 0;
+  const step = b > 0 ? FC_STEPS[Math.min(b - 1, FC_STEPS.length - 1)] : 0;
+  st[idx] = { b: b, d: fcAddDays(todayISO(), step) };
+  fcPut(st);
+  fcSess.graded++;
+  if (known) fcSess.known++;
+  fcSess.i++;
+  fcSess.flip = false;
+  if (fcSess.i >= fcSess.order.length) { fcSess.done = true; }
+  markSaved();
+  renderCards();
+}
+
+function renderCards() {
+  const en = isEn();
+  const st = fcGet();
+  const due = fcDue(st);
+  const knownCount = Object.keys(st).filter(function (k) { return st[k] && st[k].b >= 1; }).length;
+  setT('fc-due', en ? due.length + ' due today' : due.length + ' مستحقة النهاردة');
+  setT('fc-total', en ? knownCount + ' of ' + CARDS.length + ' known' : knownCount + ' من ' + CARDS.length + ' معروفة');
+  const bar = $('fc-bar');
+  if (bar) bar.style.width = (knownCount / CARDS.length * 100).toFixed(1) + '%';
+
+  const box = $('fc-box'), acts = $('fc-actions');
+  if (!box || !acts) return;
+
+  if (!fcSess) {
+    box.innerHTML = '<p class="empty">' + (due.length
+      ? (en ? 'Tap start, then flip each card.' : 'اضغط ابدأ، واقلب كل بطاقة.')
+      : (en ? 'Nothing due today. Come back tomorrow, or run the whole deck.' : 'مفيش مستحق النهاردة. ارجع بكرة، أو راجع كل البطاقات.')) + '</p>';
+    acts.innerHTML = due.length
+      ? '<button class="primary" data-fc-start="due">' + (en ? 'Start ' + due.length : 'ابدأ ' + due.length) + '</button>' +
+        '<button data-fc-start="all">' + (en ? 'Whole deck' : 'كل البطاقات') + '</button>'
+      : '<button class="primary" data-fc-start="all">' + (en ? 'Whole deck' : 'كل البطاقات') + '</button>';
+    return;
+  }
+
+  if (fcSess.done) {
+    box.innerHTML = '<div class="score"><div class="big">' + fcSess.known + ' / ' + fcSess.order.length + '</div>' +
+      '<div class="sm">' + (en ? 'Cards you knew this session' : 'بطاقات عرفتها في الجلسة') + '</div></div>';
+    acts.innerHTML = '<button class="primary" data-fc-start="due">' + (en ? 'Due again' : 'المستحق') + '</button>' +
+      '<button data-fc-start="all">' + (en ? 'Whole deck' : 'كل البطاقات') + '</button>';
+    return;
+  }
+
+  const c = CARDS[fcSess.order[fcSess.i]];
+  const meta = (fcSess.i + 1) + ' / ' + fcSess.order.length;
+  let html = '<div class="qmeta"><span>' + meta + '</span><span>' + (en ? TAG_EN[c.t] : TAG_AR[c.t]) + '</span></div>' +
+    '<button class="fc" id="fc-card"><span class="fcq">' + esc(en ? c.qe : c.q) + '</span>' +
+    (en ? '' : '<span class="fce">' + esc(c.qe) + '</span>') +
+    (fcSess.flip ? '<span class="fca">' + esc(en ? c.ae : c.a) + (en ? '' : '<span class="fce">' + esc(c.ae) + '</span>') + '</span>' : '') +
+    '<span class="fctap">' + (fcSess.flip ? (en ? 'Answer shown' : 'الإجابة ظاهرة') : (en ? 'Tap to flip' : 'اضغط للقلب')) + '</span></button>';
+  box.innerHTML = html;
+  acts.innerHTML = fcSess.flip
+    ? '<button class="primary" data-fc-grade="1">' + (en ? 'Knew it' : 'أعرفها') + '</button>' +
+      '<button data-fc-grade="0">' + (en ? 'Not sure' : 'مش متأكد') + '</button>'
+    : '<button data-fc-flip="1">' + (en ? 'Flip' : 'اقلب') + '</button>';
+}
+
+const TAG_AR = { pre: 'تحضير', ag: 'فضة', sn: 'قصدير', pt: 'دهان', ts: 'اختبار', bc: 'ضبط الحمام', ef: 'رصف', iso: 'ISO و Lean' };
+const TAG_EN = { pre: 'Pretreatment', ag: 'Silver', sn: 'Tin', pt: 'Paint', ts: 'Testing', bc: 'Bath control', ef: 'Effluent', iso: 'ISO and Lean' };
+
+document.addEventListener('click', function (ev) {
+  const s = ev.target.closest('[data-fc-start]');
+  if (s) { fcStart(s.dataset.fcStart === 'all'); return; }
+  if (ev.target.closest('[data-fc-flip]')) { if (fcSess) { fcSess.flip = true; renderCards(); } return; }
+  if (ev.target.closest('#fc-card')) { if (fcSess && !fcSess.flip) { fcSess.flip = true; renderCards(); } return; }
+  const g = ev.target.closest('[data-fc-grade]');
+  if (g) { fcGrade(g.dataset.fcGrade === '1'); }
+});
+
+/* ================= حالة الحفظ ================= */
+let savedTimer = null;
+function markSaved() {
+  const el = $('save-state');
+  if (!el) return;
+  if (!store.ok) {
+    el.textContent = isEn() ? 'Saving is blocked in this browser' : 'الحفظ مش شغال على المتصفح ده';
+    el.classList.add('bad');
+    return;
+  }
+  el.textContent = isEn() ? 'Saved' : 'محفوظ';
+  el.classList.add('ok');
+  clearTimeout(savedTimer);
+  savedTimer = setTimeout(function () {
+    el.textContent = isEn() ? 'On this device only' : 'على الجهاز فقط';
+    el.classList.remove('ok');
+  }, 1800);
+}
+
+/* ================= سجل الوردية ================= */
+const SHIFT_KEY = 'qapp.shifts.v1';
+function getShifts() { return store.get(SHIFT_KEY, []); }
+function saveShifts(l) { return store.set(SHIFT_KEY, l); }
+
+function renderShifts() {
+  const en = isEn();
+  const list = getShifts().slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || '') || (b.t || 0) - (a.t || 0); });
+  setT('l-count', en ? list.length + (list.length === 1 ? ' shift' : ' shifts') : list.length + ' وردية');
+  const box = $('log-list');
+  if (!list.length) { box.innerHTML = '<p class="empty">' + (en ? 'No shifts yet. Add the first one.' : 'مفيش ورديات. أضف أول واحدة.') + '</p>'; return; }
+  box.innerHTML = list.map(function (s) {
+    let dl = '';
+    [[ 'ph', 'pH' ], [ 'conc', en ? 'Metal g/L' : 'تركيز المعدن جم/لتر' ], [ 'add', en ? 'Addition' : 'الإضافة' ], [ 'free', en ? 'Cyanide or acid g/L' : 'سيانيد أو حمض جم/لتر' ]].forEach(function (p) {
+      if (s[p[0]] !== undefined && s[p[0]] !== '') dl += '<dt>' + p[1] + '</dt><dd>' + esc(s[p[0]]) + '</dd>';
+    });
+    return '<div class="logitem"><div class="lh"><span class="lb">' + esc(s.bath || '—') + '</span><span class="ld">' + esc(s.date || '') + '</span></div>' +
+      '<dl>' + dl + '</dl>' +
+      (s.notes ? '<div class="ln">' + esc(s.notes) + '</div>' : '') +
+      '<div class="row"><button class="small" data-del-shift="' + s.id + '">' + (en ? 'Delete' : 'حذف') + '</button></div></div>';
+  }).join('');
+  if (typeof renderChart === 'function') renderChart();
+  box.querySelectorAll('[data-del-shift]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!confirm(isEn() ? 'Delete this shift?' : 'تحذف الوردية؟')) return;
+      saveShifts(getShifts().filter(function (x) { return x.id !== b.dataset.delShift; }));
+      renderShifts(); markSaved();
+    });
+  });
+}
+
+function saveShift() {
+  const en = isEn();
+  const rec = {
+    id: uid(), t: Date.now(),
+    date: $('l-date').value || todayISO(),
+    bath: $('l-bath').value,
+    ph: $('l-ph').value.trim(), conc: $('l-conc').value.trim(),
+    add: $('l-add').value.trim(), free: $('l-free').value.trim(),
+    notes: $('l-notes').value.trim()
+  };
+  if (!rec.ph && !rec.conc && !rec.add && !rec.free && !rec.notes) {
+    flash('l-msg', en ? 'Enter at least one reading.' : 'سجّل رقم واحد على الأقل.', true);
+    return;
+  }
+  const list = getShifts();
+  list.push(rec);
+  const ok = saveShifts(list);
+  renderShifts();
+  if (ok) markSaved();
+  flash('l-msg', ok ? (en ? 'Saved.' : 'اتحفظت.') : (en ? 'Could not save.' : 'متحفظش.'), !ok);
+  clearShiftForm();
+}
+
+function clearShiftForm() {
+  $('l-ph').value = ''; $('l-conc').value = ''; $('l-add').value = ''; $('l-free').value = ''; $('l-notes').value = '';
+  $('l-date').value = todayISO();
+}
+
+function flash(id, msg, bad) {
+  const el = $(id);
+  if (!el) return;
+  el.hidden = false;
+  el.textContent = msg;
+  clearTimeout(el._t);
+  el._t = setTimeout(function () { el.hidden = true; }, 3000);
+}
+
+/* ================= سجل العيوب ================= */
+const DEF_KEY = 'qapp.defects.v1';
+let editingDefect = null;
+function getDefects() { return store.get(DEF_KEY, []); }
+function saveDefects(l) { return store.set(DEF_KEY, l); }
+
+function renderDefects() {
+  const en = isEn();
+  const list = getDefects().slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || '') || (b.t || 0) - (a.t || 0); });
+  const box = $('df-list');
+  if (!list.length) { box.innerHTML = '<p class="empty">' + (en ? 'No defects yet. Add the first one.' : 'مفيش عيوب. أضف أول واحد.') + '</p>'; renderPareto(); return; }
+  box.innerHTML = list.map(function (d) {
+    return '<div class="logitem"><div class="lh"><span class="lb">' + esc(d.type || '—') + '</span><span class="ld">' + esc(d.date || '') + '</span></div>' +
+      '<dl>' +
+      (d.prod ? '<dt>' + (en ? 'Product' : 'المنتج') + '</dt><dd>' + esc(d.prod) + '</dd>' : '') +
+      (d.cause ? '<dt>' + (en ? 'Cause' : 'السبب') + '</dt><dd>' + esc(d.cause) + '</dd>' : '') +
+      (d.act ? '<dt>' + (en ? 'Action' : 'الإجراء') + '</dt><dd>' + esc(d.act) + '</dd>' : '') +
+      '<dt>' + (en ? 'Status' : 'الحالة') + '</dt><dd>' + esc(statusText(d.status)) + '</dd>' +
+      '</dl><div class="row"><button class="small" data-edit-def="' + d.id + '">' + (en ? 'Edit' : 'تعديل') + '</button>' +
+      '<button class="small" data-del-def="' + d.id + '">' + (en ? 'Delete' : 'حذف') + '</button></div></div>';
+  }).join('');
+  box.querySelectorAll('[data-del-def]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!confirm(isEn() ? 'Delete this defect?' : 'تحذف العيب؟')) return;
+      saveDefects(getDefects().filter(function (x) { return x.id !== b.dataset.delDef; }));
+      if (editingDefect === b.dataset.delDef) cancelDefectEdit();
+      renderDefects(); markSaved();
+    });
+  });
+  box.querySelectorAll('[data-edit-def]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      const d = getDefects().find(function (x) { return x.id === b.dataset.editDef; });
+      if (!d) return;
+      editingDefect = d.id;
+      $('df-date').value = d.date || ''; $('df-prod').value = d.prod || ''; $('df-type').value = d.type || '';
+      $('df-cause').value = d.cause || ''; $('df-act').value = d.act || ''; $('df-status').value = d.status || 'مفتوح';
+      $('df-save').textContent = isEn() ? 'Save changes' : 'حفظ التعديل';
+      $('df-cancel').hidden = false;
+      $('df-type').focus();
+      window.scrollTo(0, $('df-type').getBoundingClientRect().top + window.scrollY - 120);
+    });
+  });
+  renderPareto();
+}
+
+function statusText(s) {
+  const en = isEn();
+  if (s === 'مفتوح') return en ? 'Open' : 'مفتوح';
+  if (s === 'قيد التنفيذ') return en ? 'In progress' : 'قيد التنفيذ';
+  if (s === 'مقفول') return en ? 'Closed' : 'مقفول';
+  return s || '—';
+}
+
+function cancelDefectEdit() {
+  editingDefect = null;
+  $('df-date').value = todayISO(); $('df-prod').value = ''; $('df-type').value = '';
+  $('df-cause').value = ''; $('df-act').value = ''; $('df-status').value = 'مفتوح';
+  $('df-save').textContent = isEn() ? 'Add' : 'أضف';
+  $('df-cancel').hidden = true;
+}
+
+function saveDefect() {
+  const en = isEn();
+  const type = $('df-type').value.trim();
+  if (!type) { flash('df-msg', en ? 'Enter the defect type.' : 'اكتب نوع العيب.', true); return; }
+  const rec = {
+    date: $('df-date').value || todayISO(), prod: $('df-prod').value.trim(), type: type,
+    cause: $('df-cause').value.trim(), act: $('df-act').value.trim(), status: $('df-status').value
+  };
+  const list = getDefects();
+  if (editingDefect) {
+    const i = list.findIndex(function (x) { return x.id === editingDefect; });
+    if (i >= 0) list[i] = Object.assign({}, list[i], rec);
+  } else { rec.id = uid(); rec.t = Date.now(); list.push(rec); }
+  const ok = saveDefects(list);
+  const wasEdit = !!editingDefect;
+  cancelDefectEdit();
+  renderDefects();
+  if (ok) markSaved();
+  flash('df-msg', ok ? (wasEdit ? (en ? 'Updated.' : 'اتعدل.') : (en ? 'Saved.' : 'اتحفظ.')) : (en ? 'Could not save.' : 'متحفظش.'), !ok);
+}
+
+/* ================= سجل NCR ================= */
+const NCR_KEY = 'qapp.ncrs.v1';
+let editingNcr = null;
+function getNcrs() { return store.get(NCR_KEY, []); }
+function saveNcrs(l) { return store.set(NCR_KEY, l); }
+
+function renderNcrs() {
+  const en = isEn();
+  const list = getNcrs().slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || '') || (b.t || 0) - (a.t || 0); });
+  const box = $('nc-list');
+  if (!list.length) { box.innerHTML = '<p class="empty">' + (en ? 'No NCRs yet. Add the first one.' : 'مفيش NCR. أضف أول واحد.') + '</p>'; return; }
+  box.innerHTML = list.map(function (d) {
+    return '<div class="logitem"><div class="lh"><span class="lb">' + esc(d.desc || '—') + '</span><span class="ld">' + esc(d.date || '') + '</span></div>' +
+      '<dl>' +
+      (d.prod ? '<dt>' + (en ? 'Product' : 'المنتج') + '</dt><dd>' + esc(d.prod) + '</dd>' : '') +
+      (d.req ? '<dt>' + (en ? 'Requirement' : 'المتطلب') + '</dt><dd>' + esc(d.req) + '</dd>' : '') +
+      (d.evid ? '<dt>' + (en ? 'Evidence' : 'الدليل') + '</dt><dd>' + esc(d.evid) + '</dd>' : '') +
+      (d.cause ? '<dt>' + (en ? 'Cause' : 'السبب') + '</dt><dd>' + esc(d.cause) + '</dd>' : '') +
+      (d.act ? '<dt>' + (en ? 'Action' : 'الإجراء') + '</dt><dd>' + esc(d.act) + '</dd>' : '') +
+      '<dt>' + (en ? 'Status' : 'الحالة') + '</dt><dd>' + esc(statusText(d.status)) + '</dd>' +
+      '</dl><div class="row"><button class="small" data-edit-nc="' + d.id + '">' + (en ? 'Edit' : 'تعديل') + '</button>' +
+      '<button class="small" data-del-nc="' + d.id + '">' + (en ? 'Delete' : 'حذف') + '</button></div></div>';
+  }).join('');
+  box.querySelectorAll('[data-del-nc]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!confirm(isEn() ? 'Delete this NCR?' : 'تحذف الـNCR؟')) return;
+      saveNcrs(getNcrs().filter(function (x) { return x.id !== b.dataset.delNc; }));
+      if (editingNcr === b.dataset.delNc) cancelNcrEdit();
+      renderNcrs(); markSaved();
+    });
+  });
+  box.querySelectorAll('[data-edit-nc]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      const d = getNcrs().find(function (x) { return x.id === b.dataset.editNc; });
+      if (!d) return;
+      editingNcr = d.id;
+      $('nc-date').value = d.date || ''; $('nc-prod').value = d.prod || ''; $('nc-desc').value = d.desc || '';
+      $('nc-req').value = d.req || ''; $('nc-evid').value = d.evid || ''; $('nc-cause').value = d.cause || '';
+      $('nc-act').value = d.act || ''; $('nc-status').value = d.status || 'مفتوح';
+      $('nc-save').textContent = isEn() ? 'Save changes' : 'حفظ التعديل';
+      $('nc-cancel').hidden = false;
+      $('nc-desc').focus();
+      window.scrollTo(0, $('nc-desc').getBoundingClientRect().top + window.scrollY - 120);
+    });
+  });
+}
+
+function cancelNcrEdit() {
+  editingNcr = null;
+  $('nc-date').value = todayISO(); $('nc-prod').value = ''; $('nc-desc').value = ''; $('nc-req').value = '';
+  $('nc-evid').value = ''; $('nc-cause').value = ''; $('nc-act').value = ''; $('nc-status').value = 'مفتوح';
+  $('nc-save').textContent = isEn() ? 'Add' : 'أضف';
+  $('nc-cancel').hidden = true;
+}
+
+function saveNcr() {
+  const en = isEn();
+  const desc = $('nc-desc').value.trim();
+  if (!desc) { flash('nc-msg', en ? 'Enter the nonconformity.' : 'اكتب عدم المطابقة.', true); return; }
+  const rec = {
+    date: $('nc-date').value || todayISO(), prod: $('nc-prod').value.trim(), desc: desc,
+    req: $('nc-req').value.trim(), evid: $('nc-evid').value.trim(),
+    cause: $('nc-cause').value.trim(), act: $('nc-act').value.trim(), status: $('nc-status').value
+  };
+  const list = getNcrs();
+  if (editingNcr) {
+    const i = list.findIndex(function (x) { return x.id === editingNcr; });
+    if (i >= 0) list[i] = Object.assign({}, list[i], rec);
+  } else { rec.id = uid(); rec.t = Date.now(); list.push(rec); }
+  const ok = saveNcrs(list);
+  const wasEdit = !!editingNcr;
+  cancelNcrEdit();
+  renderNcrs();
+  if (ok) markSaved();
+  flash('nc-msg', ok ? (wasEdit ? (en ? 'Updated.' : 'اتعدل.') : (en ? 'Saved.' : 'اتحفظ.')) : (en ? 'Could not save.' : 'متحفظش.'), !ok);
+}
+
+/* ================= باريتو ================= */
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+}
+
+function renderPareto() {
+  const box = $('pareto-box');
+  if (!box) return;
+  const en = isEn();
+  const list = getDefects();
+  if (!list.length) {
+    box.innerHTML = '<p class="empty">' + (en ? 'No defects yet. Add the first one.' : 'مفيش عيوب. أضف أول واحد.') + '</p>';
+    return;
+  }
+  const counts = {};
+  list.forEach(function (d) {
+    const k = (d.type || (en ? 'Other' : 'أخرى')).trim() || (en ? 'Other' : 'أخرى');
+    counts[k] = (counts[k] || 0) + 1;
+  });
+  let rows = Object.keys(counts).map(function (k) { return { k: k, v: counts[k] }; }).sort(function (a, b) { return b.v - a.v; });
+  if (rows.length > 7) {
+    const rest = rows.slice(6).reduce(function (a, b) { return a + b.v; }, 0);
+    rows = rows.slice(0, 6).concat([{ k: en ? 'Other' : 'أخرى', v: rest }]);
+  }
+  const total = rows.reduce(function (a, b) { return a + b.v; }, 0);
+  let cum = 0;
+  const cumArr = rows.map(function (r) { cum += r.v; return cum / total * 100; });
+
+  const W = 360, H = 246, L = 30, R = 30, T = 14, B = 68;
+  const pw = W - L - R, ph = H - T - B;
+  const maxV = Math.max.apply(null, rows.map(function (r) { return r.v; }));
+  const bw = pw / rows.length;
+  const barW = Math.min(bw * 0.6, 34);
+
+  function twoLines(s) {
+    const txt = String(s).replace(/\s*\/\s*/g, ' / ').trim();
+    const words = txt.split(' ');
+    let l1 = '', l2 = '';
+    words.forEach(function (w) {
+      if (!l2 && (l1 ? (l1 + ' ' + w).length : w.length) <= 11) l1 = l1 ? l1 + ' ' + w : w;
+      else l2 = l2 ? l2 + ' ' + w : w;
+    });
+    if (l1.length > 11) l1 = l1.slice(0, 10) + '…';
+    if (l2.length > 11) l2 = l2.slice(0, 10) + '…';
+    return [l1, l2];
+  }
+
+  let g = '';
+  for (let i = 0; i <= 2; i++) {
+    const y = T + ph * i / 2;
+    g += '<line x1="' + L + '" y1="' + y + '" x2="' + (W - R) + '" y2="' + y + '" stroke="#E3DED4" stroke-width="1"/>';
+    g += '<text x="' + (L - 4) + '" y="' + (y + 3.5) + '" text-anchor="end" font-size="9" fill="#6B7785">' + Math.round(maxV * (1 - i / 2)) + '</text>';
+    g += '<text x="' + (W - R + 4) + '" y="' + (y + 3.5) + '" text-anchor="start" font-size="9" fill="#6B7785">' + Math.round(100 * (1 - i / 2)) + '%</text>';
+  }
+  g += '<line x1="' + L + '" y1="' + (T + ph) + '" x2="' + (W - R) + '" y2="' + (T + ph) + '" stroke="#E3DED4" stroke-width="1.2"/>';
+  rows.forEach(function (r, i) {
+    const h = maxV > 0 ? (r.v / maxV) * ph : 0;
+    const x = L + bw * i + (bw - barW) / 2;
+    const y = T + ph - h;
+    const cx = L + bw * i + bw / 2;
+    const ly = T + ph - (cumArr[i] / 100) * ph;
+    g += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2" fill="#14707F"/>';
+    g += '<text x="' + cx.toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0F2A3D">' + r.v + '</text>';
+    const ll = twoLines(r.k);
+    g += '<text x="' + cx.toFixed(1) + '" y="' + (T + ph + 14) + '" text-anchor="middle" font-size="9" fill="#1F2933">' + esc(ll[0]) + '</text>';
+    if (ll[1]) g += '<text x="' + cx.toFixed(1) + '" y="' + (T + ph + 25) + '" text-anchor="middle" font-size="9" fill="#1F2933">' + esc(ll[1]) + '</text>';
+    if (i === 0) g += '<circle cx="' + cx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="3" fill="#0F2A3D"/>';
+    else g += '<line x1="' + (L + bw * (i - 1) + bw / 2).toFixed(1) + '" y1="' + (T + ph - (cumArr[i - 1] / 100) * ph).toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + ly.toFixed(1) + '" stroke="#0F2A3D" stroke-width="1.6"/>' +
+      '<circle cx="' + cx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="3" fill="#0F2A3D"/>';
+  });
+
+  const top = rows[0];
+  const topPct = total ? Math.round(top.v / total * 100) : 0;
+  box.innerHTML = '<div class="tablewrap"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Pareto">' + g + '</svg></div>' +
+    '<div class="note">' + (en
+      ? 'Total <b>' + total + '</b> defects. Largest: <b>' + esc(top.k) + '</b> with ' + top.v + ' (' + topPct + '%).'
+      : 'إجمالي <b>' + total + '</b> عيب. أكبر نوع: <b>' + esc(top.k) + '</b> بـ' + top.v + ' عيب (' + topPct + '%).') + '</div>' +
+    '<div class="tablewrap"><table><thead><tr><th>' + (en ? 'Type' : 'النوع') + '</th><th>' + (en ? 'Count' : 'العدد') + '</th><th>' + (en ? 'Share' : 'النسبة') + '</th><th>' + (en ? 'Cumulative' : 'التراكمي') + '</th></tr></thead><tbody>' +
+    rows.map(function (r, i) {
+      return '<tr><td>' + esc(r.k) + '</td><td class="num">' + r.v + '</td><td class="num">' + Math.round(r.v / total * 100) + '%</td><td class="num">' + Math.round(cumArr[i]) + '%</td></tr>';
+    }).join('') + '</tbody></table></div>';
+}
+
+/* ================= CSV ================= */
+function downloadCsv(filename, header, rows) {
+  const q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+  let csv = '\ufeff' + header.map(q).join(',') + '\r\n';
+  rows.forEach(function (r) { csv += r.map(q).join(',') + '\r\n'; });
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1200);
+}
+
+function exportShifts() {
+  const en = isEn();
+  const list = getShifts().slice().sort(function (a, b) { return (a.date || '').localeCompare(b.date || ''); });
+  if (!list.length) { flash('l-msg', en ? 'No shifts to export.' : 'مفيش ورديات.', true); return; }
+  downloadCsv('shift-log-' + todayISO() + '.csv',
+    en ? ['Date', 'Bath', 'pH', 'Metal g/L', 'Addition', 'Cyanide or acid g/L', 'Notes'] : ['التاريخ', 'الحوض', 'pH', 'تركيز المعدن جم/لتر', 'الإضافة', 'السيانيد أو الحمض جم/لتر', 'ملاحظات'],
+    list.map(function (s) { return [s.date, s.bath, s.ph, s.conc, s.add, s.free, s.notes]; }));
+}
+
+function exportDefects() {
+  const en = isEn();
+  const list = getDefects().slice().sort(function (a, b) { return (a.date || '').localeCompare(b.date || ''); });
+  if (!list.length) { flash('df-msg', en ? 'No defects to export.' : 'مفيش عيوب.', true); return; }
+  downloadCsv('defects-' + todayISO() + '.csv',
+    en ? ['Date', 'Product', 'Type', 'Cause', 'Action', 'Status'] : ['التاريخ', 'المنتج', 'النوع', 'السبب', 'الإجراء', 'الحالة'],
+    list.map(function (d) { return [d.date, d.prod, d.type, d.cause, d.act, statusText(d.status)]; }));
+}
+
+function exportNcrs() {
+  const en = isEn();
+  const list = getNcrs().slice().sort(function (a, b) { return (a.date || '').localeCompare(b.date || ''); });
+  if (!list.length) { flash('nc-msg', en ? 'No NCRs to export.' : 'مفيش NCR.', true); return; }
+  downloadCsv('ncr-' + todayISO() + '.csv',
+    en ? ['Date', 'Product', 'Nonconformity', 'Requirement', 'Evidence', 'Cause', 'Action', 'Status'] : ['التاريخ', 'المنتج', 'عدم المطابقة', 'المتطلب', 'الدليل', 'السبب', 'الإجراء', 'الحالة'],
+    list.map(function (d) { return [d.date, d.prod, d.desc, d.req, d.evid, d.cause, d.act, statusText(d.status)]; }));
+}
+
+/* ================= نسخة احتياطية ================= */
+const BACKUP_KEYS = [PLAN_KEY, SHIFT_KEY, DEF_KEY, NCR_KEY, QUIZ_KEY, FC_KEY, 'qapp.lang', 'qapp.theme'];
+
+function backupData() {
+  const en = isEn();
+  const data = { app: 'plating-toolkit', version: 1, savedAt: new Date().toISOString(), data: {} };
+  BACKUP_KEYS.forEach(function (k) { data.data[k] = store.get(k, null); });
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'plating-toolkit-backup-' + todayISO() + '.json';
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1200);
+  flash('backup-msg', en ? 'Backup file downloaded.' : 'الملف اتنزل.', false);
+}
+
+function restoreData(file) {
+  const en = isEn();
+  const reader = new FileReader();
+  reader.onload = function () {
+    let obj = null;
+    try { obj = JSON.parse(String(reader.result)); } catch (e) { obj = null; }
+    if (!obj || !obj.data) { flash('backup-msg', en ? 'This is not a backup file.' : 'ده مش ملف نسخة.', true); return; }
+    const d = obj.data;
+    const nShifts = (d[SHIFT_KEY] || []).length;
+    const nDef = (d[DEF_KEY] || []).length;
+    const nNcr = (d[NCR_KEY] || []).length;
+    const msg = en
+      ? 'This replaces everything now on the device: ' + nShifts + ' shifts, ' + nDef + ' defects, ' + nNcr + ' NCRs, the plan ticks and the quiz result. Continue?'
+      : 'هيستبدل كل اللي على الجهاز: ' + nShifts + ' وردية، و' + nDef + ' عيب، و' + nNcr + ' NCR، وعلامات الخطة، ونتيجة الكويز. نكمل؟';
+    if (!confirm(msg)) return;
+    BACKUP_KEYS.forEach(function (k) {
+      if (Object.prototype.hasOwnProperty.call(d, k) && d[k] !== null) store.set(k, d[k]);
+    });
+    markSaved();
+    flash('backup-msg', en ? 'Restored.' : 'اترجع.', false);
+    applyLang(store.get(LANG_KEY, 'ar') === 'en' ? 'en' : 'ar');
+  };
+  reader.readAsText(file);
+}
+
+/* ================= ربط الأحداث ================= */
+function wireInputs() {
+  const map = [
+    ['f-metal', calcFaraday], ['f-thick', calcFaraday], ['f-j', calcFaraday], ['f-eta', calcFaraday], ['f-area', calcFaraday],
+    ['m-metal', calcConsumption], ['m-thick', calcConsumption], ['m-area', calcConsumption], ['m-qty', calcConsumption], ['m-eta', calcConsumption],
+    ['d-ml', calcDrag], ['d-conc', calcDrag], ['d-racks', calcDrag], ['d-days', calcDrag], ['d-price', calcDrag],
+    ['s-kg', calcSalt], ['s-frac', calcSalt], ['a-gl', calcSalt], ['a-vol', calcSalt],
+    ['c-val', calcConv], ['c-unit', calcConv], ['c-metal', calcConv],
+    ['o-plan', calcOEE], ['o-down', calcOEE], ['o-cycle', calcOEE], ['o-out', calcOEE], ['o-good', calcOEE],
+    ['c-time', calcCapacity], ['c-demand', calcCapacity], ['c-work', calcCapacity], ['c-stations', calcCapacity],
+    ['cp-data', calcCP], ['cp-usl', calcCP], ['cp-lsl', calcCP],
+    ['s-def', calcDPMO], ['s-units', calcDPMO], ['s-opp', calcDPMO],
+    ['q-prev', calcCOQ], ['q-appr', calcCOQ], ['q-int', calcCOQ], ['q-ext', calcCOQ], ['q-sales', calcCOQ],
+    ['lb-unit', calcSolution], ['lb-conc', calcSolution], ['lb-vol', calcSolution], ['lb-mw', calcSolution],
+    ['lb-pur', calcSolution], ['lb-frac', calcSolution],
+    ['lb-c1', calcDilution], ['lb-v1', calcDilution], ['lb-c2', calcDilution], ['lb-v2', calcDilution],
+    ['lb-vt', calcTitration], ['lb-mt', calcTitration], ['lb-st', calcTitration], ['lb-mw2', calcTitration], ['lb-vs', calcTitration],
+    ['lb-mm', calcMolar], ['lb-mw3', calcMolar], ['lb-eq', calcMolar]
+  ];
+  map.forEach(function (p) {
+    const el = $(p[0]);
+    if (!el) return;
+    el.addEventListener('input', p[1]);
+    el.addEventListener('change', p[1]);
+  });
+
+  document.addEventListener('click', function (ev) {
+    const b = ev.target.closest('[data-ex]');
+    if (!b) return;
+    const fn = EXAMPLES[b.dataset.ex];
+    if (fn) fn();
+  });
+
+  const rg = $('lb-reagent');
+  if (rg) rg.addEventListener('change', function () {
+    const r = REAGENTS[parseInt(rg.value, 10) || 0];
+    if (r && r[2]) { $('lb-mw3').value = r[2]; $('lb-eq').value = r[3]; calcMolar(); }
+  });
+  const cb = $('ch-bath');
+  if (cb) cb.addEventListener('change', function () { chartBath = cb.value; renderChart(); });
+
+  $('l-save').addEventListener('click', saveShift);
+  $('l-clear').addEventListener('click', clearShiftForm);
+  $('l-export').addEventListener('click', exportShifts);
+
+  $('df-save').addEventListener('click', saveDefect);
+  $('df-cancel').addEventListener('click', function () { cancelDefectEdit(); flash('df-msg', isEn() ? 'Cancelled.' : 'اتلغى.', false); });
+  $('df-export').addEventListener('click', exportDefects);
+
+  $('nc-save').addEventListener('click', saveNcr);
+  $('nc-cancel').addEventListener('click', function () { cancelNcrEdit(); flash('nc-msg', isEn() ? 'Cancelled.' : 'اتلغى.', false); });
+  $('nc-export').addEventListener('click', exportNcrs);
+
+  const bk = $('backup-btn'), rs = $('restore-file');
+  if (bk) bk.addEventListener('click', backupData);
+  if (rs) rs.addEventListener('change', function () { if (rs.files && rs.files[0]) restoreData(rs.files[0]); rs.value = ''; });
+
+  $('plan-reset').addEventListener('click', function () {
+    if (!confirm(isEn() ? 'Clear every tick in the plan?' : 'تصفّر كل علامات الخطة؟')) return;
+    store.set(PLAN_KEY, {});
+    renderPlan(); markSaved();
+  });
+}
+
+/* ================= الوضع ================= */
+const THEME_KEY = 'qapp.theme';
+function applyTheme(th) {
+  document.documentElement.setAttribute('data-theme', th);
+  const b = $('theme-toggle');
+  if (b) {
+    const en = isEn();
+    b.textContent = th === 'dark' ? (en ? 'Light' : 'نهاري') : (en ? 'Dark' : 'ليلي');
+    b.setAttribute('aria-pressed', th === 'dark' ? 'true' : 'false');
+  }
+}
+function initTheme() {
+  const saved = store.get(THEME_KEY, null);
+  const sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  applyTheme(saved === 'dark' || saved === 'light' ? saved : sys);
+  const b = $('theme-toggle');
+  if (b) b.addEventListener('click', function () {
+    const now = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(now);
+    store.set(THEME_KEY, now);
+  });
+}
+
+function wrapDetails() {
+  document.querySelectorAll('.card').forEach(function (card) {
+    const items = [].slice.call(card.querySelectorAll('.formula, .note')).filter(function (el) {
+      return !el.id && !el.closest('details');
+    });
+    if (!items.length) return;
+    const d = document.createElement('details');
+    d.className = 'more';
+    const s = document.createElement('summary');
+    s.textContent = isEn() ? 'Details' : 'التفاصيل';
+    d.appendChild(s);
+    items.forEach(function (el) { d.appendChild(el); });
+    card.appendChild(d);
+  });
+}
+
+/* ================= تشغيل ================= */
+function init() {
+  fillMetalSelects();
+  $('l-date').value = todayISO();
+  $('df-date').value = todayISO();
+  $('nc-date').value = todayISO();
+  wireInputs();
+  calcFaraday(); calcConsumption(); calcDrag(); calcSalt(); calcConv();
+  calcOEE(); calcCapacity(); calcCP(); calcDPMO(); calcCOQ();
+  fillReagents(); calcLabAll();
+  initTheme();
+  initLang();
+  wrapDetails();
+  initTabs();
+  renderGuide(); renderChart(); renderCards();
+  if (!store.ok) {
+    const el = $('save-state');
+    if (el) { el.textContent = isEn() ? 'Saving is blocked in this browser' : 'الحفظ مش شغال على المتصفح ده'; el.classList.add('bad'); }
+  } else {
+    const el = $('save-state');
+    if (el) el.textContent = isEn() ? 'On this device only' : 'على الجهاز فقط';
+  }
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+</script>
+</body>
+</html>

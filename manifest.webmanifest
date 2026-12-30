@@ -1,0 +1,17 @@
+{
+  "name": "Plating Toolkit — تطبيق الطلاء",
+  "short_name": "Plating",
+  "description": "Calculators, references, a defect guide and line logs for metal finishing. Works offline.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F5F0",
+  "theme_color": "#0F2A3D",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
