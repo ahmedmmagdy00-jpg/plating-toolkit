@@ -502,6 +502,31 @@ input:disabled{opacity:.45}
   border-inline-start:1px solid var(--line);
 }
 
+/* ---------- العمليات (process sections) ---------- */
+nav.tabs{grid-template-columns:repeat(7,1fr)}
+nav.tabs button{font-size:12px;padding:8px 2px}
+nav.tabs button svg{width:22px;height:22px;flex:0 0 22px}
+body.ltr nav.tabs button{font-size:12px}
+@media (max-width:400px){
+  nav.tabs button{font-size:11px}
+  body.ltr nav.tabs button{font-size:11px}
+  nav.tabs button svg{width:20px;height:20px;flex:0 0 20px}
+}
+.pitem{border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);margin-top:8px}
+.pitem>summary{
+  list-style:none;cursor:pointer;min-height:56px;padding:14px 16px;
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+}
+.pitem>summary::-webkit-details-marker{display:none}
+.pitem>summary .pt{font-size:15px;font-weight:600;color:var(--navy);line-height:1.4}
+.pitem>summary .tag{flex:0 0 auto;font-size:13px;font-weight:600;color:var(--muted);text-align:end;unicode-bidi:plaintext}
+.pitem[open]>summary{border-bottom:1px solid var(--line)}
+.pbody{padding:4px 16px 12px}
+.prow{padding:10px 0;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:none}
+.prow b{display:block;font-size:13px;font-weight:600;color:var(--accent);margin-bottom:2px}
+.prow span{display:block;font-size:14px;line-height:1.65;color:var(--ink)}
+
 </style>
 </head>
 <body>
@@ -672,6 +697,11 @@ input:disabled{opacity:.45}
   </section>
 
   <!-- ============ 2. مراجع ============ -->
+  <!-- ============ 11. العمليات ============ -->
+  <section class="view" id="view-proc" aria-labelledby="tab-proc">
+    <div id="proc-body"></div>
+  </section>
+
   <section class="view" id="view-ref" aria-labelledby="tab-ref">
     <div id="ref-body"></div>
   </section>
@@ -1027,6 +1057,10 @@ input:disabled{opacity:.45}
   <button role="tab" id="tab-calc" data-view="calc" aria-selected="true">
     <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2M16 16h.01"/></svg>
     <span>حاسبات</span>
+  </button>
+  <button role="tab" id="tab-proc" data-view="proc" aria-selected="false">
+    <svg viewBox="0 0 24 24"><rect x="3" y="9" width="5" height="6" rx="1"/><rect x="16" y="9" width="5" height="6" rx="1"/><path d="M8 12h8"/></svg>
+    <span>العمليات</span>
   </button>
   <button role="tab" id="tab-ref" data-view="ref" aria-selected="false">
     <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M15 3v5h5M8 13h8M8 17h5"/></svg>
@@ -1608,8 +1642,8 @@ function calcCOQ() {
 }
 
 /* ================= تبويبات ================= */
-const VIEWS = ['calc', 'ref', 'quiz', 'plan', 'log', 'prod', 'defect', 'lab', 'chart', 'cards'];
-const TABVIEWS = ['calc', 'ref', 'defect', 'lab', 'log'];
+const VIEWS = ['calc', 'proc', 'ref', 'quiz', 'plan', 'log', 'prod', 'defect', 'lab', 'chart', 'cards'];
+const TABVIEWS = ['calc', 'proc', 'ref', 'defect', 'lab', 'log'];
 
 function openSheet() {
   const s = $('sheet');
@@ -2046,7 +2080,7 @@ function applyStatic() {
     el.textContent = en ? (STR[ar] || ar) : ar;
   });
 
-  const NAV = { 'حاسبات': 'Calc', 'مراجع': 'Refs', 'كويز': 'Quiz', 'الخطة': 'Plan', 'الإنتاج': 'Prod', 'السجل': 'Log', 'عيوب': 'Defects', 'معمل': 'Lab', 'المزيد': 'More' };
+  const NAV = { 'حاسبات': 'Calc', 'العمليات': 'Process', 'مراجع': 'Refs', 'كويز': 'Quiz', 'الخطة': 'Plan', 'الإنتاج': 'Prod', 'السجل': 'Log', 'عيوب': 'Defects', 'معمل': 'Lab', 'المزيد': 'More' };
   document.querySelectorAll('nav.tabs button, #sheet .sgrid button').forEach(function (b) {
     const s = b.querySelector('span');
     if (!s) return;
@@ -2116,6 +2150,7 @@ function applyLang(lang, rerender) {
       if (typeof tankMode === 'function') tankMode();
       if (typeof calcTank === 'function') calcTank();
       if (typeof renderGuide === 'function') renderGuide();
+      if (typeof renderProc === 'function') renderProc();
       if (typeof renderChart === 'function') renderChart();
       if (typeof renderCards === 'function') renderCards();
     } catch (e) { }
@@ -2886,6 +2921,377 @@ function calcTank() {
   tankMode();
   calcTank();
 })();
+
+/* ================= العمليات: من التحضير للأرقام ================= */
+const PROC = [
+  {
+    id: 'prep', ar: 'تحضير السطح', en: 'Pretreatment',
+    lead: 'من الشحوم للتنشيط. الالتصاق بيتحدد هنا، قبل الحمام مش بعده.',
+    leadEn: 'From grease to activation. Adhesion is decided here, before the tank.',
+    items: [
+      { ar: 'إزالة الشحوم', en: 'Degreasing', tag: '50–65 °C',
+        rows: [
+          ['إزاي يتقاس', 'معايرة تركيز يومي · <bdi dir="ltr">30–60 g/L</bdi>', 'How measured', 'Daily titration · <bdi dir="ltr">30–60 g/L</bdi>'],
+          ['الحرارة', 'ترمومتر كل وردية · <bdi dir="ltr">50–65 °C</bdi>', 'Temperature', 'Thermometer every shift · <bdi dir="ltr">50–65 °C</bdi>'],
+          ['لو خرج', 'إضافة على التحليل مش بالتخمين. حرارة أقل من كده والشحوم تفضل على السطح', 'If out', 'Add on the analysis, never by guess. Below that temperature the grease stays'],
+          ['يبان في القطعة', 'water-break مقطوع، وده بيبان كالتصاق ضعيف بعد أسبوعين', 'Shows on the part', 'A broken water-break, and poor adhesion two weeks later']
+        ] },
+      { ar: 'التنظيف الكهربي', en: 'Electroclean', tag: 'كاثودي / أنودي',
+        rows: [
+          ['إيه', 'فقاعات هيدروجين أو أكسجين بتشيل الشحوم من الحفر والزوايا', 'What it does', 'Hydrogen or oxygen bubbles lift grease out of pits and corners'],
+          ['الخطر', 'الكاثودي بيحمّل هيدروجين على الجزء — تقصف على الصلب عالي الإجهاد', 'The risk', 'Cathodic loads hydrogen into the part: embrittlement on high-strength steel'],
+          ['أول فحص', 'نوع الصلب وحمولته، قبل ما تختار كاثودي ولا أنودي', 'First check', 'Steel type and its load, before choosing cathodic or anodic']
+        ] },
+      { ar: 'التخليل', en: 'Pickling', tag: 'H2SO4 5–10%',
+        rows: [
+          ['إزاي', 'الحمض الحر معايرة يومي، والحديد الذائب تحليل أسبوعي', 'How', 'Free acid titrated daily, dissolved iron weekly'],
+          ['المدى', 'حمض حر <bdi dir="ltr">5–10%</bdi> · حديد أقل من <bdi dir="ltr">30 g/L</bdi>', 'Range', 'Free acid <bdi dir="ltr">5–10%</bdi> · iron under <bdi dir="ltr">30 g/L</bdi>'],
+          ['لو زاد', 'بيأكل المعدن ويخليه خشن، وبيغيّر المقاس', 'If high', 'Eats the metal, leaves it rough, changes the size'],
+          ['لو قل', 'أكسيد باقي على السطح = التصاق ضعيف', 'If low', 'Oxide left behind = poor adhesion']
+        ] },
+      { ar: 'التنشيط', en: 'Activation', tag: 'قبل الحمام مباشرة',
+        rows: [
+          ['إيه', 'يشيل الأكسيد اللي اتكوّن بعد التخليل ويمنع أكسيد جديد قبل الطلاء', 'What it does', 'Removes the oxide formed after pickling and stops a new one before plating'],
+          ['الغلطة', 'القطعة تستنى بعد التنشيط، أو تتلمس بإيد مكشوفة', 'The mistake', 'The part waits after activation, or gets touched with a bare hand'],
+          ['أول فحص', 'الزمن بين التنشيط والحمام، والقفاز على إيد اللي بيحمّل', 'First check', 'Time between activation and tank, and gloves on the loader']
+        ] },
+      { ar: 'الشطف', en: 'Rinsing', tag: '10–20 µS/cm',
+        rows: [
+          ['إزاي', 'جهاز توصيلية على آخر حوض، كل وردية', 'How', 'Conductivity meter on the last rinse, every shift'],
+          ['المدى', 'أقل من <bdi dir="ltr">10–20 µS/cm</bdi> · شطف متتالي بيقلل الماء بنفس النتيجة', 'Range', 'Under <bdi dir="ltr">10–20 µS/cm</bdi> · cascade rinse cuts water for the same result'],
+          ['لو خرج', 'أملاح محبوسة تحت الطبقة = مسامية وبقع', 'If out', 'Salts trapped under the layer = porosity and stains']
+        ] },
+      { ar: 'اختبار water-break', en: 'Water-break test', tag: '30 s',
+        rows: [
+          ['إزاي', 'اغمر القطعة وطلعها، وشوف فيلم الماء', 'How', 'Dip the part, pull it out, watch the water film'],
+          ['النتيجة', 'فيلم سليم <bdi dir="ltr">30 s</bdi> = السطح نضيف · اتقطع = شحوم', 'Result', 'An unbroken film for <bdi dir="ltr">30 s</bdi> = clean · broken = grease'],
+          ['على الخط', '20 قطعة قبل الطلاء، وسجّل نسبة اللي عدّت من أول مرة', 'On the line', '20 parts before plating, and log the first-time pass share']
+        ] }
+    ],
+    note: 'الحمام المثالي على سطح فاشل = طبقة فاشلة. صلّح التحضير قبل أي إضافة في الحمام.',
+    noteEn: 'A perfect bath on a failed surface gives a failed layer. Fix pretreatment before adding anything to the tank.'
+  },
+
+  {
+    id: 'plate', ar: 'الطلاء الكهربي', en: 'Electroplating',
+    lead: 'الفضة على أجزاء التلامس، والقصدير على الوصلات. الأرقام من ورقة الحمام والرسم.',
+    leadEn: 'Silver on contact areas, tin on joints. The numbers come from the bath sheet and the drawing.',
+    items: [
+      { ar: 'حمام الفضة السيانيدي', en: 'Cyanide silver bath', tag: 'Ag 20–40 g/L',
+        rows: [
+          ['التركيب', 'فضة <bdi dir="ltr">20–40 g/L</bdi> · سيانيد حر <bdi dir="ltr">15–30 g/L</bdi> · كربونات <bdi dir="ltr">30–90 g/L</bdi>', 'Make-up', 'Silver <bdi dir="ltr">20–40 g/L</bdi> · free cyanide <bdi dir="ltr">15–30 g/L</bdi> · carbonate <bdi dir="ltr">30–90 g/L</bdi>'],
+          ['pH والحرارة', '<bdi dir="ltr">11–13</bdi> · <bdi dir="ltr">15–30 °C</bdi>', 'pH and temperature', '<bdi dir="ltr">11–13</bdi> · <bdi dir="ltr">15–30 °C</bdi>'],
+          ['كثافة التيار', '<bdi dir="ltr">0.5–3 A/dm²</bdi>', 'Current density', '<bdi dir="ltr">0.5–3 A/dm²</bdi>'],
+          ['الكربونات', 'بتتراكم — تبريد أو تخفيف، ومتتعالجش بالكربون النشط', 'Carbonate', 'It builds up: cool or dilute, and never treat it with activated carbon']
+        ] },
+      { ar: 'حمام القصدير MSA', en: 'MSA tin bath', tag: 'Sn 60–100 g/L',
+        rows: [
+          ['التركيب', 'قصدير <bdi dir="ltr">60–100 g/L</bdi> · حمض حر <bdi dir="ltr">100–180 g/L</bdi>', 'Make-up', 'Tin <bdi dir="ltr">60–100 g/L</bdi> · free acid <bdi dir="ltr">100–180 g/L</bdi>'],
+          ['الحرارة', '<bdi dir="ltr">20–30 °C</bdi> — الحرارة العالية بتسرّع الأكسدة', 'Temperature', '<bdi dir="ltr">20–30 °C</bdi>: high heat speeds up oxidation'],
+          ['كثافة التيار', 'مثال الكتاب <bdi dir="ltr">3 A/dm²</bdi> — أكّد المدى من ورقة الخط', 'Current density', 'The book example is <bdi dir="ltr">3 A/dm²</bdi>. Confirm the range on the line sheet'],
+          ['الشوائب', 'حديد ونحاس تحليل شهري، والعكارة بالعين والفلترة', 'Impurities', 'Iron and copper monthly, sludge by eye and by filtering']
+        ] },
+      { ar: 'الأنود', en: 'Anode', tag: '99.95%',
+        rows: [
+          ['النقاوة', '<bdi dir="ltr">99.95%</bdi> على الأقل، والأنود في كيس بولي بروبيلين', 'Purity', '<bdi dir="ltr">99.95%</bdi> minimum, anode in a polypropylene bag'],
+          ['النسبة', 'أنود : كاثود من <bdi dir="ltr">1:1</bdi> لحد <bdi dir="ltr">2:1</bdi>', 'Ratio', 'Anode to cathode from <bdi dir="ltr">1:1</bdi> up to <bdi dir="ltr">2:1</bdi>'],
+          ['لو المساحة قلت', 'الأنود بيتغطى بطبقة سوداء ويوقف، والجهد يطلع، والطلاء يطلع مطفي وخشن', 'If the area is short', 'The anode films over and passivates, voltage climbs, plating comes out dull and rough'],
+          ['أول فحص', 'حالة الأنود وكيسه قبل ما تشك في الإضافات', 'First check', 'The anode and its bag, before you suspect the additives']
+        ] },
+      { ar: 'الإضافات والجرعات', en: 'Additives and dosing', tag: 'mL/kAh',
+        rows: [
+          ['الجرعة', 'من نشرة المنتج — بتتحسب على الأمبير-ساعة مش على اللتر', 'The dose', 'From the product sheet, counted on ampere-hours, not on litres'],
+          ['الحساب', 'حاسبة «من التنك للقطعة» بتطلع الـAh والجرعة بالمل', 'The maths', 'The tank-to-part card gives the Ah and the dose in mL'],
+          ['لو زادت', 'زيادة اللامع = تقصف في الطبقات السميكة', 'If overdosed', 'Extra brightener means cracking in thick layers'],
+          ['أول فحص', 'لوحة Hull قبل أي إضافة', 'First check', 'A Hull panel before any addition']
+        ] },
+      { ar: 'السماكة حسب الوظيفة', en: 'Thickness by function', tag: '1–15 µm',
+        rows: [
+          ['مقاومة تلامس منخفضة', '<bdi dir="ltr">1–3 µm</bdi>', 'Low contact resistance', '<bdi dir="ltr">1–3 µm</bdi>'],
+          ['فك وتركيب متكرر', '<bdi dir="ltr">5–10 µm</bdi>', 'Repeated assembly', '<bdi dir="ltr">5–10 µm</bdi>'],
+          ['أسطح بتتحرك على بعضها', '<bdi dir="ltr">8–15 µm</bdi>', 'Surfaces that slide', '<bdi dir="ltr">8–15 µm</bdi>'],
+          ['الحاكم', 'الرسم أو مواصفة العميل، والأرقام دي نقطة بداية للنقاش', 'The governing number', 'The drawing or the customer spec. These are a starting point for the discussion']
+        ] },
+      { ar: 'توزيع التيار على البسبار', en: 'Current on a long busbar', tag: '5 نقاط',
+        rows: [
+          ['اللي بيحصل', 'تيار أعلى عند المسند وأقل في النص، فالسماكة تختلف على نفس القطعة', 'What happens', 'Higher current at the contact and less at the middle, so thickness varies on one part'],
+          ['العلاج', 'مساند أكتر، تقليب أقوى، أو حجب على الحرف', 'The fix', 'More contacts, stronger agitation, or shielding at the edge'],
+          ['الغلطة', 'متزوّدش الزمن — هتحرق الحرف عشان ترفع النص', 'The mistake', 'Do not add time: you will burn the edge to lift the middle'],
+          ['القياس', '5 نقاط على الأقل، والفرق بينهم هو الرقم اللي تعرضه', 'Measuring', 'At least 5 points, and the spread between them is the number you present']
+        ] }
+    ],
+    note: 'الطلاء بيتوزع بالتيار مش بالحمام. لو التوزيع غلط، مفيش إضافة هتصلحه.',
+    noteEn: 'Plating is distributed by current, not by the bath. If the distribution is wrong, no addition will fix it.'
+  },
+
+  {
+    id: 'thick', ar: 'قياس السمك', en: 'Thickness measurement',
+    lead: 'المواصفة بتدي الطريقة، والرسم بيدي الحد اللي بتقبل عليه.',
+    leadEn: 'The standard gives the method, the drawing gives the limit you accept against.',
+    items: [
+      { ar: 'XRF — ISO 3497', en: 'XRF — ISO 3497', tag: 'الأسرع',
+        rows: [
+          ['بيشتغل فين', 'الفضة والقصدير على النحاس، والدهان على المعدن', 'Where it works', 'Silver and tin on copper, and paint on metal'],
+          ['الميزة', 'غير مدمّر وسريع على القطعة نفسها', 'The gain', 'Non-destructive and fast on the part itself'],
+          ['الشرط', 'معايرة على نفس النظام وبنفس الأساس، وإلا الرقم مش حجة', 'The condition', 'Calibration on the same system and the same substrate, or the number is not evidence']
+        ] },
+      { ar: 'كولومتري — ISO 2177', en: 'Coulometric — ISO 2177', tag: 'إذابة أنودية',
+        rows: [
+          ['بيشتغل فين', 'الفضة والقصدير على النحاس', 'Where it works', 'Silver and tin on copper'],
+          ['الميزة', 'دقيق وسريع، وبيدي رقم مطلق', 'The gain', 'Accurate and fast, and gives an absolute number'],
+          ['الشرط', 'معايرة، ونقطة صغيرة بتتحل — بيسيب أثر على القطعة', 'The condition', 'Calibration, and a small spot dissolves: it leaves a mark on the part']
+        ] },
+      { ar: 'مغناطيسي — ISO 2178', en: 'Magnetic — ISO 2178', tag: 'دهان على صلب',
+        rows: [
+          ['بيشتغل فين', 'دهان أو تغطية غير مغناطيسية على أساس مغناطيسي', 'Where it works', 'Non-magnetic coating on a magnetic base'],
+          ['مش مناسب', 'النحاس والألومنيوم', 'Not for', 'Copper and aluminium']
+        ] },
+      { ar: 'تيار دوامي — ISO 2360', en: 'Eddy current — ISO 2360', tag: 'ألومنيوم ونحاس',
+        rows: [
+          ['بيشتغل فين', 'دهان أو تغطية غير موصلة على أساس موصل غير مغناطيسي', 'Where it works', 'Non-conductive coating on a non-magnetic conductor'],
+          ['الشرط', 'حساس لخشونة السطح — قيس على سطح نضيف', 'The condition', 'Sensitive to roughness: measure on a clean surface']
+        ] },
+      { ar: 'مقطع ميكروسكوبي — ISO 1463', en: 'Cross-section — ISO 1463', tag: 'الحكم النهائي',
+        rows: [
+          ['بيشتغل فين', 'أي طبقة، وفي الخلاف مع العميل', 'Where it works', 'Any layer, and in a dispute with the customer'],
+          ['التكلفة', 'بيدمّر العينة، وبياخد وقت', 'The cost', 'It destroys the sample and takes time']
+        ] },
+      { ar: 'فين تقيس', en: 'Where to measure', tag: '5 نقاط',
+        rows: [
+          ['على البسبار', 'عند المسند، وفي النص، و3 نقاط موزعة', 'On a busbar', 'At the contact, at the middle, and 3 spread points'],
+          ['الرقم اللي بيفصل', 'أسوأ نقطة هي اللي بتقبل أو ترفض، والفرق بين أعلى وأقل هو اللي تعرضه', 'The deciding number', 'The worst point accepts or rejects, and the spread is what you present'],
+          ['على القطعة الصغيرة', '5 قراءات على السطح اللي بيتلامس', 'On a small part', '5 readings across the contact surface']
+        ] },
+      { ar: 'إمتى تبقى خارج القبول', en: 'What counts as out', tag: 'من الرسم',
+        rows: [
+          ['الحد', 'أقل من الحد اللي في الرسم أو أمر الشراء = خارج', 'The limit', 'Below the limit on the drawing or the purchase order = out'],
+          ['مش من المواصفة', 'المواصفة بتقول إزاي تقيس، مش بتقول تقبل كام', 'Not from the standard', 'The standard says how to measure, not what to accept'],
+          ['لو النتيجة على الحد', 'قيس تاني في نقطة تانية، وسجّل الرقمين', 'If the result sits on the limit', 'Measure again at another point and record both']
+        ] }
+    ],
+    note: 'القياس اللي مش مسجّل مش قياس. اكتب النقطة، والرقم، والجهاز، واللي قاس.',
+    noteEn: 'A reading you did not record is not a measurement. Write the point, the number, the instrument and who measured.'
+  },
+
+  {
+    id: 'lab', ar: 'تحليل الحمام والجرعات', en: 'Bath analysis and dosing',
+    lead: 'المعايرة هي الرقم اللي بتقرر عليه، والجهاز مؤشر كل وردية. الاتنين مش بديلين لبعض.',
+    leadEn: 'The titration is the number you decide on, the instrument is a per-shift indicator. They do not replace each other.',
+    items: [
+      { ar: 'معايرة ولا جهاز', en: 'Titration or instrument', tag: 'القرار للمعايرة',
+        rows: [
+          ['الفضة', 'معايرة. والـXRF بيقيس الطبقة مش الحمام', 'Silver', 'Titration. XRF measures the coating, not the bath'],
+          ['السيانيد الحر', 'معايرة — أهم معايرة في حمام الفضة', 'Free cyanide', 'Titration: the most important one in a silver bath'],
+          ['القصدير', 'معايرة، والحمض الحر معاها في نفس العينة', 'Tin', 'Titration, with free acid in the same sample'],
+          ['الباقي', 'pH متر · الكثافة النوعية هيدرومتر · التوصيلية للشطف مش للحمام · الإضافات بلوحة Hull', 'The rest', 'pH meter · hydrometer for density · conductivity for rinse water, not the bath · Hull panel for additives']
+        ] },
+      { ar: 'قواعد أخذ العينة', en: 'Sampling rules', tag: 'من العمق',
+        rows: [
+          ['من فين', 'من نص الحمام وعلى عمق، مش من السطح — السطح أخف من المتوسط', 'Where', 'From the middle and at depth, never the surface: the surface is lighter than the average'],
+          ['قبل المعايرة', 'تبرّد العينة لو الحمام سخن، وتتغطى لو فيها سيانيد', 'Before titrating', 'Cool the sample if the bath is hot, cover it if it holds cyanide'],
+          ['كل مرة', 'نفس الحجم، نفس الماصة، نفس المحلول القياسي', 'Every time', 'Same volume, same pipette, same standard solution'],
+          ['المحاليل', 'تاريخ تحضير وتاريخ صلاحية، ومكتوب تاريخ الفتح', 'The standards', 'Prep date, expiry date, and the date opened written on the bottle']
+        ] },
+      { ar: 'العينة المرجعية', en: 'Control sample', tag: 'كل دفعة',
+        rows: [
+          ['إيه', 'عينة معروفة بتتحلل مع كل دفعة عينات', 'What', 'A known sample run with every batch'],
+          ['ليه', 'أرخص طريقة تكتشف إن المعايرة نفسها بقت غلط', 'Why', 'The cheapest way to catch a calibration that has drifted'],
+          ['لو طلعت مختلفة', 'المشكلة في التحليل مش في الحمام', 'If it comes out different', 'The problem is the analysis, not the bath']
+        ] },
+      { ar: 'من النتيجة لإضافة', en: 'From result to addition', tag: 'g = ΔC × V',
+        rows: [
+          ['المعادلة', 'الجرامات = (المطلوب − المقاس) × حجم الحوض باللتر', 'The equation', 'Grams = (target − measured) × tank volume in litres'],
+          ['مثال', 'ناقص <bdi dir="ltr">5 g/L</bdi> في حوض <bdi dir="ltr">600 L</bdi> = <bdi dir="ltr">3 kg</bdi>', 'Example', 'Short by <bdi dir="ltr">5 g/L</bdi> in a <bdi dir="ltr">600 L</bdi> tank = <bdi dir="ltr">3 kg</bdi>'],
+          ['حجم الحوض', 'من حاسبة «من التنك للقطعة» أو من ورقة الحوض', 'Tank volume', 'From the tank-to-part card, or from the tank sheet'],
+          ['السوائل', 'الإضافات السائلة بتتحسب على الـAh من نشرة المنتج، مش على اللتر', 'Liquids', 'Liquid additives are dosed on Ah from the product sheet, not on litres']
+        ] },
+      { ar: 'التسجيل', en: 'Recording', tag: 'بالتوقيع',
+        rows: [
+          ['لكل حوض', 'التاريخ، الوردية، النتيجة، اسم اللي حلل، والتوقيع', 'Per tank', 'Date, shift, result, who ran it, and a signature'],
+          ['لكل جهاز', 'سجل معايرة لـpH متر، ميزان، ماصة، ترمومتر', 'Per instrument', 'A calibration record for the pH meter, balance, pipette, thermometer'],
+          ['اللي مش متوثق', 'معايرة مش موثقة = مش معايرة', 'Not documented', 'An undocumented calibration is not a calibration']
+        ] }
+    ],
+    note: 'إضافة على رقم غلط أغلى من إضافة متأخرة. راجع العينة المرجعية قبل ما تفتح شيكارة.',
+    noteEn: 'An addition on a wrong number costs more than a late one. Check the control sample before opening a sack.'
+  },
+
+  {
+    id: 'paint', ar: 'الدهان الإلكتروستاتيك', en: 'Electrostatic paint',
+    lead: 'الدهان على البسبار عزل، وعلى التانك حماية. نفس العملية، ورقم حاكم مختلف.',
+    leadEn: 'Paint on a busbar is insulation, on a tank it is protection. Same process, a different governing number.',
+    items: [
+      { ar: 'تحضير الصلب', en: 'Steel pretreatment', tag: 'فسفتة',
+        rows: [
+          ['التتابع', 'إزالة شحوم، شطف، فسفتة، شطف، تجفيف', 'The sequence', 'Degrease, rinse, phosphate, rinse, dry'],
+          ['وزن الطبقة', 'زنك <bdi dir="ltr">1.5–4 g/m²</bdi> · حديد <bdi dir="ltr">0.3–1 g/m²</bdi> · ISO 9717', 'Coating weight', 'Zinc <bdi dir="ltr">1.5–4 g/m²</bdi> · iron <bdi dir="ltr">0.3–1 g/m²</bdi> · ISO 9717'],
+          ['الغلطة', 'فسفتة على سطح مش نضيف، أو شطف ملوث أو تجفيف بطيء = أساس مسحوق', 'The mistake', 'Phosphating a dirty surface, or dirty rinse or slow drying: a powdery base']
+        ] },
+      { ar: 'تحضير النحاس', en: 'Copper pretreatment', tag: 'بسبار',
+        rows: [
+          ['التتابع', 'إزالة شحوم، شطف، تجفيف، وأحيانًا تغطية تحويلية', 'The sequence', 'Degrease, rinse, dry, sometimes a conversion coating'],
+          ['الغلطة', 'دهان على أثر قناع أو بقايا رشيط لاصق', 'The mistake', 'Painting over tape residue or mask marks']
+        ] },
+      { ar: 'تحضير الألومنيوم', en: 'Aluminium pretreatment', tag: 'تغطية تحويلية',
+        rows: [
+          ['التتابع', 'إزالة شحوم + تغطية تحويلية (زركونيوم/تيتانيوم أو كرومات)', 'The sequence', 'Degrease plus a conversion coating (zirconium/titanium or chromate)'],
+          ['الغلطة', 'دهان مباشر على أكسيد طبيعي', 'The mistake', 'Painting straight onto the natural oxide']
+        ] },
+      { ar: 'سماكة الفيلم', en: 'Film build', tag: '60–100 µm',
+        rows: [
+          ['بودرة إلكتروستاتيك', '<bdi dir="ltr">60–100 µm</bdi> — كويسة على الأسطح المكشوفة، أضعف في التجاويف', 'Powder', '<bdi dir="ltr">60–100 µm</bdi>: good on open surfaces, weaker in recesses'],
+          ['e-coat', '<bdi dir="ltr">15–30 µm</bdi> — ممتاز في التجاويف والحواف واللحامات', 'E-coat', '<bdi dir="ltr">15–30 µm</bdi>: excellent in recesses, edges and welds'],
+          ['إيبوكسي سائل', '<bdi dir="ltr">40–80 µm</bdi> — ترميم وأماكن مش ممكن تتفرن', 'Liquid epoxy', '<bdi dir="ltr">40–80 µm</bdi>: repair and places that cannot be oven cured']
+        ] },
+      { ar: 'نافذة التصليد', en: 'Cure window', tag: 'حرارة السطح',
+        rows: [
+          ['بودرة', '<bdi dir="ltr">180–200 °C</bdi> حسب البودرة', 'Powder', '<bdi dir="ltr">180–200 °C</bdi> depending on the powder'],
+          ['e-coat', '<bdi dir="ltr">150–180 °C</bdi>', 'E-coat', '<bdi dir="ltr">150–180 °C</bdi>'],
+          ['الغلطة', 'الاعتماد على مؤشر الفرن — هوا الفرن <bdi dir="ltr">200 °C</bdi> وسطح القطعة ممكن <bdi dir="ltr">170 °C</bdi>', 'The mistake', 'Trusting the oven indicator: oven air <bdi dir="ltr">200 °C</bdi> while the part surface sits near <bdi dir="ltr">170 °C</bdi>'],
+          ['الفحص', 'ترمومتر على قطعة حقيقية جوه الفرن، مرة كل أسبوع', 'The check', 'A thermometer on a real part inside the oven, once a week']
+        ] },
+      { ar: 'عين السمكة (crater)', en: 'Fish eye (crater)', tag: 'أول فحص: هوا الرش',
+        rows: [
+          ['اللي بتشوفه', 'دوائر غاطسة في السطح', 'What you see', 'Sunk circles in the surface'],
+          ['السبب', 'زيت أو سيليكون في هوا الرش', 'The cause', 'Oil or silicone in the spray air'],
+          ['أول فحص', 'فلتر الهوا والضاغط، وبعدها دفعة البودرة', 'First check', 'The air filter and the compressor, then the powder batch']
+        ] },
+      { ar: 'تنقري (pin hole)', en: 'Pin hole', tag: 'أول فحص: التحضير',
+        rows: [
+          ['اللي بتشوفه', 'نقط صغيرة مفتوحة في الفيلم', 'What you see', 'Small open dots in the film'],
+          ['السبب', 'رطوبة أو هوا محبوس أو شحوم تحت الطبقة', 'The cause', 'Moisture, trapped air, or grease under the layer'],
+          ['أول فحص', 'التحضير والتجفيف، وبعدها البودرة', 'First check', 'Pretreatment and drying, then the powder']
+        ] },
+      { ar: 'من غير دهان', en: 'No paint', tag: 'أول فحص: الأرضية',
+        rows: [
+          ['اللي بتشوفه', 'أماكن مش مدهونة، غالبًا في التجاويف والحواف', 'What you see', 'Unpainted areas, usually in recesses and at edges'],
+          ['السبب', 'Faraday cage، أو أرضية ضعيفة، أو مسافة ووضع غلط', 'The cause', 'Faraday cage effect, weak grounding, or wrong distance and position'],
+          ['أول فحص', 'توصيل الأرضية ووضع القطعة، وبعدها فكّر في e-coat أساس', 'First check', 'Ground contact and part position, then consider an e-coat base']
+        ] }
+    ],
+    note: 'كل تشغيلة ليها رقم دفعة بودرة، وسجل حرارة، وقياس سماكة، ونتيجة عزل.',
+    noteEn: 'Every run carries a powder batch number, a temperature record, a thickness reading and an insulation result.'
+  },
+
+  {
+    id: 'kpi', ar: 'الأرقام اللي بتتقاس بيها', en: 'The numbers you are measured on',
+    lead: 'اللي مديرك بيسأل عنه، وإزاي تطلّعه من سجلاتك انت.',
+    leadEn: 'What your manager asks for, and how to produce it from your own records.',
+    items: [
+      { ar: 'PPM العميل', en: 'Customer PPM', tag: 'لكل مليون',
+        rows: [
+          ['المعادلة', '(القطع المعيبة ÷ المشحونة) × <bdi dir="ltr">1,000,000</bdi>', 'The equation', '(defective parts ÷ shipped) × <bdi dir="ltr">1,000,000</bdi>'],
+          ['من فين', 'شكاوى العميل وسجل الرفض', 'From', 'Customer claims and the reject log'],
+          ['بيقول إيه', 'الجودة عند العميل، مش عندك', 'What it says', 'Quality at the customer, not at your door']
+        ] },
+      { ar: 'NCR escaped', en: 'NCR escaped', tag: 'بعد المحطة',
+        rows: [
+          ['تعريفه', 'NCR اتفتح بعد ما القطعة سابت محطتك أو وصلت العميل', 'Definition', 'An NCR raised after the part left your station or reached the customer'],
+          ['من فين', 'سجل NCR', 'From', 'The NCR log'],
+          ['بيقول إيه', 'قوة الفحص عندك، مش عدد العيوب', 'What it says', 'The strength of your inspection, not the count of defects']
+        ] },
+      { ar: 'شكاوى العملاء', en: 'Customer claims', tag: 'عدد وتكلفة',
+        rows: [
+          ['الرقم', 'العدد، والتكلفة، وزمن الرد', 'The number', 'Count, cost, and response time'],
+          ['من فين', 'سجل الشكاوى وسجل الـNCR', 'From', 'The claims log and the NCR log'],
+          ['بيقول إيه', 'الشكوى بتتكرر ولا بتتحل', 'What it says', 'Whether the claim repeats or gets closed']
+        ] },
+      { ar: 'OEE', en: 'OEE', tag: 'إتاحة × أداء × جودة',
+        rows: [
+          ['المعادلة', 'الإتاحة × الأداء × الجودة', 'The equation', 'Availability × performance × quality'],
+          ['من فين', 'زمن التوقف، السرعة الفعلية، ونسبة الرفض', 'From', 'Downtime, actual speed, and reject rate'],
+          ['بيقول إيه', 'فين الخسارة الكبيرة: وقوف ولا بطء ولا رفض', 'What it says', 'Where the big loss sits: stops, speed or rejects']
+        ] },
+      { ar: 'زمن التغيير', en: 'Changeover time', tag: 'منتج لمنتج',
+        rows: [
+          ['التعريف', 'من آخر قطعة سليمة لمنتج لآخر، لأول قطعة سليمة للمنتج التاني', 'Definition', 'From the last good part of one product to the first good part of the next'],
+          ['التقليل', 'شغل خارج وقت التوقف، مساند سريعة، وترتيب ثابت', 'To cut it', 'External setup, quick clamps, and a fixed sequence'],
+          ['من فين', 'ساعة على الخط، مش تقدير من المكتب', 'From', 'A stopwatch on the line, not an office estimate']
+        ] },
+      { ar: 'استهلاك الكيماويات', en: 'Chemical consumption', tag: 'g/m²',
+        rows: [
+          ['المعادلة', 'الجرامات المستهلكة ÷ المساحة المطلية', 'The equation', 'Grams consumed ÷ area plated'],
+          ['مقابل المعيار', 'مثال الكتاب <bdi dir="ltr">12.4</bdi> مقابل <bdi dir="ltr">13.5 g/m²</bdi> = أقل <bdi dir="ltr">8%</bdi>', 'Against standard', 'The book example: <bdi dir="ltr">12.4</bdi> against <bdi dir="ltr">13.5 g/m²</bdi> = <bdi dir="ltr">8%</bdi> lower'],
+          ['بيقول إيه', 'السحب والإضافات متحكم فيهم ولا لأ', 'What it says', 'Whether drag-out and additions are under control']
+        ] },
+      { ar: 'الصرف قبل الطرد', en: 'Effluent before drain', tag: 'من التصريح',
+        rows: [
+          ['البارامترات', 'pH · معادن (فضة، نحاس، قصدير) · سيانيد · COD · زيوت', 'Parameters', 'pH · metals (silver, copper, tin) · cyanide · COD · oil'],
+          ['الحدود', 'من تصريح المصنع والجهة — متخترعهاش', 'Limits', 'From the plant permit and the authority: never invent them'],
+          ['القاعدة', 'السيانيد والكروم يتعالجوا منفصلين قبل الخلط', 'The rule', 'Cyanide and chrome get treated separately before mixing'],
+          ['من فين', 'سجل المعالجة ونقاط أخذ العينات', 'From', 'The treatment log and the sampling points']
+        ] },
+      { ar: '5S + SOP', en: '5S and SOP', tag: 'تدقيق وورقة',
+        rows: [
+          ['الرقم', 'نتيجة تدقيق 5S، و SOP معلّق على كل حوض', 'The number', 'A 5S audit score, and an SOP for every tank, posted on it'],
+          ['ليه', 'الإجراء اللي على الحوض بيتقرا، واللي في الملف بيتنسى', 'Why', 'The instruction on the tank gets read, the one in the file gets forgotten'],
+          ['من فين', 'تدقيق دوري وسجل الملاحظات', 'From', 'A periodic audit and the observation log']
+        ] }
+    ],
+    note: 'الرقم اللي بتبنيه بنفسك أقوى من عشرة أرقام جاهزة، لأن محدش هيناقشك فيه.',
+    noteEn: 'A number you built yourself carries more than ten borrowed ones, because nobody can argue with it.'
+  }
+];
+
+const PROC_TAGS = {
+  'كاثودي / أنودي': 'Cathodic / anodic',
+  'قبل الحمام مباشرة': 'Right before the tank',
+  '5 نقاط': '5 points',
+  'الأسرع': 'Fastest',
+  'إذابة أنودية': 'Anodic dissolution',
+  'دهان على صلب': 'Paint on steel',
+  'ألومنيوم ونحاس': 'Aluminium and copper',
+  'الحكم النهائي': 'Final word',
+  'من الرسم': 'From the drawing',
+  'القرار للمعايرة': 'Titration decides',
+  'من العمق': 'From depth',
+  'كل دفعة': 'Every batch',
+  'بالتوقيع': 'Signed',
+  'فسفتة': 'Phosphating',
+  'بسبار': 'Busbar',
+  'تغطية تحويلية': 'Conversion coating',
+  'حرارة السطح': 'Surface temperature',
+  'أول فحص: هوا الرش': 'First check: spray air',
+  'أول فحص: التحضير': 'First check: pretreatment',
+  'أول فحص: الأرضية': 'First check: grounding',
+  'لكل مليون': 'Per million',
+  'بعد المحطة': 'After the station',
+  'عدد وتكلفة': 'Count and cost',
+  'إتاحة × أداء × جودة': 'A x P x Q',
+  'منتج لمنتج': 'Product to product',
+  'من التصريح': 'From the permit',
+  'تدقيق وورقة': 'Audit and SOP'
+};
+
+function procHtml() {
+  const en = isEn();
+  return PROC.map(function (sec) {
+    const items = sec.items.map(function (it) {
+      const rows = it.rows.map(function (r) {
+        return '<div class="prow"><b>' + (en ? r[2] : r[0]) + '</b><span>' + (en ? r[3] : r[1]) + '</span></div>';
+      }).join('');
+      return '<details class="pitem"><summary><span class="pt">' + (en ? it.en : it.ar) + '</span>' +
+        (it.tag ? '<span class="tag">' + (en ? (PROC_TAGS[it.tag] || it.tag) : it.tag) + '</span>' : '') + '</summary>' +
+        '<div class="pbody">' + rows + '</div></details>';
+    }).join('');
+    const note = sec.note ? '<div class="note">' + (en ? sec.noteEn : sec.note) + '</div>' : '';
+    return '<div class="card"><h2>' + (en ? sec.en : sec.ar) + '</h2>' +
+      '<p class="lead">' + (en ? sec.leadEn : sec.lead) + '</p>' + items + note + '</div>';
+  }).join('');
+}
+
+function renderProc() {
+  const el = document.getElementById('proc-body');
+  if (!el) return;
+  el.innerHTML = procHtml();
+  if (typeof wrapDetails === 'function') wrapDetails();
+}
+/* init */
+
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderProc);
+  else renderProc();
+}
 
 /* ================= حالة الحفظ ================= */
 let savedTimer = null;
