@@ -461,22 +461,42 @@ ol.dg-ol li{font-size:15px;line-height:1.7;padding:4px 0}
 .fc .fca{display:block;font-size:17px;line-height:1.7;color:var(--ink);margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
 .fc .fctap{font-size:13px;color:var(--muted);margin-top:16px}
 
+/* ---------- compact header ---------- */
+header{padding:0 12px;height:64px;display:flex;align-items:center;border-bottom:1px solid var(--navy)}
+header .hbar{align-items:center;justify-content:flex-start;gap:12px;height:64px;width:100%}
+header .hmark{width:28px;height:28px;flex:0 0 28px;display:block;color:var(--header-ink)}
+header h1{font-size:17px;line-height:1.2;white-space:nowrap;font-weight:600;color:var(--header-ink)}
+header .htools{margin-inline-start:auto;gap:8px;align-items:center;flex:0 0 auto}
+header .htools button{height:36px;min-height:36px;padding:0 12px;font-size:13px;border-radius:10px;border:1px solid var(--header-sub);background:transparent;color:var(--header-ink)}
+#save-state{position:absolute;top:100%;inset-inline:0;display:none;font-size:12px;line-height:1.4;padding:4px 12px;text-align:center;background:var(--header-bg);color:var(--header-sub);border-bottom:1px solid var(--navy)}
+#save-state.on{display:block}
+#save-state.ok{color:#FFFFFF}
+:root[data-theme="dark"] #save-state.ok{color:var(--accent)}
+#save-state.bad{color:#F0B8A8}
+
+/* ---------- about line in the sheet ---------- */
+#sheet .sabout{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.7}
+#sheet .sabout b{display:block;font-size:15px;font-weight:600;color:var(--navy);margin-bottom:4px}
+#sheet .sabout .en2{display:none}
+body.ltr #sheet .sabout .ar2{display:none}
+body.ltr #sheet .sabout .en2{display:block}
+
 </style>
 </head>
 <body>
 <header>
   <div class="hbar">
-    <div class="hmain">
-      <h1>تطبيق الطلاء</h1>
-      <div class="sub">حاسبات ومراجع وسجلات للخط</div>
-      <div class="sig">Ahmed Mohammed Magdy</div>
-    </div>
+    <svg class="hmark" viewBox="160 240 360 500" aria-hidden="true" focusable="false">
+      <path d="M300 296 L376 296 L376 430 L496 716 L180 716 L300 430 Z" fill="none" stroke="currentColor" stroke-width="54" stroke-linejoin="round"/>
+      <path d="M286 268 H390" fill="none" stroke="currentColor" stroke-width="48" stroke-linecap="round"/>
+    </svg>
+    <h1 id="app-title">تطبيق الطلاء</h1>
     <div class="htools">
       <button id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
       <button id="theme-toggle" type="button" aria-label="الوضع الليلي">ليلي</button>
     </div>
   </div>
-  <div id="save-state" class="savebar">على الجهاز فقط</div>
+  <div id="save-state" class="savebar"></div>
 </header>
 
 <main>
@@ -980,6 +1000,11 @@ ol.dg-ol li{font-size:15px;line-height:1.7;padding:4px 0}
       <button type="button" data-view="chart" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M7 15l3-4 3 2 4-6"/></svg><span>الرسوم</span></button>
       <button type="button" data-view="plan" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M18.5 16.5l1.5 1.5 3-3"/></svg><span>الخطة</span></button>
       <button type="button" data-view="prod" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>الإنتاج</span></button>
+    </div>
+    <div class="sabout">
+      <b>Ahmed Mohammed Magdy</b>
+      <span class="ar2">يعمل بدون إنترنت، وكل حاجة محفوظة على جهازك.</span>
+      <span class="en2">Works offline; everything stays on your device.</span>
     </div>
   </div>
 </div>
@@ -1936,7 +1961,7 @@ function isEn() { return LANG === 'en'; }
 function applyStatic() {
   const en = isEn();
 
-  document.querySelectorAll('h1, h2').forEach(function (el) {
+  document.querySelectorAll('h2').forEach(function (el) {
     if (!el.dataset.ar) el.dataset.ar = el.textContent.trim();
     const ar = el.dataset.ar, tr = STR[ar] || ar;
     el.innerHTML = en ? esc(tr) : esc(ar) + (STR[ar] ? '<span class="en">' + esc(tr) + '</span>' : '');
@@ -1988,7 +2013,7 @@ function applyStatic() {
   });
 
   const h1 = document.querySelector('header h1');
-  if (h1 && en) h1.textContent = 'Plating Toolkit';
+  if (h1) h1.textContent = en ? 'Plating Toolkit' : 'تطبيق الطلاء';
 
   document.querySelectorAll('header .sub, header .sig').forEach(function (el) {
     if (!el.dataset.ar) el.dataset.ar = el.textContent.trim();
@@ -2018,7 +2043,7 @@ function applyLang(lang, rerender) {
       calcOEE(); calcCapacity(); calcCP(); calcDPMO(); calcCOQ();
       applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
       const ss = $('save-state');
-      if (ss) ss.textContent = ss.classList.contains('ok') ? (isEn() ? 'Saved' : 'محفوظ') : (isEn() ? 'On this device only' : 'على الجهاز فقط');
+      if (ss && ss.classList.contains('on')) ss.textContent = ss.classList.contains('ok') ? (isEn() ? 'Saved' : 'محفوظ') : (isEn() ? 'Saving is blocked in this browser' : 'الحفظ مش شغال على المتصفح ده');
       $('ref-body').innerHTML = refHtml();
       startQuiz();
       renderPlan();
@@ -2710,15 +2735,16 @@ function markSaved() {
   if (!el) return;
   if (!store.ok) {
     el.textContent = isEn() ? 'Saving is blocked in this browser' : 'الحفظ مش شغال على المتصفح ده';
-    el.classList.add('bad');
+    el.classList.add('bad', 'on');
     return;
   }
   el.textContent = isEn() ? 'Saved' : 'محفوظ';
-  el.classList.add('ok');
+  el.classList.remove('bad');
+  el.classList.add('ok', 'on');
   clearTimeout(savedTimer);
   savedTimer = setTimeout(function () {
-    el.textContent = isEn() ? 'On this device only' : 'على الجهاز فقط';
-    el.classList.remove('ok');
+    el.classList.remove('ok', 'on');
+    el.textContent = '';
   }, 1800);
 }
 
@@ -3231,18 +3257,28 @@ function init() {
   wrapDetails();
   initTabs();
   renderGuide(); renderChart(); renderCards();
-  if (!store.ok) {
-    const el = $('save-state');
-    if (el) { el.textContent = isEn() ? 'Saving is blocked in this browser' : 'الحفظ مش شغال على المتصفح ده'; el.classList.add('bad'); }
-  } else {
-    const el = $('save-state');
-    if (el) el.textContent = isEn() ? 'On this device only' : 'على الجهاز فقط';
+  const ss = $('save-state');
+  if (ss && !store.ok) {
+    ss.textContent = isEn() ? 'Saving is blocked in this browser' : 'الحفظ مش شغال على المتصفح ده';
+    ss.classList.add('bad', 'on');
   }
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
 
+})();
+</script>
+<script>
+(function () {
+  try {
+    if (!('serviceWorker' in navigator)) return;
+    window.addEventListener('load', function () {
+      try {
+        navigator.serviceWorker.register('sw.js').catch(function () { });
+      } catch (e) { }
+    });
+  } catch (e) { }
 })();
 </script>
 </body>
